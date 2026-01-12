@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="GrupoFormula.Evaluaciones.MvcApplication" Language="C#" %>

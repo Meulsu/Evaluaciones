@@ -1,0 +1,4028 @@
+@charset "UTF-8";
+/* Imported files and fonts */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+/*Variables scss  */
+/*Fonts*/
+/*Colors*/
+/*No cambian*/
+/*::::::::::::::::::::::
+:::::::::STYLES:::::::::
+::::::::::::::::::::::*/
+/* -----------------------------------------------
+  # Reset
+----------------------------------------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+a {
+    outline: none;
+    text-decoration: none;
+    -webkit-transition: 0.5s;
+    transition: 0.5s;
+}
+
+    a:hover, a:active {
+        outline: none;
+    }
+
+.no-scroll {
+    overflow: hidden;
+}
+
+/*Transition*/
+/* *, *::before, *::after{transition:all .2s ease-in-out;} */
+/* -----------------------------------------------
+  # Fonts
+----------------------------------------------- */
+body, form, label, input, textarea, select, a {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-size: 1rem; /*font-size:16px;*/
+    line-height: 1.5;
+}
+
+p, ul, ol {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    p.lead {
+        font-size: 1.5rem;
+        line-height: 1.5;
+        text-align: center;
+        font-weight: 400;
+    }
+
+th, td {
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+}
+
+a {
+    font-size: 1rem;
+}
+
+small {
+    font-size: 80%;
+}
+
+strong {
+    font-family: "Roboto", sans-serif;
+    font-weight: 500;
+}
+
+/*Títulos*/
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.home h1, .home h2 {
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    padding: 0;
+}
+
+h1, .h1 {
+    font-size: 2.5rem;
+}
+
+h2, .h2 {
+    font-size: 1.5rem;
+}
+
+h3, .h3 {
+    font-size: 1rem;
+}
+
+h4, .h4 {
+    font-size: 0.875rem;
+}
+
+h5, .h5 {
+    font-size: 0.75rem;
+}
+
+h6, .h6 {
+    font-size: 0.5rem;
+}
+
+h2.teaser {
+    font-family: "Roboto", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-top: 0px;
+    text-transform: capitalize;
+}
+
+.font-xs {
+    font-size: 0.8rem;
+}
+
+.font-x1 {
+    font-size: 1.2rem;
+}
+
+.font-x2 {
+    font-size: 1.8rem;
+}
+
+.font-x3 {
+    font-size: 2.8rem;
+}
+
+.btn {
+    font-family: "Kanit", sans-serif;
+    font-weight: normal;
+}
+
+/* -----------------------------------------------
+  # Text styles
+----------------------------------------------- */
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-lowercase {
+    text-transform: lowercase;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+.text-capitalize {
+    text-transform: capitalize;
+}
+
+/* -----------------------------------------------
+  # Colours
+----------------------------------------------- */
+/*Body Scrollbar*/
+body::-webkit-scrollbar {
+    width: 10px;
+    background-color: #ffffff;
+}
+/*Background color*/
+body::-webkit-scrollbar-thumb {
+    background: #c4cddb;
+}
+/*Bar color*/
+body {
+    background: #edf5f3;
+    color: #1F2937;
+}
+
+p, ul, ol {
+    color: #1F2937;
+}
+
+/*Teaser*/
+h1, h2, h3, h4, h5, h6 {
+    color: #1F2937;
+}
+
+a {
+    color: #E84A3C;
+}
+
+/*Form*/
+label {
+    color: #1F2937;
+}
+
+form, input, textarea, select, .form-control, .custom-select {
+    color: #1F2937;
+}
+
+.text-inverted {
+    color: #ffffff;
+}
+
+.text-success {
+    color: #4CAF50;
+}
+
+.text-danger {
+    color: #f11f0b;
+}
+
+.text-warning {
+    color: #e7b246;
+}
+
+/*i{color:$highlight-color;}*/
+/*Background colors*/
+.bg-default {
+    background-color: #ffffff;
+}
+
+    .bg-default p {
+        color: #1F2937;
+    }
+
+.bg-light {
+    background-color: #edf5f3;
+}
+
+    .bg-light p {
+        color: #1F2937;
+    }
+
+.bg-dark {
+    background-color: #134983;
+}
+
+    .bg-dark p {
+        color: #ffffff;
+    }
+
+.bg-darker {
+    background-color: #1F2937;
+}
+
+    .bg-darker p {
+        color: #ffffff;
+    }
+
+.bg-success {
+    background-color: #28a745;
+}
+
+    .bg-success p {
+        color: #ffffff;
+    }
+
+.bg-danger {
+    background-color: #dc3545;
+}
+
+    .bg-danger p {
+        color: #ffffff;
+    }
+
+/* -----------------------------------------------
+  # Image styles
+----------------------------------------------- */
+img, object, embed, video {
+    max-width: 100%;
+}
+
+img {
+    width: auto;
+    height: auto;
+    margin: 0;
+    vertical-align: middle;
+}
+
+.ie6 img {
+    width: 100%;
+}
+
+.img-hover:hover {
+    opacity: 0.8;
+}
+
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/*Background images*/
+.bg-img {
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.bg-attach {
+    background-attachment: fixed;
+}
+
+/* -----------------------------------------------
+  # Container filter with background image
+----------------------------------------------- */
+.overlay {
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    background-color: inherit;
+}
+
+    .overlay::after {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: "";
+        z-index: -1;
+        color: inherit;
+        background-color: rgba(0, 0, 0, 0.55);
+    }
+
+    .overlay.light::after {
+        background-color: rgba(255, 255, 255, 0.55);
+    }
+
+/* -----------------------------------------------
+  # Utilities
+----------------------------------------------- */
+/* Sizings */
+.sizings {
+    width: 100%;
+}
+
+/*Spacing*/
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mb-1 {
+    margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+.mb-5 {
+    margin-bottom: 3rem;
+}
+
+.mt-1 {
+    margin-top: 0.25rem;
+}
+
+.mt-2 {
+    margin-top: 0.5rem;
+}
+
+.mt-3 {
+    margin-top: 1rem;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+.mt-5 {
+    margin-top: 3rem;
+}
+
+.mr-1 {
+    margin-right: 0.25rem;
+}
+
+.mr-2 {
+    margin-right: 0.5rem;
+}
+
+.mr-3 {
+    margin-right: 1rem;
+}
+
+.mr-4 {
+    margin-right: 1.5rem;
+}
+
+.mr-5 {
+    margin-right: 3rem;
+}
+
+.p-1 {
+    padding: 0.25rem;
+}
+
+.p-2 {
+    padding: 0.5rem;
+}
+
+.p-3 {
+    padding: 1rem;
+}
+
+.p-4 {
+    padding: 1.5rem;
+}
+
+.p-5 {
+    padding: 2rem;
+}
+
+.py-1 {
+    padding: 0.25rem 0;
+}
+
+.py-2 {
+    padding: 0.5rem 0;
+}
+
+.py-3 {
+    padding: 1rem 0;
+}
+
+.py-4 {
+    padding: 1.5rem 0;
+}
+
+.py-5 {
+    padding: 2rem 0;
+}
+
+.py-6 {
+    padding: 2.5rem 0;
+}
+
+.py-7 {
+    padding: 3.5rem 0;
+}
+
+.py-8 {
+    padding: 4rem 0;
+}
+
+.py-9 {
+    padding: 4.5rem 0;
+}
+
+.py-10 {
+    padding: 5rem 0;
+}
+
+.pt-1 {
+    padding-top: 0.25rem;
+}
+
+.pt-2 {
+    padding-top: 0.5rem;
+}
+
+.pt-3 {
+    padding-top: 1rem;
+}
+
+.pt-4 {
+    padding-top: 1.5rem;
+}
+
+.pt-5 {
+    padding-top: 3rem;
+}
+
+.pb-1 {
+    padding-bottom: 0.25rem;
+}
+
+.pb-2 {
+    padding-bottom: 0.5rem;
+}
+
+.pb-3 {
+    padding-bottom: 1rem;
+}
+
+.pb-4 {
+    padding-bottom: 1.5rem;
+}
+
+.pb-4 {
+    padding-bottom: 3rem;
+}
+
+.nospace {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nopadding {
+    padding: 0px;
+}
+
+/*
+.hidden{display:none;}
+.hidden-sm {display: none;}
+*/
+/*Float*/
+.float-left {
+    float: left;
+}
+
+.float-right {
+    float: right;
+}
+
+/*Display*/
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+.d-inline {
+    display: inline;
+}
+
+.d-inline-block {
+    display: inline-block;
+}
+
+.d-flex {
+    display: flex;
+}
+
+.d-grid {
+    display: grid;
+}
+
+.d-table {
+    display: table;
+}
+
+.d-table-row {
+    display: table-row;
+}
+
+.d-table-cell {
+    display: table-cell;
+}
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+/*=> 640px Igual o mayor a 640px se aplicarán los siguientes estilos */
+@media (min-width: 640px) {
+    .d-sm-none {
+        display: none;
+    }
+
+    .d-sm-block {
+        display: block;
+    }
+
+    .d-sm-inline {
+        display: inline;
+    }
+
+    .d-sm-inline-block {
+        display: inline-block;
+    }
+
+    .d-sm-flex {
+        display: flex;
+    }
+
+    .d-sm-grid {
+        display: grid;
+    }
+}
+/* # Tablet
+-------------------------------------------------------------------- */
+/*=> 768px Igual o mayor a 768px se aplicarán los siguientes estilos */
+@media (min-width: 768px) {
+    .d-md-none {
+        display: none;
+    }
+
+    .d-md-block {
+        display: block;
+    }
+
+    .d-md-inline {
+        display: inline;
+    }
+
+    .d-md-inline-block {
+        display: inline-block;
+    }
+
+    .d-md-flex {
+        display: flex;
+    }
+
+    .d-md-grid {
+        display: grid;
+    }
+}
+/*=> 1024px Igual o mayor a 1024px se aplicarán los siguientes estilos */
+@media (min-width: 1024px) {
+    .d-lg-none {
+        display: none;
+    }
+
+    .d-lg-block {
+        display: block;
+    }
+
+    .d-lg-inline {
+        display: inline;
+    }
+
+    .d-lg-inline-block {
+        display: inline-block;
+    }
+
+    .d-lg-flex {
+        display: flex;
+    }
+
+    .d-lg-grid {
+        display: grid;
+    }
+}
+/* # Desktop
+-------------------------------------------------------------------- */
+/*=> 1280px Igual o mayor a 1280px se aplicarán los siguientes estilos */
+@media (min-width: 1280px) {
+    .d-xl-none {
+        display: none;
+    }
+
+    .d-xl-block {
+        display: block;
+    }
+
+    .d-xl-inline {
+        display: inline;
+    }
+
+    .d-xl-inline-block {
+        display: inline-block;
+    }
+
+    .d-xl-flex {
+        display: flex;
+    }
+
+    .d-xl-grid {
+        display: grid;
+    }
+}
+/*=> 1536px Igual o mayor a 1536px se aplicarán los siguientes estilos */
+/* ==============================================
+# CONTAINER - CSS GRID - GAP - SPAN
+============================================== */
+/* # Container
+----------------------------------------------- */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-fluid {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* # Grid css
+----------------------------------------------- */
+.grid {
+    display: grid;
+    gap: 1rem;
+}
+
+/*
+.grid-item {
+  padding: 10px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+}
+*/
+/*Gap*/
+.gap-0 {
+    gap: 0;
+}
+
+.gap-1 {
+    gap: 0.25rem;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 0.75rem; /* Espacio mediano */
+}
+
+.gap-4 {
+    gap: 1rem; /* Espacio estándar */
+}
+
+.gap-5 {
+    gap: 1.25rem; /* Espacio grande */
+}
+
+.gap-6 {
+    gap: 1.5rem;
+}
+
+.gap-8 {
+    gap: 2rem;
+}
+
+.gap-10 {
+    gap: 2.5rem;
+}
+
+.gap-12 {
+    gap: 3rem;
+}
+
+.gap-16 {
+    gap: 4rem;
+}
+
+.gap-20 {
+    gap: 5rem;
+}
+
+.gap-24 {
+    gap: 6rem;
+}
+
+.gap-32 {
+    gap: 8rem;
+}
+
+.gap-40 {
+    gap: 10rem;
+}
+
+.gap-48 {
+    gap: 12rem;
+}
+
+.gap-56 {
+    gap: 14rem;
+}
+
+.gap-64 {
+    gap: 16rem;
+}
+
+/*grid-cols-x*/
+.grid-cols-1 {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-cols-5 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.grid-cols-6 {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.grid-cols-7 {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.grid-cols-8 {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.grid-cols-9 {
+    grid-template-columns: repeat(9, 1fr);
+}
+
+.grid-cols-10 {
+    grid-template-columns: repeat(10, 1fr);
+}
+
+.grid-cols-11 {
+    grid-template-columns: repeat(11, 1fr);
+}
+
+.grid-cols-12 {
+    grid-template-columns: repeat(12, 1fr);
+}
+
+/*col-span-x*/
+.col-span-1 {
+    grid-column: span 1/span 1;
+}
+
+.col-span-2 {
+    grid-column: span 2/span 2;
+}
+
+.col-span-3 {
+    grid-column: span 3/span 3;
+}
+
+.col-span-4 {
+    grid-column: span 4/span 4;
+}
+
+.col-span-5 {
+    grid-column: span 5/span 5;
+}
+
+.col-span-6 {
+    grid-column: span 6/span 6;
+}
+
+.col-span-7 {
+    grid-column: span 7/span 7;
+}
+
+.col-span-8 {
+    grid-column: span 8/span 8;
+}
+
+.col-span-9 {
+    grid-column: span 9/span 9;
+}
+
+.col-span-10 {
+    grid-column: span 10/span 10;
+}
+
+.col-span-11 {
+    grid-column: span 11/span 11;
+}
+
+.col-span-12 {
+    grid-column: span 12/span 12;
+}
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile ------------------------------------------
+A partir de 640px se aplicarán estos estilos => 640px
+Celulares horizontales
+--------------------------------------------------- */
+@media (min-width: 640px) {
+    .container {
+        max-width: 640px;
+    }
+    /*grid-cols-x*/
+    .sm\:grid-cols-1 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sm\:grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sm\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .sm\:grid-cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .sm\:grid-cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .sm\:grid-cols-7 {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .sm\:grid-cols-8 {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .sm\:grid-cols-9 {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .sm\:grid-cols-10 {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    .sm\:grid-cols-11 {
+        grid-template-columns: repeat(11, 1fr);
+    }
+
+    .sm\:grid-cols-12 {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    /*col-span-x*/
+    .sm\:col-span-1 {
+        grid-column: span 1/span 1;
+    }
+
+    .sm\:col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .sm\:col-span-3 {
+        grid-column: span 3/span 3;
+    }
+
+    .sm\:col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .sm\:col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .sm\:col-span-6 {
+        grid-column: span 6/span 6;
+    }
+
+    .sm\:col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .sm\:col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .sm\:col-span-9 {
+        grid-column: span 9/span 9;
+    }
+
+    .sm\:col-span-10 {
+        grid-column: span 10/span 10;
+    }
+
+    .sm\:col-span-11 {
+        grid-column: span 11/span 11;
+    }
+
+    .sm\:col-span-12 {
+        grid-column: span 12/span 12;
+    }
+}
+/* # Tablet ------------------------------------------ */
+/*A partir de 768px se aplicarán estos estilos => 768px
+Tabletas verticales o celulares horizontales*/
+@media (min-width: 768px) {
+    .container {
+        max-width: 768px;
+    }
+    /*grid-cols-x*/
+    .md\:grid-cols-1 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .md\:grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .md\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .md\:grid-cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .md\:grid-cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .md\:grid-cols-7 {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .md\:grid-cols-8 {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .md\:grid-cols-9 {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .md\:grid-cols-10 {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    .md\:grid-cols-11 {
+        grid-template-columns: repeat(11, 1fr);
+    }
+
+    .md\:grid-cols-12 {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    /*col-span-x*/
+    .md\:col-span-1 {
+        grid-column: span 1/span 1;
+    }
+
+    .md\:col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .md\:col-span-3 {
+        grid-column: span 3/span 3;
+    }
+
+    .md\:col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .md\:col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .md\:col-span-6 {
+        grid-column: span 6/span 6;
+    }
+
+    .md\:col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .md\:col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .md\:col-span-9 {
+        grid-column: span 9/span 9;
+    }
+
+    .md\:col-span-10 {
+        grid-column: span 10/span 10;
+    }
+
+    .md\:col-span-11 {
+        grid-column: span 11/span 11;
+    }
+
+    .md\:col-span-12 {
+        grid-column: span 12/span 12;
+    }
+
+    th, td {
+        font-size: 0.875rem;
+    }
+
+    .float-md-left {
+        float: left;
+    }
+
+    .float-md-right {
+        float: right;
+    }
+
+    .float-md-none {
+        float: none;
+    }
+
+    .hidden-sm {
+        display: inline-block;
+    }
+}
+/*A partir de 1024px se aplicarán estos estilos => 1024px
+Tabletas horizontales*/
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1024px;
+    }
+    /*grid-cols-x*/
+    .lg\:grid-cols-1 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .lg\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lg\:grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .lg\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lg\:grid-cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .lg\:grid-cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .lg\:grid-cols-7 {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .lg\:grid-cols-8 {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .lg\:grid-cols-9 {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .lg\:grid-cols-10 {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    .lg\:grid-cols-11 {
+        grid-template-columns: repeat(11, 1fr);
+    }
+
+    .lg\:grid-cols-12 {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    /*col-span-x*/
+    .lg\:col-span-1 {
+        grid-column: span 1/span 1;
+    }
+
+    .lg\:col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .lg\:col-span-3 {
+        grid-column: span 3/span 3;
+    }
+
+    .lg\:col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .lg\:col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .lg\:col-span-6 {
+        grid-column: span 6/span 6;
+    }
+
+    .lg\:col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .lg\:col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .lg\:col-span-9 {
+        grid-column: span 9/span 9;
+    }
+
+    .lg\:col-span-10 {
+        grid-column: span 10/span 10;
+    }
+
+    .lg\:col-span-11 {
+        grid-column: span 11/span 11;
+    }
+
+    .lg\:col-span-12 {
+        grid-column: span 12/span 12;
+    }
+}
+/* # Desktop
+---------------------------------------------------- */
+/*A partir de 1280px se aplicarán estos estilos => 1280px
+Tabletas horizontales */
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1280px;
+    }
+    /*grid-cols-x*/
+    .xl\:grid-cols-1 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .xl\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .xl\:grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .xl\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .xl\:grid-cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .xl\:grid-cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .xl\:grid-cols-7 {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .xl\:grid-cols-8 {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .xl\:grid-cols-9 {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .xl\:grid-cols-10 {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    .xl\:grid-cols-11 {
+        grid-template-columns: repeat(11, 1fr);
+    }
+
+    .xl\:grid-cols-12 {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    /*col-span-x*/
+    .xl\:col-span-1 {
+        grid-column: span 1/span 1;
+    }
+
+    .xl\:col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .xl\:col-span-3 {
+        grid-column: span 3/span 3;
+    }
+
+    .xl\:col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .xl\:col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .xl\:col-span-6 {
+        grid-column: span 6/span 6;
+    }
+
+    .xl\:col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .xl\:col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .xl\:col-span-9 {
+        grid-column: span 9/span 9;
+    }
+
+    .xl\:col-span-10 {
+        grid-column: span 10/span 10;
+    }
+
+    .xl\:col-span-11 {
+        grid-column: span 11/span 11;
+    }
+
+    .xl\:col-span-12 {
+        grid-column: span 12/span 12;
+    }
+}
+/*A partir de 1536px se aplicarán estos estilos => 1536px
+Tabletas horizontales */
+@media (min-width: 1536px) {
+    .container {
+        max-width: 1536px;
+    }
+    /*grid-cols-x*/
+    .xxl\:grid-cols-1 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .xxl\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .xxl\:grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .xxl\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .xxl\:grid-cols-5 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .xxl\:grid-cols-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .xxl\:grid-cols-7 {
+        grid-template-columns: repeat(7, 1fr);
+    }
+
+    .xxl\:grid-cols-8 {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .xxl\:grid-cols-9 {
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .xxl\:grid-cols-10 {
+        grid-template-columns: repeat(10, 1fr);
+    }
+
+    .xxl\:grid-cols-11 {
+        grid-template-columns: repeat(11, 1fr);
+    }
+
+    .xxl\:grid-cols-12 {
+        grid-template-columns: repeat(12, 1fr);
+    }
+    /*col-span-x*/
+    .xxl\:col-span-1 {
+        grid-column: span 1/span 1;
+    }
+
+    .xxl\:col-span-2 {
+        grid-column: span 2/span 2;
+    }
+
+    .xxl\:col-span-3 {
+        grid-column: span 3/span 3;
+    }
+
+    .xxl\:col-span-4 {
+        grid-column: span 4/span 4;
+    }
+
+    .xxl\:col-span-5 {
+        grid-column: span 5/span 5;
+    }
+
+    .xxl\:col-span-6 {
+        grid-column: span 6/span 6;
+    }
+
+    .xxl\:col-span-7 {
+        grid-column: span 7/span 7;
+    }
+
+    .xxl\:col-span-8 {
+        grid-column: span 8/span 8;
+    }
+
+    .xxl\:col-span-9 {
+        grid-column: span 9/span 9;
+    }
+
+    .xxl\:col-span-10 {
+        grid-column: span 10/span 10;
+    }
+
+    .xxl\:col-span-11 {
+        grid-column: span 11/span 11;
+    }
+
+    .xxl\:col-span-12 {
+        grid-column: span 12/span 12;
+    }
+}
+/* Flexbox Display */
+.flex {
+    display: flex;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+/* Flex Direction */
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-row-reverse {
+    flex-direction: row-reverse;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-col-reverse {
+    flex-direction: column-reverse;
+}
+
+/* Flex Wrap */
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.flex-wrap-reverse {
+    flex-wrap: wrap-reverse;
+}
+
+.flex-nowrap {
+    flex-wrap: nowrap;
+}
+
+/* Flex Flow */
+.flex-flow {
+    flex-flow: row wrap;
+}
+
+.flex-flow-reverse {
+    flex-flow: row-reverse wrap;
+}
+
+.flex-flow-column {
+    flex-flow: column wrap;
+}
+
+.flex-flow-column-reverse {
+    flex-flow: column-reverse wrap;
+}
+
+/* Justify Content */
+.justify-start {
+    justify-content: flex-start;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-around {
+    justify-content: space-around;
+}
+
+.justify-evenly {
+    justify-content: space-evenly;
+}
+
+/* Align Items */
+.items-start {
+    align-items: flex-start;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-baseline {
+    align-items: baseline;
+}
+
+.items-stretch {
+    align-items: stretch;
+}
+
+/* Align Content */
+.content-start {
+    align-content: flex-start;
+}
+
+.content-end {
+    align-content: flex-end;
+}
+
+.content-center {
+    align-content: center;
+}
+
+.content-between {
+    align-content: space-between;
+}
+
+.content-around {
+    align-content: space-around;
+}
+
+.content-evenly {
+    align-content: space-evenly;
+}
+
+/* Align Self */
+.self-auto {
+    align-self: auto;
+}
+
+.self-start {
+    align-self: flex-start;
+}
+
+.self-end {
+    align-self: flex-end;
+}
+
+.self-center {
+    align-self: center;
+}
+
+.self-baseline {
+    align-self: baseline;
+}
+
+.self-stretch {
+    align-self: stretch;
+}
+
+/* Flex */
+.flex-1 {
+    flex: 1 1 0%;
+}
+
+.flex-auto {
+    flex: 1 1 auto;
+}
+
+.flex-initial {
+    flex: 0 1 auto;
+}
+
+.flex-none {
+    flex: none;
+}
+
+/* Flex Grow */
+.flex-grow-0 {
+    flex-grow: 0;
+}
+
+.flex-grow {
+    flex-grow: 1;
+}
+
+/* Flex Shrink */
+.flex-shrink-0 {
+    flex-shrink: 0;
+}
+
+.flex-shrink {
+    flex-shrink: 1;
+}
+
+/* Flex Basis */
+.flex-basis-0 {
+    flex-basis: 0%;
+}
+
+.flex-basis-one_quarter {
+    flex-basis: 25%;
+}
+
+.flex-basis-one_half {
+    flex-basis: 50%;
+}
+
+.flex-basis-three_quarter {
+    flex-basis: 75%;
+}
+
+.flex-basis-full {
+    flex-basis: 100%;
+}
+
+/* Media Queries (Puntos de ruptura) */
+/* Mobile (640px) */
+@media (min-width: 640px) {
+    .sm\:flex-row {
+        flex-direction: row;
+    }
+
+    .sm\:flex-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .sm\:flex-col {
+        flex-direction: column;
+    }
+
+    .sm\:flex-col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    .sm\:flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .sm\:flex-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    .sm\:flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .sm\:justify-start {
+        justify-content: flex-start;
+    }
+
+    .sm\:justify-end {
+        justify-content: flex-end;
+    }
+
+    .sm\:justify-center {
+        justify-content: center;
+    }
+
+    .sm\:justify-between {
+        justify-content: space-between;
+    }
+
+    .sm\:justify-around {
+        justify-content: space-around;
+    }
+
+    .sm\:justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .sm\:items-start {
+        align-items: flex-start;
+    }
+
+    .sm\:items-end {
+        align-items: flex-end;
+    }
+
+    .sm\:items-center {
+        align-items: center;
+    }
+
+    .sm\:items-baseline {
+        align-items: baseline;
+    }
+
+    .sm\:items-stretch {
+        align-items: stretch;
+    }
+
+    .sm\:content-start {
+        align-content: flex-start;
+    }
+
+    .sm\:content-end {
+        align-content: flex-end;
+    }
+
+    .sm\:content-center {
+        align-content: center;
+    }
+
+    .sm\:content-between {
+        align-content: space-between;
+    }
+
+    .sm\:content-around {
+        align-content: space-around;
+    }
+
+    .sm\:content-evenly {
+        align-content: space-evenly;
+    }
+
+    .sm\:self-auto {
+        align-self: auto;
+    }
+
+    .sm\:self-start {
+        align-self: flex-start;
+    }
+
+    .sm\:self-end {
+        align-self: flex-end;
+    }
+
+    .sm\:self-center {
+        align-self: center;
+    }
+
+    .sm\:self-baseline {
+        align-self: baseline;
+    }
+
+    .sm\:self-stretch {
+        align-self: stretch;
+    }
+
+    .sm\:flex-1 {
+        flex: 1 1 0%;
+    }
+
+    .sm\:flex-auto {
+        flex: 1 1 auto;
+    }
+
+    .sm\:flex-initial {
+        flex: 0 1 auto;
+    }
+
+    .sm\:flex-none {
+        flex: none;
+    }
+
+    .sm\:flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .sm\:flex-grow {
+        flex-grow: 1;
+    }
+
+    .sm\:flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .sm\:flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .sm\:flex-basis-0 {
+        flex-basis: 0%;
+    }
+
+    .sm\:flex-basis-one_quarter {
+        flex-basis: 25%;
+    }
+
+    .sm\:flex-basis-one_half {
+        flex-basis: 50%;
+    }
+
+    .sm\:flex-basis-three_quarter {
+        flex-basis: 75%;
+    }
+
+    .sm\:flex-basis-full {
+        flex-basis: 100%;
+    }
+}
+/* Tablet (768px) */
+@media (min-width: 768px) {
+    .md\:flex-row {
+        flex-direction: row;
+    }
+
+    .md\:flex-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .md\:flex-col {
+        flex-direction: column;
+    }
+
+    .md\:flex-col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    .md\:flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .md\:flex-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    .md\:flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .md\:justify-start {
+        justify-content: flex-start;
+    }
+
+    .md\:justify-end {
+        justify-content: flex-end;
+    }
+
+    .md\:justify-center {
+        justify-content: center;
+    }
+
+    .md\:justify-between {
+        justify-content: space-between;
+    }
+
+    .md\:justify-around {
+        justify-content: space-around;
+    }
+
+    .md\:justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .md\:items-start {
+        align-items: flex-start;
+    }
+
+    .md\:items-end {
+        align-items: flex-end;
+    }
+
+    .md\:items-center {
+        align-items: center;
+    }
+
+    .md\:items-baseline {
+        align-items: baseline;
+    }
+
+    .md\:items-stretch {
+        align-items: stretch;
+    }
+
+    .md\:content-start {
+        align-content: flex-start;
+    }
+
+    .md\:content-end {
+        align-content: flex-end;
+    }
+
+    .md\:content-center {
+        align-content: center;
+    }
+
+    .md\:content-between {
+        align-content: space-between;
+    }
+
+    .md\:content-around {
+        align-content: space-around;
+    }
+
+    .md\:content-evenly {
+        align-content: space-evenly;
+    }
+
+    .md\:self-auto {
+        align-self: auto;
+    }
+
+    .md\:self-start {
+        align-self: flex-start;
+    }
+
+    .md\:self-end {
+        align-self: flex-end;
+    }
+
+    .md\:self-center {
+        align-self: center;
+    }
+
+    .md\:self-baseline {
+        align-self: baseline;
+    }
+
+    .md\:self-stretch {
+        align-self: stretch;
+    }
+
+    .md\:flex-1 {
+        flex: 1 1 0%;
+    }
+
+    .md\:flex-auto {
+        flex: 1 1 auto;
+    }
+
+    .md\:flex-initial {
+        flex: 0 1 auto;
+    }
+
+    .md\:flex-none {
+        flex: none;
+    }
+
+    .md\:flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .md\:flex-grow {
+        flex-grow: 1;
+    }
+
+    .md\:flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .md\:flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .md\:flex-basis-0 {
+        flex-basis: 0%;
+    }
+
+    .md\:flex-basis-one_quarter {
+        flex-basis: 25%;
+    }
+
+    .md\:flex-basis-one_half {
+        flex-basis: 50%;
+    }
+
+    .md\:flex-basis-three_quarter {
+        flex-basis: 75%;
+    }
+
+    .md\:flex-basis-full {
+        flex-basis: 100%;
+    }
+}
+/* Laptop (1024px) */
+@media (min-width: 1024px) {
+    .lg\:flex-row {
+        flex-direction: row;
+    }
+
+    .lg\:flex-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .lg\:flex-col {
+        flex-direction: column;
+    }
+
+    .lg\:flex-col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    .lg\:flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .lg\:flex-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    .lg\:flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .lg\:justify-start {
+        justify-content: flex-start;
+    }
+
+    .lg\:justify-end {
+        justify-content: flex-end;
+    }
+
+    .lg\:justify-center {
+        justify-content: center;
+    }
+
+    .lg\:justify-between {
+        justify-content: space-between;
+    }
+
+    .lg\:justify-around {
+        justify-content: space-around;
+    }
+
+    .lg\:justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .lg\:items-start {
+        align-items: flex-start;
+    }
+
+    .lg\:items-end {
+        align-items: flex-end;
+    }
+
+    .lg\:items-center {
+        align-items: center;
+    }
+
+    .lg\:items-baseline {
+        align-items: baseline;
+    }
+
+    .lg\:items-stretch {
+        align-items: stretch;
+    }
+
+    .lg\:content-start {
+        align-content: flex-start;
+    }
+
+    .lg\:content-end {
+        align-content: flex-end;
+    }
+
+    .lg\:content-center {
+        align-content: center;
+    }
+
+    .lg\:content-between {
+        align-content: space-between;
+    }
+
+    .lg\:content-around {
+        align-content: space-around;
+    }
+
+    .lg\:content-evenly {
+        align-content: space-evenly;
+    }
+
+    .lg\:self-auto {
+        align-self: auto;
+    }
+
+    .lg\:self-start {
+        align-self: flex-start;
+    }
+
+    .lg\:self-end {
+        align-self: flex-end;
+    }
+
+    .lg\:self-center {
+        align-self: center;
+    }
+
+    .lg\:self-baseline {
+        align-self: baseline;
+    }
+
+    .lg\:self-stretch {
+        align-self: stretch;
+    }
+
+    .lg\:flex-1 {
+        flex: 1 1 0%;
+    }
+
+    .lg\:flex-auto {
+        flex: 1 1 auto;
+    }
+
+    .lg\:flex-initial {
+        flex: 0 1 auto;
+    }
+
+    .lg\:flex-none {
+        flex: none;
+    }
+
+    .lg\:flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .lg\:flex-grow {
+        flex-grow: 1;
+    }
+
+    .lg\:flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .lg\:flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .lg\:flex-basis-0 {
+        flex-basis: 0%;
+    }
+
+    .lg\:flex-basis-one_quarter {
+        flex-basis: 25%;
+    }
+
+    .lg\:flex-basis-one_half {
+        flex-basis: 50%;
+    }
+
+    .lg\:flex-basis-three_quarter {
+        flex-basis: 75%;
+    }
+
+    .lg\:flex-basis-full {
+        flex-basis: 100%;
+    }
+}
+/* Desktop (1280px) */
+@media (min-width: 1280px) {
+    .xl\:flex-row {
+        flex-direction: row;
+    }
+
+    .xl\:flex-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .xl\:flex-col {
+        flex-direction: column;
+    }
+
+    .xl\:flex-col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    .xl\:flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .xl\:flex-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    .xl\:flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .xl\:justify-start {
+        justify-content: flex-start;
+    }
+
+    .xl\:justify-end {
+        justify-content: flex-end;
+    }
+
+    .xl\:justify-center {
+        justify-content: center;
+    }
+
+    .xl\:justify-between {
+        justify-content: space-between;
+    }
+
+    .xl\:justify-around {
+        justify-content: space-around;
+    }
+
+    .xl\:justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .xl\:items-start {
+        align-items: flex-start;
+    }
+
+    .xl\:items-end {
+        align-items: flex-end;
+    }
+
+    .xl\:items-center {
+        align-items: center;
+    }
+
+    .xl\:items-baseline {
+        align-items: baseline;
+    }
+
+    .xl\:items-stretch {
+        align-items: stretch;
+    }
+
+    .xl\:content-start {
+        align-content: flex-start;
+    }
+
+    .xl\:content-end {
+        align-content: flex-end;
+    }
+
+    .xl\:content-center {
+        align-content: center;
+    }
+
+    .xl\:content-between {
+        align-content: space-between;
+    }
+
+    .xl\:content-around {
+        align-content: space-around;
+    }
+
+    .xl\:content-evenly {
+        align-content: space-evenly;
+    }
+
+    .xl\:self-auto {
+        align-self: auto;
+    }
+
+    .xl\:self-start {
+        align-self: flex-start;
+    }
+
+    .xl\:self-end {
+        align-self: flex-end;
+    }
+
+    .xl\:self-center {
+        align-self: center;
+    }
+
+    .xl\:self-baseline {
+        align-self: baseline;
+    }
+
+    .xl\:self-stretch {
+        align-self: stretch;
+    }
+
+    .xl\:flex-1 {
+        flex: 1 1 0%;
+    }
+
+    .xl\:flex-auto {
+        flex: 1 1 auto;
+    }
+
+    .xl\:flex-initial {
+        flex: 0 1 auto;
+    }
+
+    .xl\:flex-none {
+        flex: none;
+    }
+
+    .xl\:flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .xl\:flex-grow {
+        flex-grow: 1;
+    }
+
+    .xl\:flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .xl\:flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .xl\:flex-basis-0 {
+        flex-basis: 0%;
+    }
+
+    .xl\:flex-basis-one_quarter {
+        flex-basis: 25%;
+    }
+
+    .xl\:flex-basis-one_half {
+        flex-basis: 50%;
+    }
+
+    .xl\:flex-basis-three_quarter {
+        flex-basis: 75%;
+    }
+
+    .xl\:flex-basis-full {
+        flex-basis: 100%;
+    }
+}
+/* xxl (1536px) */
+@media (min-width: 1536px) {
+    .xxl\:flex-row {
+        flex-direction: row;
+    }
+
+    .xxl\:flex-row-reverse {
+        flex-direction: row-reverse;
+    }
+
+    .xxl\:flex-col {
+        flex-direction: column;
+    }
+
+    .xxl\:flex-col-reverse {
+        flex-direction: column-reverse;
+    }
+
+    .xxl\:flex-wrap {
+        flex-wrap: wrap;
+    }
+
+    .xxl\:flex-wrap-reverse {
+        flex-wrap: wrap-reverse;
+    }
+
+    .xxl\:flex-nowrap {
+        flex-wrap: nowrap;
+    }
+
+    .xxl\:justify-start {
+        justify-content: flex-start;
+    }
+
+    .xxl\:justify-end {
+        justify-content: flex-end;
+    }
+
+    .xxl\:justify-center {
+        justify-content: center;
+    }
+
+    .xxl\:justify-between {
+        justify-content: space-between;
+    }
+
+    .xxl\:justify-around {
+        justify-content: space-around;
+    }
+
+    .xxl\:justify-evenly {
+        justify-content: space-evenly;
+    }
+
+    .xxl\:items-start {
+        align-items: flex-start;
+    }
+
+    .xxl\:items-end {
+        align-items: flex-end;
+    }
+
+    .xxl\:items-center {
+        align-items: center;
+    }
+
+    .xxl\:items-baseline {
+        align-items: baseline;
+    }
+
+    .xxl\:items-stretch {
+        align-items: stretch;
+    }
+
+    .xxl\:content-start {
+        align-content: flex-start;
+    }
+
+    .xxl\:content-end {
+        align-content: flex-end;
+    }
+
+    .xxl\:content-center {
+        align-content: center;
+    }
+
+    .xxl\:content-between {
+        align-content: space-between;
+    }
+
+    .xxl\:content-around {
+        align-content: space-around;
+    }
+
+    .xxl\:content-evenly {
+        align-content: space-evenly;
+    }
+
+    .xxl\:self-auto {
+        align-self: auto;
+    }
+
+    .xxl\:self-start {
+        align-self: flex-start;
+    }
+
+    .xxl\:self-end {
+        align-self: flex-end;
+    }
+
+    .xxl\:self-center {
+        align-self: center;
+    }
+
+    .xxl\:self-baseline {
+        align-self: baseline;
+    }
+
+    .xxl\:self-stretch {
+        align-self: stretch;
+    }
+
+    .xxl\:flex-1 {
+        flex: 1 1 0%;
+    }
+
+    .xxl\:flex-auto {
+        flex: 1 1 auto;
+    }
+
+    .xxl\:flex-initial {
+        flex: 0 1 auto;
+    }
+
+    .xxl\:flex-none {
+        flex: none;
+    }
+
+    .xxl\:flex-grow-0 {
+        flex-grow: 0;
+    }
+
+    .xxl\:flex-grow {
+        flex-grow: 1;
+    }
+
+    .xxl\:flex-shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .xxl\:flex-shrink {
+        flex-shrink: 1;
+    }
+
+    .xxl\:flex-basis-0 {
+        flex-basis: 0%;
+    }
+
+    .xxl\:flex-basis-one_quarter {
+        flex-basis: 25%;
+    }
+
+    .xxl\:flex-basis-one_half {
+        flex-basis: 50%;
+    }
+
+    .xxl\:flex-basis-three_quarter {
+        flex-basis: 75%;
+    }
+
+    .xxl\:flex-basis-full {
+        flex-basis: 100%;
+    }
+}
+/* ===============================================
+# DASHBOARD LAYOUT
+=============================================== */
+/* -----------------------------------------------
+# Sidebar
+----------------------------------------------- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 250px;
+    transform: translateX(-250px);
+    background-color: #134983;
+    color: #1F2937;
+    transition: transform 0.3s ease;
+    z-index: 2;
+    /*padding: 0;*/
+}
+
+    .sidebar header {
+        padding: 20px;
+        text-align: center;
+    }
+
+        .sidebar header img.logo {
+            height: 40px;
+        }
+
+    .sidebar.visible {
+        transform: translateX(0);
+    }
+
+/* -----------------------------------------------
+# Main 
+----------------------------------------------- */
+.main {
+    transition: margin-left 0.3s ease;
+    margin-left: 0;
+}
+
+    .main.shifted {
+        margin-left: 250px;
+    }
+
+/* # Navbar
+------------------------------------------------- */
+.navbar {
+    background-color: #ffffff;
+    color: #1F2937;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid #c4cddb;
+}
+
+/* ------------------ Menu-toggle --------------- */
+.menu-toggle {
+    background: none;
+    border: none;
+    color: #1F2937;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* ------------------ Navbar-links --------------- */
+.navbar-links {
+    display: flex;
+}
+
+    .navbar-links a {
+        color: #1F2937;
+        text-decoration: none;
+        padding: 10px 15px;
+        transition: background-color 0.3s ease;
+        font-size: 1rem;
+        line-height: 1.5rem;
+        display: flex;
+        align-items: center;
+        border-bottom: 2px solid transparent;
+    }
+
+        .navbar-links a:hover {
+            background-color: #edf5f3;
+            border-bottom: 2px solid #E84A3C;
+            color: #1F2937;
+        }
+
+            .navbar-links a:hover i {
+                color: #E84A3C;
+            }
+
+        .navbar-links a i {
+            color: #1F2937;
+        }
+
+/* ------------------ Dropdown-user --------------- */
+/*Dropdown-user*/
+.dropdown-user {
+    position: relative;
+    display: inline-block;
+    /*button*/
+    /*Dropdown-links*/
+}
+
+    .dropdown-user:hover .dropbtn {
+        background-color: #edf5f3;
+        color: #1F2937;
+    }
+
+    .dropdown-user .dropbtn {
+        background-color: #ffffff;
+        color: #134983;
+        padding: 10px 15px;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+    }
+
+        .dropdown-user .dropbtn img {
+            width: 25px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+
+    .dropdown-user:hover .dropdown-user-links {
+        display: block;
+    }
+
+    .dropdown-user .dropdown-user-links {
+        display: none;
+        position: absolute;
+        background-color: #ffffff;
+        min-width: 160px;
+        width: 100%;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        right: 0;
+    }
+
+        .dropdown-user .dropdown-user-links a {
+            color: #1F2937;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+            text-align: right;
+            border-bottom: none;
+        }
+
+            .dropdown-user .dropdown-user-links a:hover {
+                background-color: #edf5f3;
+            }
+
+            .dropdown-user .dropdown-user-links a i {
+                color: #E84A3C;
+                margin-left: 5px;
+            }
+
+/* ------------------ Content ------------------ */
+.content {
+    background-color: #edf5f3;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+    .content footer {
+        margin-top: auto;
+        text-align: center;
+        padding: 20px;
+    }
+
+        .content footer p {
+            margin-bottom: 10px;
+        }
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+/*=> 640px Igual o mayor a 640px se aplicarán los siguientes estilos */
+/* # Tablet
+-------------------------------------------------------------------- */
+/*=> 768px Igual o mayor a 768px se aplicarán los siguientes estilos */
+@media (min-width: 768px) {
+    .sidebar {
+        width: 250px;
+        transform: translateX(-250px);
+    }
+
+    .main.shifted {
+        margin-left: 250px;
+    }
+}
+/* # Desktop
+-------------------------------------------------------------------- */
+/*=> 1024px Igual o mayor a 1024px se aplicarán los siguientes estilos */
+/*=> 1280px Igual o mayor a 1280px se aplicarán los siguientes estilos */
+ul.side-menu, ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    ul.side-menu {
+        /*Clase active para los elementos li*/
+        /*Clase active exclusiva para los elementos li del dropdown*/
+        /*Flechitas caret*/
+        /* Sub Menu */
+        /*ul {background: $sixty-color;}*/
+    }
+
+        ul.side-menu li.active > a {
+            background: #19345B;
+            color: #c4cddb;
+        }
+
+        ul.side-menu li.active-ddn > a {
+            background: #19345B;
+            color: #c4cddb;
+        }
+
+        ul.side-menu li a {
+            display: block;
+            background-color: #134983;
+            padding: 10px 15px;
+            color: #ffffff;
+            text-decoration: none;
+            -webkit-transition: 0.2s linear;
+            -moz-transition: 0.2s linear;
+            -ms-transition: 0.2s linear;
+            -o-transition: 0.2s linear;
+            transition: 0.2s linear;
+            /*Flechitas caret*/
+            /* Sub Menu */
+        }
+
+            ul.side-menu li a:hover {
+                background: #19345B;
+                color: #c4cddb;
+            }
+
+            ul.side-menu li a .right {
+                transition: transform 0.2s ease;
+            }
+
+            ul.side-menu li a .fa {
+                font-size: 1rem;
+                line-height: 1.5rem;
+                /* margin-right: 5px; */
+                float: right;
+            }
+
+            ul.side-menu li a i {
+                margin-right: 0.5rem;
+            }
+
+        ul.side-menu li.active-ddn > a .right {
+            transform: rotate(90deg);
+        }
+
+        ul.side-menu li ul li a {
+            background: #19345B;
+            padding: 10px 20px;
+            color: #c4cddb;
+            border-left: 4px solid transparent;
+        }
+
+            ul.side-menu li ul li a:hover {
+                color: #ffffff;
+                border-left: 4px solid #E84A3C;
+            }
+
+/* ==============================================
+# LAYOUT
+============================================== */
+/* # GENERAL
+---------------------------------------------- */
+/*
+section{padding:2rem 0;}
+section.topbar{padding:0;}
+section.footer {
+  padding: 1rem 0;
+  p {margin-bottom: 0;}
+}
+*/
+.no-results {
+    background-color: #c4cddb;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* # Login form
+----------------------------------------------- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #edf5f3;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 900px;
+    max-height: 550px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: grid;
+}
+
+    .login-box .cover {
+        display: none;
+    }
+
+        .login-box .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .login-box .content {
+        padding: 20px;
+        width: 100%;
+        background-color: #ffffff;
+    }
+
+        .login-box .content footer {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+            .login-box .content footer .btn {
+                margin-bottom: 1rem;
+            }
+
+            .login-box .content footer p, .login-box .content footer a {
+                font-size: 0.875rem;
+            }
+
+/* # Default-box
+----------------------------------------------- */
+.default-box {
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 0.5rem;
+}
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+/*=> 640px Igual o mayor a 640px se aplicarán los siguientes estilos */
+/* # Tablet
+-------------------------------------------------------------------- */
+/*=> 768px Igual o mayor a 768px se aplicarán los siguientes estilos */
+@media (min-width: 768px) {
+    /*Login form*/
+    .login-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+        .login-box .cover {
+            display: block;
+        }
+}
+/*=> 1024px Igual o mayor a 1024px se aplicarán los siguientes estilos */
+/* # Desktop
+-------------------------------------------------------------------- */
+/*=> 1280px Igual o mayor a 1280px se aplicarán los siguientes estilos */
+/*=> 1536px Igual o mayor a 1536px se aplicarán los siguientes estilos */
+/* ==============================================
+# COMPONENTES
+============================================== */
+/* # SOCIAL-LINKS
+---------------------------------------------- */
+.social_links {
+    margin: 0 0 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+    .social_links li {
+        display: inline-block;
+        padding: 0;
+        line-height: normal;
+    }
+
+        .social_links li a {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            line-height: 25px;
+            font-size: 16px;
+            text-align: center;
+            background-color: #1F2937;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+            .social_links li a:hover {
+                color: #03559E;
+            }
+
+/* # Overlay-settings
+----------------------------------------------- */
+.overlay-settings {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgb(255, 255, 255);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgb(0, 0, 0) 98%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+
+.img-container:hover .overlay-settings {
+    opacity: 1;
+}
+
+/* -----------------------------------------------
+  # Content
+----------------------------------------------- */
+/* VideoWrapper */
+.videoWrapper {
+    position: relative;
+    padding-bottom: 51.25%; /* 16:9 */
+    padding-top: 25px;
+    height: 0;
+}
+
+    .videoWrapper iframe, .videoWrapper object, .videoWrapper embed, .videoWrapper video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+/*--------------- # Pagination ---------------*/
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .pagination .controls {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+        .pagination .controls .text {
+            display: none;
+        }
+
+        .pagination .controls:hover .text, .pagination .controls:hover i {
+            color: #1F2937;
+        }
+
+    .pagination .total-pages {
+        display: none;
+    }
+
+    .pagination .page-input {
+        width: 50px;
+        text-align: center;
+        padding: 2px;
+        background-color: #ffffff;
+        color: #1F2937;
+        border: 1px solid #c4cddb;
+        border-radius: 0.25rem;
+        height: calc(1.5em + 0.75rem + 2px);
+        transition: border-color 0.15s ease-in-out;
+    }
+
+        .pagination .page-input:hover {
+            border-color: #134983;
+        }
+
+        .pagination .page-input:focus {
+            border-color: #E84A3C;
+            outline: 0;
+        }
+
+        .pagination .page-input::placeholder {
+            color: #1F2937;
+            opacity: 1;
+        }
+
+/*--------------- # Total-pages ---------------*/
+.total-pages,
+.controls .text,
+.controls i {
+    color: #03559E;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+/*=> 640px Igual o mayor a 640px se aplicarán los siguientes estilos */
+/* # Tablet
+-------------------------------------------------------------------- */
+/*=> 768px Igual o mayor a 768px se aplicarán los siguientes estilos */
+@media (min-width: 768px) {
+    /*Pagination*/
+    .pagination .controls .text {
+        display: inline-block;
+    }
+}
+/*=> 1024px Igual o mayor a 1024px se aplicarán los siguientes estilos */
+/* # Desktop
+-------------------------------------------------------------------- */
+/*=> 1280px Igual o mayor a 1280px se aplicarán los siguientes estilos */
+/*=> 1536px Igual o mayor a 1536px se aplicarán los siguientes estilos */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #19345B;
+    color: #ffffff;
+}
+
+tbody tr {
+    background-color: #ffffff;
+}
+
+    tbody tr:nth-child(even) {
+        background-color: #edf5f3;
+    }
+
+    tbody tr:hover {
+        background-color: #c4cddb;
+    }
+
+td, th {
+    padding: 8px;
+    font-size: 0.75rem;
+    text-align: left;
+    border: 1px solid #c4cddb;
+}
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+/*=> 640px Igual o mayor a 640px se aplicarán los siguientes estilos */
+@media (min-width: 640px) {
+    th, td {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+/* # Tablet
+-------------------------------------------------------------------- */
+/*=> 768px Igual o mayor a 768px se aplicarán los siguientes estilos */
+/*=> 1024px Igual o mayor a 1024px se aplicarán los siguientes estilos */
+/* # Desktop
+-------------------------------------------------------------------- */
+/*=> 1280px Igual o mayor a 1280px se aplicarán los siguientes estilos */
+/*=> 1536px Igual o mayor a 1536px se aplicarán los siguientes estilos */
+/* ==============================================
+# FORMS
+============================================== */
+/* # Form-group
+----------------------------------------------- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+    .form-group-inline label {
+        margin: 0;
+    }
+
+    .form-group-inline select.form-control {
+        flex: 1;
+    }
+
+label {
+    display: inline-block;
+    margin-bottom: 0.25rem;
+}
+
+    label span {
+        color: #E84A3C;
+    }
+
+/* # Select & input styles
+----------------------------------------------- */
+.form-control {
+    display: inline-block;
+    width: 100%;
+    height: calc(1.5em + 0.75rem + 2px);
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: #ffffff;
+    color: #1F2937;
+    border: 1px solid #c4cddb;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out;
+    background-clip: padding-box;
+}
+
+    .form-control:hover, .form-control:focus {
+        border-color: #E84A3C;
+        outline: 0;
+    }
+
+    .form-control::placeholder {
+        color: #1F2937;
+        opacity: 0.8;
+    }
+
+    .form-control:disabled {
+        background-color: #03559E;
+        opacity: 1;
+    }
+
+textarea.form-control {
+    height: auto;
+}
+
+/* # Check and radio buttons
+----------------------------------------------- */
+.checkbox-label,
+.radio-label {
+    display: flex;
+    align-items: center;
+    margin: 0.5rem 0;
+    cursor: pointer;
+}
+
+input[type=checkbox],
+input[type=radio] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    accent-color: #E84A3C;
+    border: 2px solid #c4cddb;
+    border-radius: 4px;
+}
+
+input[type=radio] {
+    border-radius: 50%;
+}
+
+fieldset {
+    border: 1px solid #c4cddb;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+legend {
+    padding: 0 10px;
+    color: #495057;
+}
+
+/*====================
+Componente 1
+====================*/
+/* Estilo básico para el contenedor principal */
+/*
+    .container {
+        margin: 20px;
+    }
+*/
+/* Fila para los inputs */
+.row {
+    display: flex;
+    gap: 20px; /* Espacio entre las columnas de los inputs */
+    margin-bottom: 10px;
+}
+
+/* Estilo para cada columna de los inputs */
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Asegura que los label y input se apilen verticalmente */
+}
+
+/* Estilo para los inputs y selects */
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #fff; /* Fondo blanco para evitar interferencia con el placeholder */
+    color: #333; /* Color de texto normal */
+}
+
+/* Estilo para los elementos label */
+.inputColumn label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Estilo para los placeholders de los inputs */
+input::placeholder,
+select::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+/* Estilo específico para el select */
+select {
+    appearance: auto; /* Dejar que el navegador maneje la flecha del select */
+    -webkit-appearance: auto; /* En Chrome y Safari */
+    -moz-appearance: auto; /* En Firefox */
+}
+
+/* Estilo para el contenedor de los botones */
+.button-container,
+.actionButtons {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Estilo para el área de los items añadidos */
+.added-items {
+    margin-top: 20px;
+}
+
+/* Estilo para cada item añadido */
+.added-item,
+.addedItem {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 1rem;
+    position: relative;
+    /*
+  padding: 10px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  */
+}
+
+/* Estilo para los enlaces de eliminar */
+.delete-link,
+.deleteLink {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    display: none;
+    background-color: red;
+    width: 90px;
+    padding: 10px;
+}
+
+/* Mostrar el enlace de "Eliminar" cuando se hace hover sobre el item */
+.added-item:hover .delete-link,
+.addedItem:hover .deleteLink {
+    display: inline-block;
+}
+
+/* Cambiar el estilo del enlace cuando se hace hover */
+.delete-link:hover,
+.deleteLink:hover {
+    cursor: pointer;
+}
+
+/* -- Nuevas reglas para responsive design -- */
+/* En vistas de dispositivos móviles y tabletas */
+@media (max-width: 768px) {
+    /* Asegúrate de que los elementos en .inputRow y .addedItem estén en una sola columna */
+    .inputRow,
+    .addedItem .inputRow {
+        flex-direction: column;
+    }
+
+    .inputColumn {
+        flex: none; /* Establecer el flex a 'none' para que no ocupe más de lo necesario */
+        width: 100%; /* Hacer que cada columna ocupe el 100% del ancho disponible */
+    }
+}
+/* En vistas de escritorio (mayor a 768px) */
+@media (min-width: 769px) {
+    /* Mantener la disposición de 3 columnas para el formulario */
+    .inputRow {
+        flex-direction: row; /* Mantener las columnas alineadas horizontalmente */
+    }
+
+    .inputColumn {
+        flex: 1; /* Cada columna ocupará un tercio del ancho */
+    }
+    /* Los items añadidos también se mostrarán en tres columnas en vista de escritorio */
+    .addedItem .inputRow {
+        flex-direction: row; /* Alinear los inputs horizontalmente */
+    }
+}
+/*====================
+Componente 2
+====================*/
+/* Estilo básico para el contenedor principal */
+/*.component-container {margin: 20px;}*/
+/* Fila para los inputs */
+.inputRow {
+    display: flex;
+    gap: 20px; /* Espacio entre las columnas de los inputs */
+    margin-bottom: 20px;
+}
+
+/* Estilo para cada columna de los inputs */
+.inputColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo para los inputs y selects */
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: #fff; /* Fondo blanco */
+    color: #333; /* Color de texto */
+}
+
+/* Estilo para los elementos label */
+.inputColumn label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Estilo para los placeholders de los inputs */
+input::placeholder,
+select::placeholder {
+    color: #888;
+    font-style: italic;
+}
+
+/* Estilo para el select */
+select {
+    appearance: auto; /* Permite que el navegador maneje la flecha estándar */
+    -webkit-appearance: auto; /* En Chrome y Safari */
+    -moz-appearance: auto; /* En Firefox */
+}
+
+/* Contenedor de los botones */
+.actionButtons {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Estilo para los items añadidos */
+.addedItemsContainer {
+    margin-top: 20px;
+}
+
+/* Estilo para cada item añadido */
+.addedItem {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    /*
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  */
+    position: relative;
+}
+
+    .addedItem .inputRow {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 5px;
+    }
+
+    /* Estilo para los inputs dentro de los elementos añadidos */
+    .addedItem .addedInput {
+        background-color: #f0f0f0;
+        border-color: #ccc;
+        color: #333;
+    }
+
+    /* Estilo para el enlace de eliminar */
+    .addedItem .deleteLink {
+        margin-top: 3px;
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        display: none;
+        background-color: red;
+        width: 90px;
+        padding: 10px;
+    }
+
+    /* Mostrar el enlace de "Eliminar" cuando se hace hover */
+    .addedItem:hover .deleteLink {
+        display: inline-block;
+    }
+
+    .addedItem .deleteLink:hover {
+        cursor: pointer;
+    }
+
+/*Pendientes*/
+/*
+Unificar estilos duplicados de los botones de añadir, eliminar y crear componentes
+Cambiar la clase de los component-container por ID
+*/
+/* ==============================================
+# BUTTONS
+============================================== */
+.btn {
+    line-height: 1.5;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: "Kanit", sans-serif;
+}
+
+    .btn i {
+        font-size: 1rem;
+        margin-right: 0.25rem;
+    }
+
+/*--------------- Btn-default ---------------*/
+.btn-default {
+    background-color: #E84A3C;
+    color: #ffffff;
+}
+
+    .btn-default i {
+        color: #ffffff;
+    }
+
+    .btn-default:hover {
+        background: #ca3c2f;
+        color: #ffffff;
+    }
+
+        .btn-default:hover i {
+            color: #ffffff;
+        }
+
+/*--------------- Btn-light ---------------*/
+.btn-light {
+    background-color: #edf5f3;
+    color: #1F2937;
+    border: 1px solid #edf5f3;
+}
+
+    .btn-light i {
+        color: #1F2937;
+    }
+
+    .btn-light:hover {
+        background: #1F2937;
+        color: #ffffff;
+    }
+
+        .btn-light:hover i {
+            color: #ffffff;
+        }
+
+/*--------------- Btn-dark ---------------*/
+.btn-dark {
+    background-color: #E84A3C;
+    color: #ffffff;
+    border: 1px solid #E84A3C;
+}
+
+    .btn-dark i {
+        color: #ffffff;
+    }
+
+    .btn-dark:hover {
+        background: #ffffff;
+        color: #E84A3C;
+    }
+
+        .btn-dark:hover i {
+            color: #E84A3C;
+        }
+
+/*--------------- Btn-disable ---------------*/
+.btn-disable {
+    background-color: #edf5f3;
+    color: #03559E;
+    cursor: not-allowed;
+}
+
+    .btn-disable i {
+        color: #ffffff;
+    }
+
+/*--------------- Btn-default-inverse ---------------*/
+.btn-default-inverse {
+    background-color: #ffffff;
+    color: #E84A3C;
+    border-color: #E84A3C;
+}
+
+    .btn-default-inverse i {
+        color: #E84A3C;
+    }
+
+    .btn-default-inverse:hover {
+        background-color: #E84A3C;
+        color: #ffffff;
+    }
+
+        .btn-default-inverse:hover i {
+            color: #ffffff;
+        }
+
+/*--------------- Btn-danger-inverse ---------------*/
+.btn-danger-inverse {
+    background-color: #ffffff;
+    color: #f11f0b;
+    border-color: #f11f0b;
+}
+
+    .btn-danger-inverse i {
+        color: #f11f0b;
+    }
+
+    .btn-danger-inverse:hover {
+        background-color: #f11f0b;
+        color: #ffffff;
+    }
+
+        .btn-danger-inverse:hover i {
+            color: #ffffff;
+        }
+
+/*--------------- Btn-properties ---------------*/
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-link:hover, .btn-link:active, .btn-link:focus {
+    text-decoration: underline;
+    color: #ca3c2f;
+}
+
+/* # Elements for this proyect
+------------------------------------ */
+.add-button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    border: none;
+    cursor: pointer;
+    background-color: #ffffff;
+    border-top: 1px solid #c4cddb;
+    border-bottom: 1px solid #c4cddb;
+}
+
+    .add-button p {
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .add-button:hover {
+        color: #E84A3C;
+    }
+
+        .add-button:hover p {
+            color: #E84A3C;
+        }
+
+.alert {
+    padding: 0.5rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+    .alert.alert-success {
+        background-color: #4CAF50;
+        color: #ffffff;
+    }
+
+    .alert.alert-warning {
+        background-color: #e7b246;
+        color: #ffffff;
+    }
+
+    .alert.alert-danger {
+        background-color: #f11f0b;
+        color: #ffffff;
+    }
+
+    .alert.hide {
+        opacity: 0;
+        transform: translateY(-10px); /* Desplazamiento hacia arriba al cerrar */
+        pointer-events: none; /* Desactivar eventos al cerrar */
+    }
+
+    .alert p {
+        margin: 0;
+        color: #ffffff;
+    }
+
+    .alert .btn-close {
+        box-sizing: content-box;
+        background-color: inherit;
+        color: #ffffff;
+        padding: 0.5rem;
+        border: 0;
+        opacity: 0.5;
+        font-size: 1rem;
+        line-height: 1rem;
+        cursor: pointer;
+    }
+
+        .alert .btn-close:hover {
+            opacity: 1;
+        }
+
+/* ==============================================
+# SWITCHER
+============================================== */
+/* # Switch-wrapper
+----------------------------------------------- */
+.switch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-direction: row;
+}
+
+    .switch-wrapper .switch-group {
+        display: flex;
+        align-items: center;
+        /*p, span{font-size: 0.750rem;}*/
+    }
+
+        .switch-wrapper .switch-group p {
+            margin: 0 0.25rem 0 0;
+        }
+
+/* # Switch
+----------------------------------------------- */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    margin-left: 10px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .switch .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #03559E;
+        transition: 0.4s;
+        border-radius: 20px;
+    }
+
+        .switch .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            left: 2px;
+            bottom: 2px;
+            background-color: #ffffff;
+            transition: 0.4s;
+        }
+
+    .switch input:checked + .slider {
+        background-color: #4CAF50;
+    }
+
+        .switch input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+/* ==============================================
+# MEDIAQUERIES
+============================================== */
+/* # Mobile
+-------------------------------------------------------------------- */
+@media (min-width: 425px) {
+    /* # Switch-wrapper */
+    .switch-wrapper .switch-group p, .switch-wrapper .switch-group span {
+        font-size: 1rem;
+    }
+}
+/* ==============================================
+# TABS
+============================================== */
+.tabs-container {
+    width: 100%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.tabs {
+    display: flex;
+    border: 1px solid #c4cddb;
+    border-bottom: none;
+    background-color: #edf5f3;
+}
+
+/* # Tabs button
+------------------------------------ */
+.tab-button {
+    padding: 10px 20px;
+    border: none;
+    background: #edf5f3;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.3s;
+    outline: none;
+    border-right: 1px solid #c4cddb;
+}
+
+    .tab-button.active {
+        background: #ffffff;
+    }
+
+    .tab-button:hover, .tab-button:focus {
+        background: #c4cddb;
+    }
+
+/* # Tab-content
+------------------------------------ */
+.tab-content {
+    background-color: #ffffff;
+    border: 1px solid #c4cddb;
+    padding: 20px;
+}
+
+.tab-pane {
+    display: none;
+}
+
+    .tab-pane.active {
+        display: block;
+    }
+
+/* # PANEL
+---------------------------------------------- */
+.panel {
+    background-color: #ffffff;
+    background-clip: border-box;
+    border-radius: 0.5rem;
+    border: 1px solid #c4cddb;
+    margin-bottom: 1rem;
+}
+
+    .panel .panel-header {
+        padding: 0.5rem 1rem;
+        background-color: #edf5f3;
+        color: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+        border-radius: 0.5rem 0.5rem 0 0;
+    }
+
+    .panel .panel-body {
+        padding: 1rem;
+    }
+
+    .panel footer.panel-footer {
+        background-color: #edf5f3;
+        padding: 1rem;
+        border-radius: 0 0 0.5rem 0.5rem;
+        text-align: left;
+    }
+
+/* # Elements for this proyect
+------------------------------------ */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .panel-header h3 {
+        margin-bottom: 0;
+    }
+
+    .panel-header button {
+        padding: 0.5rem;
+        border-radius: 0.25rem;
+        border: none;
+        cursor: pointer;
+        background-color: #edf5f3;
+    }
+
+        .panel-header button:hover {
+            background-color: #c4cddb;
+        }
+
+        .panel-header button i {
+            color: #1F2937;
+        }
+
+/* ==============================================
+# MODAL
+============================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    overflow: auto;
+}
+
+    .modal .modal-content {
+        background-color: #ffffff;
+        margin: 6% auto;
+        padding: 0;
+        border: 1px solid #c4cddb;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+        .modal .modal-content .modal-header,
+        .modal .modal-content .modal-body,
+        .modal .modal-content .modal-footer {
+            padding: 1rem;
+        }
+
+        .modal .modal-content .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #c4cddb;
+        }
+
+            .modal .modal-content .modal-header h2 {
+                margin: 0;
+            }
+
+            .modal .modal-content .modal-header .btn-close {
+                font-size: 24px;
+                font-weight: bold;
+                color: #c4cddb;
+                cursor: pointer;
+                transition: color 0.3s;
+            }
+
+                .modal .modal-content .modal-header .btn-close:hover {
+                    color: #1F2937;
+                }
+
+        .modal .modal-content .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .modal .modal-content .modal-footer {
+            border-top: 1px solid #c4cddb;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+/*Para este proyecto en particular*/
+.modal-footer button {
+    margin-right: auto;
+}
+
+/* ==============
+# MEDIAQUERIES
+============== */
+/* # Mobile
+----------------------------------------------- */
+/*A partir de 576px se aplicarán estos estilos*/
+/* # Tablet
+----------------------------------------------- */
+/*A partir de 768px se aplicarán estos estilos*/
+@media (min-width: 768px) {
+    .modal .modal-content {
+        width: 80%;
+        max-width: 1000px;
+    }
+}
+/* # Desktop
+----------------------------------------------- */
+/*A partir de 992px y 1200 se aplicarán estos estilos*/
+ul.secondary_menu {
+    display: flex;
+    padding: 0 0 2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+    ul.secondary_menu li {
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: border-color ease-in 0.5s;
+        flex: 0 0 auto;
+    }
+
+        ul.secondary_menu li a {
+            display: block;
+            padding: 5px 10px;
+            color: #1F2937;
+            text-decoration: none;
+        }
+
+        ul.secondary_menu li:hover {
+            border-bottom: 2px solid #E84A3C;
+        }
+
+            ul.secondary_menu li:hover a {
+                color: #E84A3C;
+                font-weight: bold;
+            }
+
+        ul.secondary_menu li.active {
+            border-bottom: 2px solid #E84A3C;
+        }
+
+            ul.secondary_menu li.active a {
+                color: #E84A3C;
+                font-weight: bold;
+            }
+
+/*# sourceMappingURL=main.css.map */

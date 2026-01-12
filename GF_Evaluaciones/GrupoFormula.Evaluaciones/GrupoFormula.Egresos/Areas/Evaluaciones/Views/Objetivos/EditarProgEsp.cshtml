@@ -1,0 +1,140 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ProgramacionFormacionDNC
+
+<style>
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+</style>
+
+<script src="~/assets/pages/scripts/components-select2.min.js"></script>
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Editar Especialistas</h4>
+    </div>
+
+
+
+    <div class="modal-body">
+        <input type="hidden" name="hdIdPrograma" id="hdIdPrograma" value="@Model.IdPrograma " />
+        <input type="hidden" name="hdNumEmpleadoAlta" id="hdNumEmpleadoAlta" value="@Model.NumEmpleadoAlta" />
+
+        <div class="col-md-12" style="padding: 0px;">
+            <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Especialista</label>
+                @Html.DropDownList("Empleado", (IEnumerable<SelectListItem>)ViewBag.Especialista,"Seleccionar...", new { id = "Empleado_Edit", @class = "form-control"})
+            </div>
+
+            <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                <label class="control-label" style="color: #BABABA; margin-top: 0%;">¿En qué es experto?</label>
+                <input type="text" class="form-control" id="Descripcion_Edit" />
+            </div>
+        </div>
+
+
+    </div>
+    <hr class="espaciador_10" />
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="GuardarEditProg();">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+
+        var jsonObj =  @Html.Raw(Json.Encode(ViewBag.LstProgramacion));
+
+        for (var i = 0; i < jsonObj.length; i++) {
+
+            debugger;
+
+            //var data = jsonObj[i].Clave_Puesto;
+            //var dataArray = data.toString().split(",");
+            //$("#Empleado_Edit").val(dataArray).trigger('change');
+
+            $("#Descripcion_Edit").val(jsonObj[i].EspecialistaDetalle);
+            $("#Empleado_Edit").val(jsonObj[i].Empleado);
+
+        }
+
+    });
+
+    function GuardarEditProg() {
+
+       /* var Empleadovar = [];*/
+        var IdProgramavar = $("#hdIdPrograma").val();
+
+        //var NombrePvar = $('#Empleado_Edit option:selected').toArray().map(item => item.text).join();
+        var Descripcionvar = $("#Descripcion_Edit").val();
+        var NuEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var Empleadovar = $("#Empleado_Edit").val();
+        var NombrePvar = $("#Empleado_Edit option:selected").text();
+
+
+        if (Empleadovar == '' || Descripcionvar == '') {
+
+            var nombreCampo = "";
+
+
+            if (Empleadovar == '') { nombreCampo = " Falta llenar el campo: Especialista"; }
+            else if (Descripcionvar == '') { nombreCampo = "Falta llenar el campo:¿En qué es experto?"; }
+
+            Swal.fire({
+                title: "Validé que todos los campos  hayan sido llenados. ",
+                text: nombreCampo,
+                icon: "error",
+                showCancelButton: false,
+                confirmButtonText: "Ok"
+            }).then((result) => {
+            });
+
+            varnext = false;
+            return;
+        }
+
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddUpdateProgramaFormacion_DNC", "Objetivos")",
+            data: {
+                Action: 2, IdPrograma: IdProgramavar, Empleado: Empleadovar, NombreCompleto: NombrePvar, EspecialistaDetalle: Descripcionvar, NumEmpleadoAlta: NuEmpleadoAltavar
+
+            },
+            //beforeSend: function () {
+            //    showLoader();
+            //},
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $('#modal-container_ProgramacionEdit').modal('hide');
+                        ListaTabla_Especialista();
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+    }
+
+</script>

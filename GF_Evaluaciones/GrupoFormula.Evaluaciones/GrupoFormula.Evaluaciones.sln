@@ -1,0 +1,101 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30011.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Evaluaciones", "GrupoFormula.Egresos\GrupoFormula.Evaluaciones.csproj", "{7E0DAEBE-28BF-4FF2-8C81-FC03A5D77EC6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{528EA365-7594-4BF1-89A9-C96B5ED7016E} = {528EA365-7594-4BF1-89A9-C96B5ED7016E}
+		{8CFE2166-29E1-4653-9934-6CE659A92077} = {8CFE2166-29E1-4653-9934-6CE659A92077}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Configuracion.DataAccess", "GrupoFormula.Polanco.Configuracion.DataAccess\GrupoFormula.Polanco.Configuracion.DataAccess.csproj", "{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Configuracion.Entities", "GrupoFormula.Polanco.Configuracion.Entities\GrupoFormula.Polanco.Configuracion.Entities.csproj", "{17B89F45-AB38-4F8A-8609-8E39EB4E1AA0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Configuracion.BusinessLogic", "GrupoFormula.Polanco.Configuracion.BusinessLogic\GrupoFormula.Polanco.Configuracion.BusinessLogic.csproj", "{E0C72942-776B-4517-9F86-A5EA14ADEDF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Utilities", "GrupoFormula.Polanco.Utilities\GrupoFormula.Polanco.Utilities.csproj", "{16AAD5AB-EA7A-4FEC-866D-8D5EA0DECEF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Configuracion.Service", "GrupoFormula.Polanco.Configuracion.Service\GrupoFormula.Polanco.Configuracion.Service.csproj", "{8CFE2166-29E1-4653-9934-6CE659A92077}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.Configuracion.ServiceHostIIS", "GrupoFormula.Polanco.Configuracion.ServiceHostIIS\GrupoFormula.Polanco.Configuracion.ServiceHostIIS.csproj", "{528EA365-7594-4BF1-89A9-C96B5ED7016E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrupoFormula.Polanco.CultureResources", "GrupoFormula.Polanco.CultureResources\GrupoFormula.Polanco.CultureResources.csproj", "{35966778-DC82-4BA2-B256-D2ADCD5A3E33}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7E0DAEBE-28BF-4FF2-8C81-FC03A5D77EC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E0DAEBE-28BF-4FF2-8C81-FC03A5D77EC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E0DAEBE-28BF-4FF2-8C81-FC03A5D77EC6}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E0DAEBE-28BF-4FF2-8C81-FC03A5D77EC6}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{17B89F45-AB38-4F8A-8609-8E39EB4E1AA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17B89F45-AB38-4F8A-8609-8E39EB4E1AA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17B89F45-AB38-4F8A-8609-8E39EB4E1AA0}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{17B89F45-AB38-4F8A-8609-8E39EB4E1AA0}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{E0C72942-776B-4517-9F86-A5EA14ADEDF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0C72942-776B-4517-9F86-A5EA14ADEDF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E0C72942-776B-4517-9F86-A5EA14ADEDF8}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{E0C72942-776B-4517-9F86-A5EA14ADEDF8}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{16AAD5AB-EA7A-4FEC-866D-8D5EA0DECEF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16AAD5AB-EA7A-4FEC-866D-8D5EA0DECEF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16AAD5AB-EA7A-4FEC-866D-8D5EA0DECEF8}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{16AAD5AB-EA7A-4FEC-866D-8D5EA0DECEF8}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{8CFE2166-29E1-4653-9934-6CE659A92077}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CFE2166-29E1-4653-9934-6CE659A92077}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CFE2166-29E1-4653-9934-6CE659A92077}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CFE2166-29E1-4653-9934-6CE659A92077}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{528EA365-7594-4BF1-89A9-C96B5ED7016E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{528EA365-7594-4BF1-89A9-C96B5ED7016E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{528EA365-7594-4BF1-89A9-C96B5ED7016E}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{528EA365-7594-4BF1-89A9-C96B5ED7016E}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{35966778-DC82-4BA2-B256-D2ADCD5A3E33}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35966778-DC82-4BA2-B256-D2ADCD5A3E33}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35966778-DC82-4BA2-B256-D2ADCD5A3E33}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{35966778-DC82-4BA2-B256-D2ADCD5A3E33}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {90A01594-3020-42E5-9CEA-F0FC756EA899}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 9
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/teamdevazure
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = GrupoFormula.Egresos\\GrupoFormula.Evaluaciones.csproj
+		SccProjectName1 = GrupoFormula.Egresos
+		SccLocalPath1 = GrupoFormula.Egresos
+		SccProjectUniqueName2 = GrupoFormula.Polanco.Configuracion.BusinessLogic\\GrupoFormula.Polanco.Configuracion.BusinessLogic.csproj
+		SccProjectName2 = GrupoFormula.Polanco.Configuracion.BusinessLogic
+		SccLocalPath2 = GrupoFormula.Polanco.Configuracion.BusinessLogic
+		SccProjectUniqueName3 = GrupoFormula.Polanco.Configuracion.DataAccess\\GrupoFormula.Polanco.Configuracion.DataAccess.csproj
+		SccProjectName3 = GrupoFormula.Polanco.Configuracion.DataAccess
+		SccLocalPath3 = GrupoFormula.Polanco.Configuracion.DataAccess
+		SccProjectUniqueName4 = GrupoFormula.Polanco.Configuracion.Entities\\GrupoFormula.Polanco.Configuracion.Entities.csproj
+		SccProjectName4 = GrupoFormula.Polanco.Configuracion.Entities
+		SccLocalPath4 = GrupoFormula.Polanco.Configuracion.Entities
+		SccProjectUniqueName5 = GrupoFormula.Polanco.Configuracion.Service\\GrupoFormula.Polanco.Configuracion.Service.csproj
+		SccProjectName5 = GrupoFormula.Polanco.Configuracion.Service
+		SccLocalPath5 = GrupoFormula.Polanco.Configuracion.Service
+		SccProjectUniqueName6 = GrupoFormula.Polanco.Configuracion.ServiceHostIIS\\GrupoFormula.Polanco.Configuracion.ServiceHostIIS.csproj
+		SccProjectName6 = GrupoFormula.Polanco.Configuracion.ServiceHostIIS
+		SccLocalPath6 = GrupoFormula.Polanco.Configuracion.ServiceHostIIS
+		SccProjectUniqueName7 = GrupoFormula.Polanco.CultureResources\\GrupoFormula.Polanco.CultureResources.csproj
+		SccProjectName7 = GrupoFormula.Polanco.CultureResources
+		SccLocalPath7 = GrupoFormula.Polanco.CultureResources
+		SccProjectUniqueName8 = GrupoFormula.Polanco.Utilities\\GrupoFormula.Polanco.Utilities.csproj
+		SccProjectName8 = GrupoFormula.Polanco.Utilities
+		SccLocalPath8 = GrupoFormula.Polanco.Utilities
+	EndGlobalSection
+EndGlobal

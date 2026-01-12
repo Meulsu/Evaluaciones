@@ -1,0 +1,1187 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionDetalleUIModel>
+
+<link href="~/Content/Polanco/Global/Plugins/bootstrap/css/Prueba.css" rel="stylesheet" />
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+</script>
+
+
+<style>
+    .display-hide {
+        display: none !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+
+    .zoom-80 {
+        zoom: 80%;
+    }
+
+    .zoom-85 {
+        zoom: 85%;
+    }
+
+    .zoom-90 {
+        zoom: 95%;
+    }
+    
+</style>
+
+<script>
+
+    $('#CheckAll').change(function () {
+
+
+        if ($(this).is(":checked")) {
+
+            $('.checkboxes').each(function (a) {
+                var sThisVal = ($(this).is(":Disabled") ? "1" : "0");
+                if (sThisVal == 0) {
+                    $(this).prop("checked", true);
+                }
+            })
+
+
+
+        } else {
+            $('.checkboxes').prop("checked", false);
+        }
+    });
+
+</script>
+<style>
+    .right1 {
+        text-align: right;
+    }
+
+    body {
+        padding: 1em;
+    }
+
+    input[type="checkbox"] {
+        -webkit-appearance: none; /* Hides the default checkbox style */
+        height: 1.5em;
+        width: 1.5em;
+        cursor: pointer;
+        position: relative;
+        -webkit-transition: .15s;
+        border-radius: 2em;
+        outline: 2px solid rgba(0,0,255,0.3);
+    }
+
+        input[type="checkbox"]:checked {
+            outline: 2px solid #A3BD31;
+        }
+
+            input[type="checkbox"]:before, input[type="checkbox"]:checked:before {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                line-height: 1.5em;
+                text-align: center;
+                color: #A3BD31;
+                /*  content: '✘';*/
+            }
+
+            input[type="checkbox"]:checked:before {
+                content: '✔';
+            }
+
+        input[type="checkbox"][disabled] {
+            background-color: rgba(211,211,211, .8);
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, .1)
+        }
+
+
+        input[type="checkbox"]:hover:before {
+            outline: 2px solid rgba(255,255,255,0.3);
+        }
+</style>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+@*<script src="~/Scripts/sweetalert2.all.min.js"></script>*@
+
+<div id="modal-container" class="modal fade"
+     tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodal1">
+            <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+        </div>
+
+    </div>
+</div>
+<div id="stack2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" style="width:65% !important;">
+        <div class="modal-content" id="Contentmodalprog">
+            <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+        </div>
+    </div>
+</div>
+<div id="modal-one" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document" style="width:65% !important">
+        <div class="modal-content" id="Contentmodalg">
+            <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+        </div>
+    </div>
+</div>
+
+<div id="modal-two" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodalgpr2">
+            <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+        </div>
+    </div>
+</div>
+
+@*<div id="modal-container" class="modal fade"
+         tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" id="Contentmodal1">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+
+        </div>
+    </div>
+    <div id="stack2" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" style="width:80%!important;">
+            <div class="modal-content" id="Contentmodalprog">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+    </div>*@
+<html>
+<body>
+    @if (Model.Count() > 0)
+    {
+        <div class="form-group" role="row" id="patientListColb" >
+
+            <input type="hidden" id="hdNumEmpleado" name="hdNumEmpleado" value="@ViewBag.NumEmpleado" />
+            <input type="hidden" name="hdEstatus" id="hdEstatus" value="" />
+            <input type="hidden" name="hdEvaluacionId" id="hdEvaluacionId" value="@Model.FirstOrDefault().EvaluacionId" />
+
+
+            @*@if (Model.FirstOrDefault().EstatusId == 2 || Model.FirstOrDefault().EstatusId == 3) //Cuando esta en Registro y Revision
+                {*@
+
+            @if (Model.Where(a => a.EstatusId == 3).Count() > 0)
+            {
+
+                @*<div class="table-toolbar">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <button type="button" class="btn btn-primary" id="Autorizar">Autorizar Objetivos</button> &nbsp;&nbsp;&nbsp;
+
+                            </div>
+                        </div>
+                    </div>*@
+            }
+            @*}*@
+            @*@if (Model.FirstOrDefault().EstatusId == 9 || Model.FirstOrDefault().EstatusId == 11) //Periodo Abierto y PndCalificarJusti
+                {
+                    <div class="table-toolbar">
+                        <div class="row">
+                            <div class="m-grid-col-md-12 left">
+
+                                <span class="glyphicon glyphicon-asterisk"> </span><label style="font-style:normal; font-size:small">Usa el signo de mas que se encuentra junto al numero de empleado para ver los Periodos disponibles de @Model.FirstOrDefault().TipoRevision</label>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                }*@
+
+            <p><strong>Administrativo</strong></p>
+            <table class="table table-striped table-bordered table-hover dt-responsive"  id="sample_1">
+                <thead>
+
+                    <tr>
+
+                        <th style="text-align:center" width="50">
+
+                        </th>
+                        @*-------------Autorizar de manera generica------------------------*@
+                        @*<th style="text-align:center">
+
+                            </th>*@
+                        @*-------------END Autorizar de manera generica------------------------*@
+                        <th style="text-align:center" width="20">Num. <br /> Empleado</th>
+                        <th>Nombre</th>
+                        <th width="50">Estatus</th>
+                        <th width="50">Evaluación</th>
+                        <th width="40">Calif.<br />Obj.70%</th>
+                        <th width="40">Calif.<br />Comp.30%</th>
+                        <th width="40">Calif.<br />final.</th>
+                        @*<th class="no-sort">Evaluar</th>*@
+                        <th id="Periodosth">&nbsp;</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        var LstAdmin = Model.Where(a => a.IdComportamientoEval == 0);
+
+
+                        for (int i = 0; i < LstAdmin.Count(); i++)
+
+                        {
+
+                            @Html.HiddenFor(Model => LstAdmin.ElementAt(i).NumeroEmpleado);
+                            var id_element = LstAdmin.ElementAt(i).NumeroEmpleado;
+                            var EvaluacionId = LstAdmin.ElementAt(i).EvaluacionId;
+
+                            <tr id="displaycolapsextract">
+                                @if (@LstAdmin.ElementAt(i).EstatusId == 2 || @LstAdmin.ElementAt(i).EstatusId == 3) //Cuando esta en Registro y Revision
+                                {
+                                    <td>
+                                        &nbsp;&nbsp;
+
+                                        <span data-toggle="tooltip"><label><strong>Revisión</strong></label></span>
+                                    </td>
+                                }
+                                else
+                                {
+                                    if (@LstAdmin.ElementAt(i).EstatusId == 12 || @LstAdmin.ElementAt(i).EstatusId == 4) //Autoevaluacion o ya calificado
+                                    {
+                                        <td onclick="validateObjEval(@id_element,@EvaluacionId,@LstAdmin.ElementAt(i).EstatusId,@LstAdmin.ElementAt(i).IdComportamientoEval,@LstAdmin.ElementAt(i).PromedioComp,'@LstAdmin.ElementAt(i).NombreCorto','@LstAdmin.ElementAt(i).NombreJefe',@LstAdmin.ElementAt(i).Promedio,@LstAdmin.ElementAt(i).NumeroEmpleadoJefe)">
+                                            <label><strong>Evaluar</strong></label>
+                                        </td>
+                                    }
+                                    if (@LstAdmin.ElementAt(i).EstatusId == 9) //Feedback
+                                    {
+                                        <td onclick="validate(@id_element,@EvaluacionId,@LstAdmin.ElementAt(i).EstatusId)">
+                                            <label><strong>Feedback</strong></label>
+                                        </td>
+                                    }
+                                    if (@LstAdmin.ElementAt(i).EstatusId == 1) //nuevo obje
+                                    {
+                                        <td onclick="validate(@id_element,@EvaluacionId,@LstAdmin.ElementAt(i).EstatusId)">
+                                            <label><strong> </strong></label>
+                                        </td>
+                                    }
+
+                                }
+
+                                @*-------------Autorizar de manera generica------------------------*@
+                                @*<td>
+                                        @if (Model.ElementAt(i).Autorizado == 1)
+                                        {
+                                            <a data-toggle="tooltip" data-placement="top" title="Autorizado" class="btn btn-link bg-success"><i class="fa fa-check"></i> Autorizado</a>
+
+                                        }
+                                        else
+                                        {
+                                            <div class="form-check text-success">
+                                                <input name="id_check" class="form-check-input" style="font-size:1rem;" type="checkbox" value="@Model.ElementAt(i).NumeroEmpleado">
+                                                <label class="form-check-label " for="flexCheckDefault" style="font-size: 1.4rem; padding-left:0.7rem;">Autorizar</label>
+                                            </div>
+                                        }
+
+                                    </td>*@
+                                @*-------------END Autorizar de manera generica------------------------*@
+                                <td style="text-align:center" id="tdClick" onclick="validate(@id_element,@EvaluacionId)" title="Ver Periodo de @LstAdmin.FirstOrDefault().TipoRevision">
+                                    @LstAdmin.ElementAt(i).NumeroEmpleado
+
+                                </td>
+                                <td>
+                                    @LstAdmin.ElementAt(i).NombreEmpleado
+
+                                </td>
+                                <td>
+                                    @if (LstAdmin.ElementAt(i).EstatusId == 3 && LstAdmin.ElementAt(i).Autorizado != 1) //Pendiente de autorizacion
+                                    {
+                                        <button type="button" class="btn btn-warning bold" data-toggle="tooltip" data-placement="top" title="El colaborador ha terminado de cargar sus objetivos. Estan pendientes de autorizar">@LstAdmin.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                        @*<h5>@Model.ElementAt(i).Estatus <span class="label label-warning"><i class="fa fa-warning" data-toggle="tooltip" data-placement="top" title="El colaborador ha terminado de cargar sus objetivos. Estan pendientes de autorizar"></i></span></h5>*@
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId == 3 && LstAdmin.ElementAt(i).Autorizado == 1)
+                                    {
+                                        <a data-toggle="tooltip" data-placement="top" title="Autorizado" class="btn btn-link bg-success"><i class="fa fa-check"></i> Autorizado</a>
+
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId == 9 && LstAdmin.ElementAt(i).EstatusPeriodo != 11) //Pendiente de carga de justificaciones
+                                    {
+                                        <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="Pendiente de carga de justificaciones por parte del colaborador no es posible realizar el Feedback aún.">@LstAdmin.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId == 9 && LstAdmin.ElementAt(i).EstatusPeriodo == 11) //Ya se cargaron justificaciones
+                                    {
+                                        <button type="button" class="btn btn-warning bold" data-toggle="tooltip" data-placement="top" title="El usuario ha cargado sus justificaciones. Acercate con el para realizar el Feedback.">@LstAdmin.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId < 3)
+                                    {
+                                        string titleEstatus = LstAdmin.ElementAt(i).EstatusId == 1 ? "El colaborador no ha cargado sus objetivos" : "El colaborador no ha finalizado sus objetivos aún. Cuando finalice podran ser autorizados.";
+
+                                        <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="@titleEstatus">@LstAdmin.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId == 12 && LstAdmin.ElementAt(i).Autoevaluacion == 1)
+                                    {
+                                        <button type="button" class="btn btn-success bold" style="background-color: #009688!important" data-toggle="tooltip" data-placement="top" title="El colaborador ha terminado de realizar su autoevaluación. Es momento de que realices su evaluación">@LstAdmin.ElementAt(i).Estatus <span class="badge" style="color: #009688!important"><i class="fa fa-check"></i></span></button>
+                                    }
+                                    else if (LstAdmin.ElementAt(i).EstatusId == 12 && LstAdmin.ElementAt(i).Autoevaluacion == 0)
+                                    {
+                                        <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="El colaborador se encuentra realizando su autoevaluación">@LstAdmin.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                    }
+                                    else
+                                    {
+                                        @LstAdmin.ElementAt(i).Estatus
+                                    }
+                                </td>
+                                <td>
+                                        @LstAdmin.ElementAt(i).DescripcionEv
+                                    </td>
+                                @if (@LstAdmin.ElementAt(i).IdComportamientoEval != 0)
+                                {
+                                    string ValorObj = "N/A";
+                                    <td>
+                                        @ValorObj;
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        <label id="promedioObjSubtabla">@decimal.Round(LstAdmin.ElementAt(i).PromedioObj, 2).ToString("G0")</label>
+                                    </td>
+                                }
+                                @if (@LstAdmin.ElementAt(i).IdComportamientoEval != 0)
+                                {
+                                    <td>
+                                        @{
+                                            string evaluacionCompetencia = string.Format("{0}", decimal.Round(LstAdmin.ElementAt(i).Promedio, 2).ToString("G0"));
+                                        }
+
+
+                                        <label id="promedioCompSubtabla">@evaluacionCompetencia</label>
+
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td>
+                                        @{
+                                            string evaluacionCompetencia = string.Format("{0}", decimal.Round(LstAdmin.ElementAt(i).PromedioComp, 2).ToString("G0"));
+                                        }
+
+                                        <label id="promedioCompSubtabla">
+                                            @evaluacionCompetencia
+                                        </label>
+
+                                    </td>
+                                }
+                                <td>
+                                    @{
+                                        string evaluacionfinal = string.Format("{0}-{1}", decimal.Round(LstAdmin.ElementAt(i).Promedio, 2).ToString("G0"), (!string.IsNullOrEmpty(LstAdmin.ElementAt(i).Rango) ? LstAdmin.ElementAt(i).Rango : "n/a"));
+                                    }
+
+                                    @evaluacionfinal
+
+                                </td>
+                                @*@if (@Model.ElementAt(i).EstatusId == 9 && @Model.ElementAt(i).BloqueoCalif == 1)
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                        </td>
+                                    }
+                                    @if (@Model.ElementAt(i).EstatusId == 10 && @Model.ElementAt(i).BloqueoCalif == 1) //Periodo Cerrado para justificación
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                        </td>
+                                    }
+                                    @if (@Model.ElementAt(i).EstatusId == 9 && @Model.ElementAt(i).BloqueoCalif == 0)
+                                    {
+                                        <td>
+                                            SIN OBJETIVOS CARGADOS
+                                        </td>
+                                    }
+                                    @if (@Model.ElementAt(i).EstatusId == 1 && @Model.ElementAt(i).BloqueoCalif == 0)
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' >Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary  modal-link disabled", style = "background: grey;" })
+                                        </td>
+                                    }*@
+                                @*@if (@Model.ElementAt(i).EstatusId == 11 && @Model.ElementAt(i).BloqueoCalif == 1 || @Model.ElementAt(i).EstatusId == 12 && @Model.ElementAt(i).IdComportamientoEval == 0) //Sera Pendiente de Calificar Justificaciones o Abierto AutoEvaluacion
+                                    {
+                                        Se va a quitar ya que se evaluara de otra manera
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon' class='glyphicon glyphicon-check'></i><span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0, PromedioComp = @Model.ElementAt(i).PromedioComp }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                        </td>
+
+                                    }*@
+                                @*@if (@Model.ElementAt(i).EstatusId == 12 && @Model.ElementAt(i).IdComportamientoEval != 0) //Abierto AutoEvaluacion y Perfiles especiales
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon' class='glyphicon glyphicon-check'></i><span id='Titulo' class='title'>Evaluar</span>", "_CuestionarioJefesEval", "Objetivos", routeValues: new { IdTipoComportamiento = @Model.ElementAt(i).IdComportamientoEval, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, NombreCorto = @Model.ElementAt(i).NombreCorto, NombreJefe = @Model.ElementAt(i).NombreJefe, Promedio = @Model.ElementAt(i).Promedio, NumJefe = Model.ElementAt(i).NumeroEmpleadoJefe }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                        </td>
+
+                                    }*@
+                                @*@if (@Model.ElementAt(i).EstatusId == 3 || @Model.ElementAt(i).EstatusId == 4) // lo podra ver El estatus 3 solo por revision  y estatus 4
+                                    {
+                                        if (@Model.ElementAt(i).IdComportamientoEval != 0)
+                                        {
+                                            <td>
+                                                @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_CuestionarioJefesEval_Edit", "Objetivos", routeValues: new { IdTipoComportamiento = @Model.ElementAt(i).IdComportamientoEval, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, Promedio = @Model.ElementAt(i).Promedio }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td>
+                                                @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0, PromedioComp = @Model.ElementAt(i).PromedioComp }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                            </td>
+                                        }
+                                    }*@
+                                @*@if (@Model.ElementAt(i).EstatusId == 4) // lo podra ver El  estatus 4 calificado pero bloqueado
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled" })
+                                        </td>
+
+                                    }*@
+                                @*@if (@Model.ElementAt(i).EstatusId == 2) // no ha finalizado
+                                    {
+                                        <td>
+                                            @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                        </td>
+                                    }*@
+
+                                @if (LstAdmin.ElementAt(i).EstatusId == 9 || LstAdmin.ElementAt(i).EstatusId == 11 || LstAdmin.ElementAt(i).EstatusId == 10)  //Cambio CH para que se muestre feedback despues de cerrar periodo
+                                {
+
+                                    <td>
+
+                                        @{
+                                            var varsubPropiedadesCont = LstAdmin.ElementAt(i).SubObjetivoPeriodoCont.AsEnumerable();
+
+                                            if (varsubPropiedadesCont != null)
+                                            {
+
+                                                @Html.Partial("_ObtenerPeriodosRows", varsubPropiedadesCont, new ViewDataDictionary { { "GroupIDModel", @id_element } });
+
+                                            }
+
+                                        }
+
+                                    </td>
+                                }
+
+                                @if (LstAdmin.ElementAt(i).EstatusId == 12 || LstAdmin.ElementAt(i).EstatusId == 4)  //Cambio CH para que se muestre feedback despues de cerrar periodo
+                                {
+
+                                    <td>
+
+                                        @{
+                                            var varsubObjetivosCont = LstAdmin.ElementAt(i).SubObjetivoEvaluarCont.AsEnumerable();
+
+                                            if (varsubObjetivosCont != null)
+                                            {
+
+                                                @Html.Partial("_ObtenerObjetivosRowsColab", varsubObjetivosCont, new ViewDataDictionary { { "GroupIDModel", @id_element } });
+
+                                            }
+
+                                        }
+
+                                    </td>
+                                }
+                                @if (@LstAdmin.ElementAt(i).EstatusId == 1 && (@LstAdmin.ElementAt(i).BloqueoCalif == 0 || LstAdmin.ElementAt(i).BloqueoCalif == 1))
+                                {
+                                    <td>
+                                        @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' >Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @LstAdmin.ElementAt(i).Tipo, EvaluacionId = @LstAdmin.ElementAt(i).EvaluacionId, NumEmpleado = @LstAdmin.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary  modal-link disabled", style = "background: grey;" })
+                                    </td>
+                                }
+                                @if (@LstAdmin.ElementAt(i).EstatusId == 2) // no ha finalizado
+                                {
+                                    <td>
+                                        @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @LstAdmin.ElementAt(i).Tipo, EvaluacionId = @LstAdmin.ElementAt(i).EvaluacionId, NumEmpleado = @LstAdmin.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                    </td>
+                                }
+
+                                @if (@LstAdmin.ElementAt(i).EstatusId == 3) // lo podra ver El estatus 3 solo por revision  y estatus 4
+                                {
+
+                                    <td>
+                                        @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @LstAdmin.ElementAt(i).Tipo, EvaluacionId = @LstAdmin.ElementAt(i).EvaluacionId, NumEmpleado = @LstAdmin.ElementAt(i).NumeroEmpleado, ValBandera = 0, PromedioComp = @LstAdmin.ElementAt(i).PromedioComp }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                    </td>
+
+                                }
+
+
+
+                                @*else
+                                    {
+                                        <td>
+                                        </td>
+                                    }*@
+
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+
+            @if (ViewBag.Operativo == 1)
+            {
+                <hr style="height: 4px; background-color: #DDDCDC;">
+
+                <p><strong>Operativo</strong></p>
+             
+                    <table class="table table-striped table-bordered table-hover dt-responsive" id="sampletable">
+                        <thead>
+
+                            <tr>
+
+                                <th style="text-align:center" width="20">
+
+                                </th>
+                                @*-------------Autorizar de manera generica------------------------*@
+                                @*<th style="text-align:center">
+
+                                    </th>*@
+                                @*-------------END Autorizar de manera generica------------------------*@
+                                <th style="text-align:center" width="20">Num. <br /> Empleado</th>
+                                <th>Nombre</th>
+                                <th width="50">Estatus</th>
+                                <th width="50">Evaluación</th>
+                                @*<th width="40">Calif.<br />Obj.</th>*@
+                                <th width="40">Calif.<br />Comp.100%</th>
+                                <th width="40">Calif.<br />final.</th>
+                                @*<th class="no-sort">Evaluar</th>*@
+                                <th width="40" id="Periodosth">&nbsp;</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+
+                                var LstOperativo = Model.Where(a => a.IdComportamientoEval == 6);
+
+                                for (int i = 0; i < LstOperativo.Count(); i++)
+
+                                {
+
+                                    @Html.HiddenFor(model => @LstOperativo.ElementAt(i).NumeroEmpleado);
+                                    var id_element = @LstOperativo.ElementAt(i).NumeroEmpleado;
+                                    var EvaluacionId = LstOperativo.ElementAt(i).EvaluacionId;
+
+                                    <tr id="displaycolapsextract">
+                                        @if (@LstOperativo.ElementAt(i).EstatusId == 2 || @LstOperativo.ElementAt(i).EstatusId == 3) //Cuando esta en Registro y Revision
+                                        {
+                                            <td>
+                                                &nbsp;&nbsp;
+
+                                                <span data-toggle="tooltip" title=@LstOperativo.ElementAt(i).NumeroEmpleado></span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            if (@LstOperativo.ElementAt(i).EstatusId == 12 || @LstOperativo.ElementAt(i).EstatusId == 4) //Autoevaluacion o ya calificado
+                                            {
+                                                <td onclick="validateObjEval(@id_element,@EvaluacionId,@LstOperativo.ElementAt(i).EstatusId,@LstOperativo.ElementAt(i).IdComportamientoEval,@LstOperativo.ElementAt(i).PromedioComp,'@LstOperativo.ElementAt(i).NombreCorto','@LstOperativo.ElementAt(i).NombreJefe',@LstOperativo.ElementAt(i).Promedio,@LstOperativo.ElementAt(i).NumeroEmpleadoJefe)">
+                                                    <label><strong>Evaluar</strong></label>
+                                                </td>
+                                            }
+                                            else //Feedback
+                                            {
+                                                <td onclick="validate(@id_element,@EvaluacionId,@LstOperativo.ElementAt(i).EstatusId)">
+                                                </td>
+                                            }
+                                        }
+
+                                        @*-------------Autorizar de manera generica------------------------*@
+                                        @*<td>
+                                                @if (Model.ElementAt(i).Autorizado == 1)
+                                                {
+                                                    <a data-toggle="tooltip" data-placement="top" title="Autorizado" class="btn btn-link bg-success"><i class="fa fa-check"></i> Autorizado</a>
+
+                                                }
+                                                else
+                                                {
+                                                    <div class="form-check text-success">
+                                                        <input name="id_check" class="form-check-input" style="font-size:1rem;" type="checkbox" value="@Model.ElementAt(i).NumeroEmpleado">
+                                                        <label class="form-check-label " for="flexCheckDefault" style="font-size: 1.4rem; padding-left:0.7rem;">Autorizar</label>
+                                                    </div>
+                                                }
+
+                                            </td>*@
+                                        @*-------------END Autorizar de manera generica------------------------*@
+                                        <td style="text-align:center" id="tdClick" onclick="validate(@id_element,@EvaluacionId)" title="Ver Periodo de @LstOperativo.FirstOrDefault().TipoRevision">
+                                            @LstOperativo.ElementAt(i).NumeroEmpleado
+
+                                        </td>
+                                        <td>
+                                            @LstOperativo.ElementAt(i).NombreEmpleado
+
+                                        </td>
+                                        <td>
+                                                @if (LstOperativo.ElementAt(i).EstatusId == 3 && LstOperativo.ElementAt(i).Autorizado != 1) //Pendiente de autorizacion
+                                                {
+                                                    <button type="button" class="btn btn-warning bold" data-toggle="tooltip" data-placement="top" title="El colaborador ha terminado de cargar sus objetivos. Estan pendientes de autorizar">@Model.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId == 3 && LstOperativo.ElementAt(i).Autorizado == 1)
+                                                {
+                                                    <a data-toggle="tooltip" data-placement="top" title="Autorizado" class="btn btn-link bg-success"><i class="fa fa-check"></i> Autorizado</a>
+
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId == 9 && LstOperativo.ElementAt(i).EstatusPeriodo != 11) //Pendiente de carga de justificaciones
+                                                {
+                                                    <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="Pendiente de carga de justificaciones por parte del colaborador no es posible realizar el Feedback aún.">@Model.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId == 9 && LstOperativo.ElementAt(i).EstatusPeriodo == 11) //Ya se cargaron justificaciones
+                                                {
+                                                    <button type="button" class="btn btn-warning bold" data-toggle="tooltip" data-placement="top" title="El usuario ha cargado sus justificaciones. Acercate con el para realizar el Feedback.">@Model.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId < 3)
+                                                {
+                                                    string titleEstatus = LstOperativo.ElementAt(i).EstatusId == 1 ? "El colaborador no ha cargado sus objetivos" : "El colaborador no ha finalizado sus objetivos aún. Cuando finalice podran ser autorizados.";
+
+                                                    <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="@titleEstatus">@LstOperativo.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId == 12 && LstOperativo.ElementAt(i).Autoevaluacion == 1)
+                                                {
+                                                    <button type="button" class="btn btn-warning bold" data-toggle="tooltip" data-placement="top" title="El colaborador ha terminado de realizar su autoevaluación. Es momento de que realices su evaluación">@LstOperativo.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else if (LstOperativo.ElementAt(i).EstatusId == 12 && LstOperativo.ElementAt(i).Autoevaluacion == 0)
+                                                {
+                                                    <button type="button" class="btn btn-info bold" data-toggle="tooltip" data-placement="top" title="El colaborador se encuentra realizando su autoevaluación">@LstOperativo.ElementAt(i).Estatus <span class="badge"><i class="fa fa-warning"></i></span></button>
+                                                }
+                                                else
+                                                {
+                                                    @LstOperativo.ElementAt(i).Estatus
+                                                }
+                                            </td>
+                                            <td>
+                                                @LstOperativo.ElementAt(i).DescripcionEv
+                                            </td>
+                                        @*@if (LstOperativo.ElementAt(i).IdComportamientoEval != 0)
+                                            {
+                                                string ValorObj = "N/A";
+                                                <td>
+                                                    @ValorObj;
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td>
+                                                    <label id="promedioObjSubtabla">@decimal.Round(LstOperativo.ElementAt(i).PromedioObj, 2).ToString("G0")</label>
+                                                </td>
+                                            }*@
+                                        @if (@LstOperativo.ElementAt(i).IdComportamientoEval != 0)
+                                        {
+                                            <td>
+                                                @{
+                                                    string evaluacionCompetencia = string.Format("{0}", decimal.Round(LstOperativo.ElementAt(i).Promedio, 2).ToString("G0"));
+                                                }
+
+
+                                                <label id="promedioCompSubtabla">@evaluacionCompetencia</label>
+
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td>
+                                                @{
+                                                    string evaluacionCompetencia = string.Format("{0}", decimal.Round(LstOperativo.ElementAt(i).PromedioComp, 2).ToString("G0"));
+                                                }
+
+                                                <label id="promedioCompSubtabla">
+                                                    @evaluacionCompetencia
+                                                </label>
+
+                                            </td>
+                                        }
+                                        <td>
+                                            @{
+                                                string evaluacionfinal = string.Format("{0}-{1}", decimal.Round(LstOperativo.ElementAt(i).Promedio, 2).ToString("G0"), (!string.IsNullOrEmpty(LstOperativo.ElementAt(i).Rango) ? LstOperativo.ElementAt(i).Rango : "n/a"));
+                                            }
+
+                                            @evaluacionfinal
+
+                                        </td>
+                                        @*@if (@Model.ElementAt(i).EstatusId == 9 && @Model.ElementAt(i).BloqueoCalif == 1)
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                                </td>
+                                            }
+                                            @if (@Model.ElementAt(i).EstatusId == 10 && @Model.ElementAt(i).BloqueoCalif == 1) //Periodo Cerrado para justificación
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                                </td>
+                                            }
+                                            @if (@Model.ElementAt(i).EstatusId == 9 && @Model.ElementAt(i).BloqueoCalif == 0)
+                                            {
+                                                <td>
+                                                    SIN OBJETIVOS CARGADOS
+                                                </td>
+                                            }
+                                            @if (@Model.ElementAt(i).EstatusId == 1 && @Model.ElementAt(i).BloqueoCalif == 0)
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' >Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary  modal-link disabled", style = "background: grey;" })
+                                                </td>
+                                            }*@
+                                        @*@if (@Model.ElementAt(i).EstatusId == 11 && @Model.ElementAt(i).BloqueoCalif == 1 || @Model.ElementAt(i).EstatusId == 12 && @Model.ElementAt(i).IdComportamientoEval == 0) //Sera Pendiente de Calificar Justificaciones o Abierto AutoEvaluacion
+                                            {
+                                                Se va a quitar ya que se evaluara de otra manera
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon' class='glyphicon glyphicon-check'></i><span id='Titulo' class='title'>Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0, PromedioComp = @Model.ElementAt(i).PromedioComp }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                                </td>
+
+                                            }*@
+                                        @*@if (@Model.ElementAt(i).EstatusId == 12 && @Model.ElementAt(i).IdComportamientoEval != 0) //Abierto AutoEvaluacion y Perfiles especiales
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon' class='glyphicon glyphicon-check'></i><span id='Titulo' class='title'>Evaluar</span>", "_CuestionarioJefesEval", "Objetivos", routeValues: new { IdTipoComportamiento = @Model.ElementAt(i).IdComportamientoEval, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, NombreCorto = @Model.ElementAt(i).NombreCorto, NombreJefe = @Model.ElementAt(i).NombreJefe, Promedio = @Model.ElementAt(i).Promedio, NumJefe = Model.ElementAt(i).NumeroEmpleadoJefe }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                                </td>
+
+                                            }*@
+                                        @*@if (@Model.ElementAt(i).EstatusId == 3 || @Model.ElementAt(i).EstatusId == 4) // lo podra ver El estatus 3 solo por revision  y estatus 4
+                                            {
+                                                if (@Model.ElementAt(i).IdComportamientoEval != 0)
+                                                {
+                                                    <td>
+                                                        @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_CuestionarioJefesEval_Edit", "Objetivos", routeValues: new { IdTipoComportamiento = @Model.ElementAt(i).IdComportamientoEval, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, Promedio = @Model.ElementAt(i).Promedio }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>
+                                                        @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0, PromedioComp = @Model.ElementAt(i).PromedioComp }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link" })
+                                                    </td>
+                                                }
+                                            }*@
+                                        @*@if (@Model.ElementAt(i).EstatusId == 4) // lo podra ver El  estatus 4 calificado pero bloqueado
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled" })
+                                                </td>
+
+                                            }*@
+                                        @*@if (@Model.ElementAt(i).EstatusId == 2) // no ha finalizado
+                                            {
+                                                <td>
+                                                    @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @Model.ElementAt(i).Tipo, EvaluacionId = @Model.ElementAt(i).EvaluacionId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                                </td>
+                                            }*@
+
+                                        @if (LstOperativo.ElementAt(i).EstatusId == 9 || LstOperativo.ElementAt(i).EstatusId == 11 || LstOperativo.ElementAt(i).EstatusId == 10)  //Cambio CH para que se muestre feedback despues de cerrar periodo
+                                        {
+
+                                            <td>
+
+                                                @{
+                                                    var varsubPropiedadesCont = LstOperativo.ElementAt(i).SubObjetivoPeriodoCont.AsEnumerable();
+
+                                                    if (varsubPropiedadesCont != null)
+                                                    {
+
+                                                        @Html.Partial("_ObtenerPeriodosRows", varsubPropiedadesCont, new ViewDataDictionary { { "GroupIDModel", @id_element } });
+
+                                                    }
+
+                                                }
+
+                                            </td>
+                                        }
+
+                                        @if (LstOperativo.ElementAt(i).EstatusId == 12 || LstOperativo.ElementAt(i).EstatusId == 4)  //Cambio CH para que se muestre feedback despues de cerrar periodo
+                                        {
+
+                                            <td>
+
+                                                @{
+                                                    var varsubObjetivosCont = LstOperativo.ElementAt(i).SubObjetivoEvaluarCont.AsEnumerable();
+
+                                                    if (varsubObjetivosCont != null)
+                                                    {
+
+                                                        @Html.Partial("_ObtenerObjetivosRowsColab", varsubObjetivosCont, new ViewDataDictionary { { "GroupIDModel", @id_element } });
+
+                                                    }
+
+                                                }
+
+                                            </td>
+                                        }
+                                        @if (@LstOperativo.ElementAt(i).EstatusId == 1 && @LstOperativo.ElementAt(i).BloqueoCalif == 0)
+                                        {
+                                            <td>
+                                                @Html.NoEncodeActionLink("<i id='Dib_icon'class='glyphicon glyphicon-check'></i> <span id='Titulo' >Evaluar</span>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @LstOperativo.ElementAt(i).Tipo, EvaluacionId = @LstOperativo.ElementAt(i).EvaluacionId, NumEmpleado = @LstOperativo.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary  modal-link disabled", style = "background: grey;" })
+                                            </td>
+                                        }
+                                        @if (@LstOperativo.ElementAt(i).EstatusId == 2) // no ha finalizado
+                                        {
+                                            <td>
+                                                @Html.NoEncodeActionLink("<i id='Dib_icon' class='fa fa-eye'></i> Ver", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = @LstOperativo.ElementAt(i).Tipo, EvaluacionId = @LstOperativo.ElementAt(i).EvaluacionId, NumEmpleado = @LstOperativo.ElementAt(i).NumeroEmpleado, ValBandera = 0 }, htmlAttributes: new { id = "btnEvaluar", @class = "btn btn-primary modal-link disabled", style = "background: grey;" })
+                                            </td>
+                                        }
+
+
+                                        @*else
+                                            {
+                                                <td>
+                                                </td>
+                                            }*@
+
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+
+            }
+        </div>
+    }
+
+</body>
+</html>
+<div id="dvMsg" class="modal" style="background-color:transparent; z-index:0;">
+    <div style="width:60%; height:70%; margin: 100px auto; background-color:white; border: 1px solid blue">
+        <div style="text-align:center"><h3 style="color:black; top:10px">Criterios para la evaluación de desempeño</h3></div>
+        <hr class="linea_punteada">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+            <label id="lblmensaje">Estimado Colaborador, con base en nuestra metodología 20/70/10 y para una Evaluación de Desempeño más objetiva, se le recomienda distribuir los rangos de calificaciones de la siguiente manera:</label>
+            <div id="divTableRango"></div>
+        </div>
+        <div style="text-align:center">
+            <button type="button" class="btn btn-primary" value="" onclick="closeMsg();">Cerrar</button>
+        </div>
+    </div>
+</div>
+<div id="modalComporta" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="margin: 100px auto; background-color:white;">
+        <div id="divNuevo" class="modal-content">
+        </div>
+    </div>
+</div>
+<div id="dvMsgRango2" class="modal" style="background-color:transparent; z-index:0;">
+    <div style="background-color:white; border: 1px solid blue">
+        <div style="text-align:center"><h3 style="color:black; top:10px">Resultado Calificación</h3></div>
+        <hr class="linea_punteada">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+            <label id="lblmensajeRango2"></label>
+        </div>
+        <div style="text-align:center">
+            <button type="button" class="btn btn-primary" value="" onclick="AgregarRango();">Continuar</button>
+            <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango2();">Cerrar</button>
+        </div>
+    </div>
+</div>
+<div id="dvMsgRangoCuestionario" name="dvMsgRangoCuestionario" class="modal" style="background-color:transparent; z-index:0;">
+    <div style="width: 50%; height: 30%; margin: 100px auto; background-color: white; border: 1px solid blue">
+        <div style="text-align:center"><h3 style="color:black; top:10px">Resultado Calificación</h3></div>
+        <hr class="linea_punteada">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+            <label id="lblmensajeRangoCuestionario"></label>
+        </div>
+        <div style="text-align:center">
+            <button type="button" class="btn btn-primary" value="" onclick="AgregarRango();">Continuar</button>
+            <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango2();">Cerrar</button>
+        </div>
+    </div>
+</div>
+<div id="dvMsgMensajeRangoCues" class="modal" style="background-color:transparent; z-index:0;">
+    <div style="width:50%; height:30%; margin: 100px auto; background-color:white; border: 1px solid blue">
+        <div style="text-align:center"><h3 style="color:black; top:10px">Resultado de la calificación</h3></div>
+        <hr class="linea_punteada">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+            <label id="lblmensajeRangoCues"></label>
+        </div>
+        <div style="text-align:center">
+            <button type="button" class="btn btn-primary" value="" onclick="FinalizarEvalFinal();">Aceptar</button>
+            <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango();">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="verObjetivos" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id="content-objetivos"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $('#Autorizar').on('click', function (e) {
+
+            var IDArray = [];
+                $('#sample_1 input[name=id_check]').each(function () {
+                if ($(this).is(':checked')) {
+                    IDArray.push($(this).val());
+                }
+            });
+
+
+    if (IDArray.length <= 0) {
+        toastr.warning('Seleccione al menos un Empleado.', 'Objetivos');
+        return;
+    }
+
+
+        var EvaluacionIdP = $("#hdEvaluacionId").val();
+
+        $.ajax({
+                type: 'POST',
+            url: "@Url.Action("AutorizadoEmpleados", "Objetivos")",
+            data: { EvaluacionId: EvaluacionIdP, EmpleadosIds: IDArray },
+            success: function (response) {
+
+                toastr.success('Se Autorizo Correctamente!!', "Aviso");
+                location.reload();
+
+                },
+            error: function (result) {
+                    alert('Ocurrio un Error');
+                }
+            });
+
+    });
+
+    function VerObjetivos(tipo, evaluacionId, numEmpleado, promedioComp) {
+
+        $("#content-objetivos").load("@Url.Action("_ObtenerColaboradores", "Objetivos")?Tipo=" + tipo + "&EvaluacionId=" + evaluacionId + "&NumEmpleado=" + numEmpleado + "&IdPeriodo=null&ValBandera=0&PromedioComp=" + promedioComp +"")
+        $("#verObjetivos").modal("show");
+        $('#verObjetivos').data('bs.modal').options.backdrop = 'static';
+
+    }
+
+    function closeMsgRango() {
+
+        toggle_visibility('dvMsgMensajeRangoCues');
+
+    };
+    function closeMsgRango2() {
+        toggle_visibility('dvMsgRangoCuestionario');
+    }
+
+
+</script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        hideLoader();
+        $('#dvMsgMensajeRangoCues').modal('hide');
+
+        var items = @Html.Raw(Json.Encode(Model.ToList()));
+
+        for (var i = 0; i < items.length; i++) {
+            var item = items[i];
+
+            if (item.EstatusId == 1) //sin objetivos cargados
+            {
+                $("#CheckAll").addClass('display-hide');
+                //$("#Periodosth").addClass('display-hide');
+                //$("#Periodosth").removeClass('display-hide');
+                //$("#Periodosth").prop('disabled', true);
+                //$("#tdClick").prop('disabled', true);
+
+            }
+        }
+
+    });
+
+
+    var TableDatatablesColreorder = function () {
+        var e = function () {
+            var e = $("#sample_1");
+            e.dataTable({
+                responsive: true,
+                destroy: true,
+                language: {
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }, emptyTable: "No hay datos disponibles en la tabla"
+                    , search: "Busqueda:"
+
+                },
+                buttons: [
+
+                ]
+                //, responsive: !0
+                , colReorder: {
+                    reorderCallback: function () { console.log("callback") }
+                }
+                , lengthMenu: [[5, 10, 15, 20, -1]
+                    , [5, 10, 15, 20, "All"]]
+                , pageLength: -1
+                , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+            })
+        },
+            o = function () {
+                var e = $("#sampletable");
+                e.dataTable({
+                    destroy: true,
+                    language: {
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }, emptyTable: "No hay datos disponibles en la tabla"
+                        , search: "Busqueda:"
+
+                    },
+                    buttons: [
+
+                    ]
+                    //, responsive: !0
+                    , colReorder: {
+                        reorderCallback: function () { console.log("callback") }
+                    }
+                    , lengthMenu: [[5, 10, 15, 20, -1]
+                        , [5, 10, 15, 20, "All"]]
+                    , pageLength: -1
+                    , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+                })
+            }; return {
+                init: function () {
+                    jQuery().dataTable && (e(), o())
+                }
+            }
+    }();
+
+
+    jQuery(document).ready(function () {
+        TableDatatablesColreorder.init()
+    });
+
+    function toggle_visibility(menu) {
+        var e = document.getElementById(menu);
+        if (e.style.display === 'block') {
+            e.style.display = 'none';
+        }
+        else {
+            e.style.display = 'block';
+        }
+    }
+
+</script>
+
+
+<script type="text/javascript">
+
+    // Initialize numeric spinner input boxes
+    //$(".numeric-spinner").spinedit();
+    // Initialize modal dialog
+    // attach modal-container bootstrap attributes to links with .modal-link class.
+    // when a link is clicked with these attributes, bootstrap will display the href content in a modal dialog.
+
+    $('body').on('click', '.modal-begin', function (e) {
+
+        e.preventDefault();
+        $(this).attr('data-target', '#modal-one');
+        $(this).attr('data-toggle', 'modal');
+    });
+    // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+    $('body').on('click', '.modal-close-btn', function () {
+
+        $('#modal-one').modal('hide');
+
+
+    });
+    //clear modal cache, so that new content can be loaded
+    $('#modal-one').on('hidden.bs.modal', function () {
+
+        $("#Contentmodalg").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+        $(this).removeData('bs.modal');
+
+    });
+
+
+    $('body').on('click', '.modal-image', function (e) {
+
+        e.preventDefault();
+        $(this).attr('data-target', '#modal-two');
+        $(this).attr('data-toggle', 'modal');
+    });
+    // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+    $('body').on('click', '.modal-close-btn', function () {
+
+        $('#modal-two').modal('hide');
+
+
+    });
+    //clear modal cache, so that new content can be loaded
+    $('#modal-two').on('hidden.bs.modal', function () {
+
+        $("#Contentmodalgpr2").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+        $(this).removeData('bs.modal');
+
+    });
+
+
+    $('body').on('click', '.modal-catpro', function (e) {
+
+
+        e.preventDefault();
+        $(this).attr('data-target', '#stack2');
+        $(this).attr('data-toggle', 'modal');
+    });
+
+
+    $('#stack2').on('hidden.bs.modal', function () {
+
+        $("#Contentmodalprog").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+        $(this).removeData('bs.modal');
+
+    });
+
+    $('#CancelModalCatalog').on('click', function () {
+
+        return false;
+    });
+
+
+
+    $('body').on('click', '.modal-link', function (e) {
+
+        e.preventDefault();
+        $(this).attr('data-target', '#modal-container');
+        $(this).attr('data-toggle', 'modal');
+    });
+
+
+    // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+    $('body').on('click', '.modal-close-btn', function () {
+
+        $('#modal-container').modal('hide');
+
+
+    });
+    //clear modal cache, so that new content can be loaded
+    $('#modal-container').on('hidden.bs.modal', function () {
+
+        $("#Contentmodal1").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+        $(this).removeData('bs.modal');
+
+    });
+    $('#CancelModal').on('click', function () {
+
+        return false;
+    });
+
+</script>

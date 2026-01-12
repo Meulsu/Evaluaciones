@@ -1,0 +1,56 @@
+﻿<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">Notificación</h4>
+    </div>
+
+
+    <div class="modal-body" style="height: 400px; ">
+
+        <div class="col-md-12" style="padding: 1px;">
+
+            <input type="hidden" name="hdTipoNecesidad" id="hdTipoNecesidad" value="@ViewBag.TipoNecesidad" />
+            <input type="hidden" name="hdId" id="hdId" value="@ViewBag.Id" />
+            <input type="hidden" name="hdNumEmpleadoAlta" id="hdNumEmpleadoAlta" value="@ViewBag.NumEmpeladoAlta" />
+
+            <div class="col-lg-12 col-md-3 zoom-80">
+                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios:</label>
+                <textarea type="text" class="form-control" id="Notificacion" placeholder="Campo de escritura."></textarea>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="GuardarNot();">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+    </div>
+</div>
+
+<script>
+    function GuardarNot() {
+
+        var TipoNecevar = $("#hdTipoNecesidad").val();
+        var Idvar = $("#hdId").val();
+        var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var Notificacionvar = $("#Notificacion").val();
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("MandarCorreoNotificacion", "Objetivos")',
+            dataType: "json",
+            data: { TipoNecesidad: TipoNecevar, Id: Idvar, NumEmpeladoAlta: NumEmpleadoAltavar, Necesidad: Notificacionvar },
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $('#modal-container_Notificacion').modal('hide');
+
+                    }
+                });
+            },
+        });
+    }
+</script>        

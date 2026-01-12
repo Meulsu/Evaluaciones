@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="ArrayOfGrupoMenu">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GrupoMenu" nillable="true" type="tns:GrupoMenu" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGrupoMenu" nillable="true" type="tns:ArrayOfGrupoMenu" />
+  <xs:complexType name="GrupoMenu">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Icono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdGrupoMenu" type="xs:int" />
+      <xs:element minOccurs="0" name="Modulos" nillable="true" type="tns:ArrayOfModuloGrupo" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreGrupo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Predeterminado" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GrupoMenu" nillable="true" type="tns:GrupoMenu" />
+  <xs:complexType name="ArrayOfModuloGrupo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ModuloGrupo" nillable="true" type="tns:ModuloGrupo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfModuloGrupo" nillable="true" type="tns:ArrayOfModuloGrupo" />
+  <xs:complexType name="ModuloGrupo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Accion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Area" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Controlador" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Icono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdGrupoMenu" type="xs:int" />
+      <xs:element minOccurs="0" name="IdModulo" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreModulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Predeterminado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Procesos" nillable="true" type="tns:ArrayOfProcesoModulo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ModuloGrupo" nillable="true" type="tns:ModuloGrupo" />
+  <xs:complexType name="ArrayOfProcesoModulo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProcesoModulo" nillable="true" type="tns:ProcesoModulo" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProcesoModulo" nillable="true" type="tns:ArrayOfProcesoModulo" />
+  <xs:complexType name="ProcesoModulo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Accion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Area" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Controlador" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Icono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdGrupoMenu" type="xs:int" />
+      <xs:element minOccurs="0" name="IdModulo" type="xs:int" />
+      <xs:element minOccurs="0" name="IdProceso" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NombreModulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Predeterminado" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProcesoModulo" nillable="true" type="tns:ProcesoModulo" />
+  <xs:complexType name="FiltrosUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AplicacionId" type="xs:int" />
+      <xs:element minOccurs="0" name="Contraseña" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OpcionConsulta" type="xs:int" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ValidaContraseña" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FiltrosUsuario" nillable="true" type="tns:FiltrosUsuario" />
+  <xs:complexType name="Usuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccesoASistema" type="xs:int" />
+      <xs:element minOccurs="0" name="Contraseña" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoElectronico" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Emisora" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FechaAlta" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Foto" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="Genero" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdExterno" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id_Emisora" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumEpleado" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Preferencias" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RolesPermisos" nillable="true" type="tns:ArrayOfRolesPermisosUsuario" />
+      <xs:element minOccurs="0" name="UltimoAcceso" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UsuarioId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="listaRoles" nillable="true" type="tns:ArrayOfRolesEnt" />
+      <xs:element minOccurs="0" name="listaRolesUniverso" nillable="true" type="tns:ArrayOfRolesEnt" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Usuario" nillable="true" type="tns:Usuario" />
+  <xs:complexType name="ArrayOfRolesPermisosUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RolesPermisosUsuario" nillable="true" type="tns:RolesPermisosUsuario" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRolesPermisosUsuario" nillable="true" type="tns:ArrayOfRolesPermisosUsuario" />
+  <xs:complexType name="RolesPermisosUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DescripcionGrupo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescripcionModulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescripcionPermiso" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescripcionProceso" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescripcionRol" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GrupoId" type="xs:int" />
+      <xs:element minOccurs="0" name="ModuloId" type="xs:int" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PermisoId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProcesoId" type="xs:int" />
+      <xs:element minOccurs="0" name="UsuarioId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RolesPermisosUsuario" nillable="true" type="tns:RolesPermisosUsuario" />
+  <xs:complexType name="ArrayOfRolesEnt">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RolesEnt" nillable="true" type="tns:RolesEnt" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRolesEnt" nillable="true" type="tns:ArrayOfRolesEnt" />
+  <xs:complexType name="RolesEnt">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Menu" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoleId" type="xs:int" />
+      <xs:element minOccurs="0" name="SystemCatalogID" type="xs:int" />
+      <xs:element minOccurs="0" name="listaPermisos" nillable="true" type="tns:ArrayOfPermissions" />
+      <xs:element minOccurs="0" name="listaPermisosUniverso" nillable="true" type="tns:ArrayOfPermissions" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RolesEnt" nillable="true" type="tns:RolesEnt" />
+  <xs:complexType name="ArrayOfPermissions">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Permissions" nillable="true" type="tns:Permissions" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPermissions" nillable="true" type="tns:ArrayOfPermissions" />
+  <xs:complexType name="Permissions">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DescriptionModulo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LongDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ModuleId" type="xs:short" />
+      <xs:element minOccurs="0" name="PermissionId" type="xs:short" />
+      <xs:element minOccurs="0" name="PermissionKey" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Permissions" nillable="true" type="tns:Permissions" />
+  <xs:complexType name="FiltrosRoles">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Contraseña" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NumeroPagina" type="xs:int" />
+      <xs:element minOccurs="0" name="Opcion" type="xs:int" />
+      <xs:element minOccurs="0" name="TamañoPagina" type="xs:int" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FiltrosRoles" nillable="true" type="tns:FiltrosRoles" />
+</xs:schema>

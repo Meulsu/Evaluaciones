@@ -1,0 +1,107 @@
+﻿
+
+<style>
+    .panel-group .panel {
+        border-radius: 0;
+        box-shadow: none;
+        border-color: #EEEEEE;
+    }
+
+    .panel-default > .panel-heading {
+        padding: 0;
+        border-radius: 0;
+        color: #212121;
+        background-color: #FAFAFA;
+        border-color: #EEEEEE;
+    }
+
+    .panel-title {
+        font-size: 14px;
+    }
+
+        .panel-title > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    .more-less {
+        float: right;
+        color: #212121;
+    }
+
+    .panel-default > .panel-heading + .panel-collapse > .panel-body {
+        border-top-color: #EEEEEE;
+    }
+
+    /* ----- v CAN BE DELETED v ----- */
+
+    .demo {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+</style>
+
+<div>
+    <input type="hidden" id="hdNumEmpleadoAlta" name="hdNumEmpleadoAlta" value="@ViewBag.NoEmpleadoAlta" />
+    <input type="hidden" id="hdEstatusDNC" name="hdNumEstatusDNC" value="@ViewBag.EstatusDNC" />
+    <div class="modal-header">
+      
+        <p><strong>Revisa la tabla con el nombre del especialista en cierta materia y autoriza si puede convertirse en instructor interno.</strong></p>
+    </div>
+
+    <div class="modal-body">
+
+        <table id="tabla_d" class="table table-bordered">
+
+            <thead class="" style="background-color: #f0f0f0;">
+                <tr>
+                    <th scope="col">NumEmpleado</th>
+                    <th scope="col">Nombre Completo</th>
+                    <th scope="col">Especialista</th>
+                    <th scope="col">Coloca una palomita si identificas que puede convertirse en instructor interno</th>
+                </tr>
+            </thead>
+
+            @if (ViewBag.Listado != null)
+            {
+                <tbody>
+
+                    @{
+                        foreach (var item in ViewBag.Listado)
+                        {
+                            <tr>
+                                <td>
+                                    @item.Clave_Puesto
+
+                                </td>
+                                <td>
+                                    @item.Nombre_Completo
+
+                                </td>
+                                <td>
+                                    @item.EspecialistaDetalle
+
+                                </td>
+                                <td>
+                                    <center><input type="checkbox" name="name" value="" /></center>
+                                </td>
+                            </tr>
+
+                        }
+                    }
+
+
+                </tbody>
+             }
+        </table>
+
+
+    </div>
+    <hr class="espaciador_10" />
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="Aceptar();">Aceptar</button>
+
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+    </div>
+</div>

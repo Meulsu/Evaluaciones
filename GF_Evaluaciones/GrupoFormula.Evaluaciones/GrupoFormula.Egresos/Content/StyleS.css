@@ -1,0 +1,247 @@
+﻿FONT {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+TD {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+TH {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+
+BODY {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+P {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+DIV {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+INPUT {
+    BORDER-TOP-COLOR: #000000;
+    BORDER-LEFT-COLOR: #000000;
+    BORDER-RIGHT-COLOR: #000000;
+    BORDER-BOTTOM-COLOR: #000000;
+    BORDER-TOP-WIDTH: 1px;
+    BORDER-LEFT-WIDTH: 1px;
+    FONT-SIZE: 12px;
+    BORDER-BOTTOM-WIDTH: 1px;
+    FONT-FAMILY: Verdana,Helvetica;
+    BORDER-RIGHT-WIDTH: 1px
+}
+
+TEXTAREA {
+    BORDER-TOP-COLOR: #000000;
+    BORDER-LEFT-COLOR: #000000;
+    BORDER-RIGHT-COLOR: #000000;
+    BORDER-BOTTOM-COLOR: #000000;
+    BORDER-TOP-WIDTH: 1px;
+    BORDER-LEFT-WIDTH: 1px;
+    FONT-SIZE: 12px;
+    BORDER-BOTTOM-WIDTH: 1px;
+    FONT-FAMILY: Verdana,Helvetica;
+    BORDER-RIGHT-WIDTH: 1px
+}
+
+SELECT {
+    BORDER-TOP-COLOR: #000000;
+    BORDER-LEFT-COLOR: #000000;
+    BORDER-RIGHT-COLOR: #000000;
+    BORDER-BOTTOM-COLOR: #000000;
+    BORDER-TOP-WIDTH: 1px;
+    BORDER-LEFT-WIDTH: 1px;
+    FONT-SIZE: 12px;
+    BORDER-BOTTOM-WIDTH: 1px;
+    FONT-FAMILY: Verdana,Helvetica;
+    BORDER-RIGHT-WIDTH: 1px
+}
+
+FORM {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px
+}
+
+A:link {
+    BACKGROUND: none;
+    COLOR: #363636;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+A:active {
+    BACKGROUND: none;
+    COLOR: #363636;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: underline
+}
+
+A:visited {
+    BACKGROUND: none;
+    COLOR: red;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+A:hover {
+    BACKGROUND: none;
+    COLOR: red;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: underline
+}
+
+.title {
+    BACKGROUND: none;
+    COLOR: #000000;
+    font-size: 10px
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.content {
+    BACKGROUND: none;
+    COLOR: #000000;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica
+}
+
+.block-title {
+    BACKGROUND: none;
+    COLOR: #FFFFFF;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica
+}
+
+.storytitle {
+    BACKGROUND: none;
+    COLOR: #363636;
+    FONT-SIZE: 12px;
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.storycat {
+    BACKGROUND: none;
+    COLOR: #363636;
+    FONT-SIZE: 12px;
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: underline
+}
+
+.boxtitle {
+    BACKGROUND: none;
+    COLOR: #363636;
+    FONT-SIZE: 12px;
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.boxcontent {
+    BACKGROUND: none;
+    COLOR: #000000;
+    FONT-SIZE: 12px;
+    FONT-FAMILY: Verdana, Helvetica
+}
+
+.option {
+    BACKGROUND: none;
+    COLOR: #000000;
+    FONT-SIZE: 12px;
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.tiny {
+    BACKGROUND: none;
+    COLOR: #000000;
+    FONT-SIZE: 12px;
+    FONT-WEIGHT: normal;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.titulo_pagina {
+    BACKGROUND: none;
+    COLOR: #FFFFFF;
+    FONT-SIZE: 15px;
+    FONT-WEIGHT: bold;
+    FONT-FAMILY: Verdana, Helvetica;
+    TEXT-DECORATION: none
+}
+
+.button {
+    border: 1px black solid;
+    font-family: verdana,Sans-Serif;
+    font-size: 8pt;
+    width: 100px;
+}
+
+.normalin {
+    FONT-FAMILY: Verdana,Helvetica;
+    FONT-SIZE: 12px;
+    COLOR: #FFFFFF;
+}
+
+.expandido {
+    color: black;
+    font-size: "10pt"
+}
+
+.contraido {
+    display: none
+}
+
+.envia {
+    border: 1px black solid;
+    font-family: verdana,Sans-Serif;
+    font-size: 8pt;
+    width: 100px;
+    color: ffffff;
+    background: 003366;
+}
+
+.boton1 {
+    border: none;
+    font-family: verdana,Sans-Serif;
+    font-size: 8pt;
+    width: 136px;
+    background: ffffff;
+}
+
+#PCL {
+    font-family: Verdana,Arial,Helvetica;
+    font-style: none;
+    font-weight: normal;
+    text-decoration: none;
+    font-size: 8pt;
+}
+
+#PTT {
+    font-family: Verdana,Arial,Helvetica;
+    font-size: 8pt;
+}
+
+#PST {
+    font-family: Verdana,Arial,Helvetica;
+    font-size: 8pt;
+}

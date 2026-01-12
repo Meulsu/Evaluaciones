@@ -1,0 +1,302 @@
+﻿<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+		<script src="Rechazado/src/jquery.countdown360.js" type="text/javascript" charset="utf-8"></script>
+
+</head>
+<body style="width: 650px;margin: 10px 40px;">
+
+    <div style="width: 25%; padding-top: -100px;  margin:auto; margin-bottom: -38px;">
+            
+            
+        	<div id="countdown"> </div></div>
+			<script type="text/javascript" charset="utf-8">
+
+		 	var countdown =  $("#countdown").countdown360({
+       	 	radius      : 47,
+         	seconds     : 5,
+         	fontColor   : '#FFFFFF',
+         	autostart   : false,
+         	onComplete  : function () { console.log('done') }
+		   });
+			countdown.start();
+			console.log('countdown360 ',countdown);
+		 	$(document).on("click","button",function(e){
+		 		e.preventDefault();
+		 		var type = $(this).attr("data-type");
+		 		if(type === "time-remaining")
+		 		{
+		 			var timeRemaining = countdown.getTimeRemaining();
+		 			alert(timeRemaining);
+		 		}
+		 		else
+		 		{
+		 			var timeElapsed = countdown.getElapsedTime();
+		 			alert(timeElapsed);
+		 		}
+		 	});
+		  </script>
+                
+        
+    
+		
+<script language="javascript">setTimeout("self.close();",6000)</script>
+
+
+
+</body>
+
+
+
+<table class="blueTable">
+<thead>
+
+<tr>
+<th style="padding-left: 28px; height: 35px"> Se cerrará en:
+    <div align="center">
+     <text style= "color:white; font-size: 14px;  font: verda">  </text>
+     </div>
+    
+</th>
+</tr>
+</thead>
+<tfoot>
+<tr>
+
+</tr>
+</tfoot>
+<tbody>
+ 
+
+
+ <tr style="border: 1px solid #ddd !important;">
+           
+            <td style='background:white; border: 3px solid #0066A3 !important; color:red; height: 80px; padding-left: 5px;  '>
+                
+                
+              <div style="float: left; width: 40%; margin-top: -40px;">  
+   
+   <div class="checkmark">
+  <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 161.2 161.2" enable-background="new 0 0 161.2 161.2" xml:space="preserve">
+<path class="path" fill="none" stroke="#green" stroke-miterlimit="10" d="M425.9,52.1L425.9,52.1c-2.2-2.6-6-2.6-8.3-0.1l-42.7,46.2l-14.3-16.4
+	c-2.3-2.7-6.2-2.7-8.6-0.1c-1.9,2.1-2,5.6-0.1,7.7l17.6,20.3c0.2,0.3,0.4,0.6,0.6,0.9c1.8,2,4.4,2.5,6.6,1.4c0.7-0.3,1.4-0.8,2-1.5
+	c0.3-0.3,0.5-0.6,0.7-0.9l46.3-50.1C427.7,57.5,427.7,54.2,425.9,52.1z"/>
+<circle class="path" fill="none" stroke="#e95005" stroke-width="4" stroke-miterlimit="10" cx="80.6" cy="80.6" r="62.1"/>
+<polyline class="path" fill="none" stroke="red" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points="00,150 
+	190 0"/>
+	
+	<polyline class="path" fill="none" stroke="red" stroke-width="6" stroke-linecap="round" stroke-miterlimit="10" points=" 240,250 
+	20 21.5, 1 "/>
+
+<circle class="spin" fill="none" stroke="#a30523" stroke-width="4" stroke-miterlimit="10" stroke-dasharray="12.2175,12.2175" cx="80.6" cy="80.6" r="73.9"/>
+
+</svg>
+  
+
+</div>
+
+
+<style>
+
+.checkmark {
+  width: 110px;
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  animation: dash 2s ease-in-out;
+  -webkit-animation: dash 2s ease-in-out;
+}
+
+.spin {
+  animation: spin 2s;
+  -webkit-animation: spin 2s;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+}
+
+p {
+  font-family: sans-serif;
+  color: pink;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 20px auto;
+  text-align: center;
+  animation: text .5s linear .4s;
+  -webkit-animation: text .4s linear .3s;
+}
+
+@-webkit-keyframes dash {
+ 0% {
+   stroke-dashoffset: 1000;
+ }
+ 100% {
+   stroke-dashoffset: 0;
+ }
+}
+
+@keyframes dash {
+ 0% {
+   stroke-dashoffset: 1000;
+ }
+ 100% {
+   stroke-dashoffset: 0;
+ }
+}
+
+@-webkit-keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+
+@-webkit-keyframes text {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1;
+  }
+
+  
+  @keyframes text {
+  0% {
+    opacity: 0; }
+  100% {
+    opacity: 1;
+  }
+}
+
+</style>
+   
+   
+   
+  </div>
+   
+
+  <div style=" padding-left: 15px; float:left; width: 55%">
+    <img src="Rechazado/carrito.png" style="width: 60%; height: auto;">
+  </div>
+   
+ 
+  <label style="padding-left: 39px;font-family:arial; font-size: 18px; color: black">  {Autorizado}
+   </label>
+           
+            
+           
+
+            </td>
+            
+ 
+            
+        </tr>
+
+
+
+
+<tr>
+
+<td style='background:white; border: 3px solid #0066A3 !important; color:red; height: 80px; padding-left: 5px;  '>
+                
+                
+                <div align="left">
+                
+                 <a href="http://pac2.grupoformula.com.mx">
+                     <img src="Rechazado/f3.jpg" style="width: 80%; height: auto; padding-left: 35px;"> </a>
+                 </div>
+
+    </td>
+</tr>
+</tbody>
+</table>
+  <img src="https://2.bp.blogspot.com/-TDImItzMxug/Wcp06IGQonI/AAAAAAAAFjk/3_6sE-7aa9Q3KrmEWfoUbXHN9R2jFFOqgCLcBGAs/s1600/colores.jpg" style="width: 100%; padding-top: 5px; margin-bottom: -50px; margin:auto; height:11px;">
+
+</body>
+<style>
+   
+   .time {
+        
+    padding-left: 140px;
+       margin-bottom: -35px;
+
+        
+    }
+
+
+
+table.blueTable {
+   
+    font-family:Verdana;
+    font-size: 14px;
+  border: 3px solid #0066A3;
+  background-color: #EEEEEE;
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+table.blueTable td, table.blueTable th {
+  border: 1px solid #AAAAAA;
+  padding: 3px 2px;
+}
+table.blueTable tbody td {
+  font-size: 13px;
+}
+table.blueTable tr:nth-child(even) {
+  background: white;
+}
+table.blueTable thead {
+  
+  background: red;
+ 
+  border-bottom: 2px solid #444444;
+}
+table.blueTable thead th {
+  font-size: 15px;
+  font-weight: bold;
+  color: #FFFFFF;
+  border-left: 2px solid #D0E4F5;
+}
+table.blueTable thead th:first-child {
+    height: 43px;
+  border-left: none;
+}
+
+table.blueTable tfoot {
+  font-size: 14px;
+  font-weight: bold;
+  color: #FFFFFF;
+ 
+
+  border-top: 2px solid #444444;
+}
+table.blueTable tfoot td {
+  font-size: 14px;
+}
+table.blueTable tfoot .links {
+  text-align: right;
+}
+table.blueTable tfoot .links a{
+  display: inline-block;
+  background: #1C6EA4;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+</style>
+
+

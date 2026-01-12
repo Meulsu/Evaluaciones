@@ -1,0 +1,551 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model  GrupoFormula.Testigos.Areas.Testigos.Models.CortesUIModel
+
+@{
+    ViewBag.Title = "ObtenerCortes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="page-content">
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "ObtenerCortes", "Cortes")
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <span>Cortes</span>
+            </li>
+        </ul>
+        <div class="page-toolbar">
+
+        </div>
+
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" style="width:80% !important">
+                <div id="Contentmodal1" class="modal-content">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="stack2" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" style="width:65% !important">
+                <div class="modal-content" id="Contentmodalprog">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-two" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content" id="Contentmodalgpr2">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="50" height="50" />&nbsp;Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet light bordered">
+
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="icon-settings font-blue-dark"></i>
+                <span class="caption-subject font-blue-dark sbold uppercase">Cortes</span>
+            </div>
+        </div>
+
+        <div class="modal container bs-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <!-- /.modal-content --><div class="modal-content" id='myModalContent'></div>
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+
+        <div class="portlet-body">
+
+            <div class="portlet box green">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>Filtros
+                    </div>
+                    <div class="tools">
+                        <a href="javascript:;" class="collapse"> </a>
+                    </div>
+                </div>
+                <div class="portlet-body form" id="Block">
+                    <!-- BEGIN FORM-->
+
+                    <form action="#" class="form-horizontal form-bordered">
+                        <div class="form-horizontal">
+                            @Html.AntiForgeryToken()
+                            @*<div id="alertErrores" class="alert alert-danger display-hide">
+                                <button class="close" data-close="alert"></button><input id="txtMensajeError" type="text" name="txtMensajeError" class="alert-danger" style="border:hidden; width:97%" />.
+                            </div>*@
+                            <div id="alertDatosValidos" class="alert alert-success display-hide">
+                                <button class="close" data-close="alert"></button><input id="txtMensajeExito" type="text" name="txtMensajeExito" class="alert-success" style="border:hidden; width:97%" />.
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="ibox float-e-margins">
+                                        <div id="inner" class="ibox-content">
+
+                                            <div id="fullCall"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Unidad de Negocio <span id="spnUnidad" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Id_BusinessUnit", (IEnumerable<SelectListItem>)ViewBag.Id_BusinessUnit, "Seleccionar...", new { id = "Id_BusinessUnit", @class = "form-control select2", onchange = "LlenarEmisoras(this.value)" })
+                                        <input id="txtMensajeUnidad" hidden type="text" name="txtMensajeUnidad" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Emisora <span id="spnEmisora" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Id_Radio", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { Id_Radio = "Id_Radio", @class = "form-control", onchange = "Desbloquear()" })
+                                        <input id="txtMensajeRadio" hidden type="text" name="txtMensajeRadio" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Fecha <span id="spnFecha" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    @*<label class="control-label col-md-4">
+                                            Fecha
+                                        </label>*@
+                                    <div class="col-md-8">
+                                        <div class="input-group input-daterange">
+                                            <span class="input-group-addon">de</span>
+                                            <i class="fa"></i>
+
+                                            <input type="text" class="form-control" id="FecIni" value="@ViewBag.fecha_inicialConsVig">
+                                            <span class="input-group-addon"> a </span>
+                                            <i class="fa"></i>
+
+                                            <input type="text" class="form-control" id="FecFin" value="@ViewBag.fecha_finalConsVig">
+                                        </div>
+                                        <input id="txtMensajeFecha" hidden type="text" name="txtMensajeFecha" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Estatus:
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Estatus", new SelectList(ViewBag.UEstatus, "Value", "Text"))
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                @*<div class="col-md-offset-5 col-md-6">
+
+                                        <input class="btn green alignright" onclick='BuscaAJAX()' value="Buscar" />&nbsp;&nbsp;
+                                        <input class="btn blue alignright" onclick="Limpiar_Filtros()" value="Limpiar Filtros" />
+
+                                    </div>*@
+                                <div class="col-md-offset-4 col-md-8">
+
+                                    @Html.NoEncodeActionLink("Agregar Cortes <i class='fa fa-plus'></i>", "Agregar Cortes", "_CreateCortes", "Cortes", htmlAttributes: new { @class = "btn green modal-catpro", @id = "Submit" })
+
+                                    &nbsp;&nbsp;
+                                    <a onclick='BuscaAJAX()' class="btn green" data-style="zoom-in" data-loading>
+                                        <span class="ladda-label">
+                                            <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar
+                                        </span>
+                                    </a>
+                                    &nbsp;&nbsp;
+                                    <a onclick='Limpiar_Filtros()' class="btn blue" data-style="zoom-in" data-loading>
+                                        <span class="ladda-label">
+                                            <i></i>&nbsp;&nbsp;Limpiar Filtros
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- END FORM-->
+                </div>
+            </div>
+
+            <div id="loader" class=" aletr" style="display:none">
+                <img src="~/Images/Polanco/ajax-loader.gif" class="inner" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+
+            <div id="inner" class="ibox-content">
+
+                <div id="fullCalModal"></div>
+
+            </div>
+
+
+            <script type="text/javascript">
+
+                $('body').on('click', '.modal-catpro', function (e) {
+                    e.preventDefault();
+                    $(this).attr('data-target', '#stack2');
+                    $(this).attr('data-toggle', 'modal');
+                });
+
+
+                $('#stack2').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalprog").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+                $('#CancelModalCatalog').on('click', function () {
+
+                    return false;
+                });
+
+
+                $('body').on('click', '.modal-link', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-container');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-container').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-container').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodal1").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+                $('#CancelModal').on('click', function () {
+
+                    return false;
+                });
+                $('body').on('click', '.modal-image', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-two');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-two').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-two').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalgpr2").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+            </script>
+
+        </div>
+
+    </div>
+
+    @*<div id="fullCalModal" tabindex="-1" role="dialog" hidden>
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div id="modalBody">
+                        <img src="~/Images/Polanco/ajax-loader.gif" width="90" height="90" />
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+    @*<div class="row">
+            <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                    <div id="inner" class="ibox-content">
+
+                        <div id="fullCalModal"></div>
+
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+
+    <div class="portlet-body" id="replacetarget">
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "en"
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+</script>
+
+<script type="text/javascript">
+
+    function LlenarEmisoras(val) {
+
+        var loading = "../../../Content/Otros/img/SpinnerRadioFormula.gif";
+        $("#Block").block({
+            overlayCSS: { backgroundColor: '#FFFFFF' },
+            message: "<img id='theImg' src='" + loading + "' width='50px' height='63px' />",
+            css: {
+                width: '350px',
+                top: '10px',
+                left: '',
+                right: '10px',
+                border: 'none',
+                padding: '5px',
+                backgroundColor: '#FFFFFF',
+                '-webkit-border-radius': '10px',
+                '-moz-border-radius': '10px',
+                opacity: .6,
+                color: '#fff'
+            }
+        });
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_CargaComboEmisoras", "Cortes")",
+                dataType: 'json',
+                //jsonpCallback: 'callback',
+                data: { Id_BusinessUnit: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var Radio = $("#Id_Radio");
+                        Radio.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            Radio.append(p);
+                        });
+                        $("#Block").unblock();
+                        $('#fullCall').hide();
+                        //$(Radio).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                        //document.getElementById("Id_Radio").value = '0'
+
+                    });
+                },
+                error: function (result) {
+                    alert(result);
+                }
+            });
+    }
+
+
+    function Limpiar_Filtros() {
+        document.getElementById("Id_BusinessUnit").value = "0";
+        document.getElementById("Id_Radio").value = "0";
+        document.getElementById("FecIni").value = "";
+        document.getElementById("Estatus").value = "";
+    }
+
+</script>
+
+<script type="text/javascript">
+
+function BuscaAJAX() {
+
+        var transicion = true;
+        if ($("#Id_BusinessUnit").val() == '') {
+            $("#txtMensajeUnidad").val('Seleccione una Unidad de Negocio.');
+            $('#txtMensajeUnidad').show(500);
+            $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+            ModoErrorSucess("Unidades", true);
+
+            transicion = false;
+        }
+        else {
+
+            ModoErrorSucess("Unidades", false);
+        }
+
+         if ($("#Id_Radio").val() == '' || $("#Id_Radio").val() == '0' ) {
+            $("#txtMensajeRadio").val('Seleccione una Emisora.');
+            $('#txtMensajeRadio').show(500);
+            $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+            ModoErrorSucess("Emisora", true);
+
+        transicion = false;
+        }
+        else {
+
+            ModoErrorSucess("Emisora", false);
+        }
+
+        if ($("#FecIni").val() == '' && $("#FecFin").val() == '' ) {
+                $("#txtMensajeFecha").val('Seleccione un Rango de Fechas.');
+                $('#txtMensajeFecha').show(500);
+                $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+                ModoErrorSucess("Fecha", true);
+
+                transicion = false;
+            }
+            else {
+
+                ModoErrorSucess("Fecha", false);
+            }
+    if (transicion == true) {
+
+            var Id_RadioP
+
+            var Id_UnidadP = $("#Id_BusinessUnit").val();
+
+            if ($("#Id_Radio").val() == "") {
+                Id_RadioP = 0;
+            }
+            else {
+                Id_RadioP = $("#Id_Radio").val();
+            }
+
+            var FechainiP = $("#FecIni").val();
+            var FechaFinP = $("#FecFin").val();
+            var EstatusP = $("#Estatus").val();
+
+
+            //var loading = "../../../Content/Otros/img/SpinnerRadioFormula.gif";
+            // $("#fullCalModal").html("<img id='theImg' src='" + loading + "' width='50px' height='63px' />");
+
+           /* $("#loader").show();*/
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_List", "Cortes", new { Area = "Testigos" })",
+                contentType: "html",
+                data: { Id_BusinessUnit: Id_UnidadP, Id_Radio: Id_RadioP, FechaIni: FechainiP, FechaFin: FechaFinP, Estatus: EstatusP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                    /*$("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    $("#loader").hide();
+                    alert("No hay datos");
+                }
+
+            });
+        }
+    }
+    function ModoErrorSucess(grupo, conError) {
+        switch (grupo) {
+            case "Unidades":
+                if (conError == true) {
+                    $("#spnUnidad").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spnUnidad").addClass('display-hide');
+                    $('#txtMensajeUnidad').hide(500);
+                }
+                break;
+
+            case "Emisora":
+                if (conError == true) {
+                    $("#spnEmisora").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spnEmisora").addClass('display-hide');
+                    $('#txtMensajeRadio').hide(500);
+                }
+                break;
+
+            case "Fecha":
+                if (conError == true) {
+                    $("#spnFecha").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spnFecha").addClass('display-hide');
+                    $('#txtMensajeFecha').hide(500);
+                }
+                break;
+        }
+    }
+</script>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#Submit").addClass('disabled', true);
+
+    }
+    );
+
+    function Desbloquear() {
+        $("#Submit").removeClass('disabled', false);
+    }
+
+    $('#Submit').click(function () {
+        var idUnidadP = $("#Id_BusinessUnit").val();
+        var idEmisoraP = $("#Id_Radio").val();
+
+        var path = '@Url.Action("_CreateCortes", "Cortes")' + "?id_unidad=" + idUnidadP + "+&id_emisora=" + idEmisoraP
+        $(this).attr("href", path);
+    });
+</script>
+
+
+
+

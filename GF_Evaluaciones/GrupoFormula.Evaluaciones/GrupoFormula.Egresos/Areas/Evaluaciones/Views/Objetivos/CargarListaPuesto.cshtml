@@ -1,0 +1,53 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.PuestosJefe>
+
+
+<div>
+
+    <table id="tablaPuestos" class="table table-bordered" style="border-radius: 3px !important; margin-left: 15px">
+
+        <thead class="" style="background-color: #f0f0f0;">
+            <tr>
+                <th scope="col" style="text-align:center">Avance</th>
+                <th scope="col">Puesto</th>
+                <th scope="col" style="text-align:center">Registro</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="text-align:center">
+                            @if (item.Conteo == 3)
+                            {
+                                <img width="28" height="28" src="https://img.icons8.com/pulsar-color/48/checked.png" />
+                            }
+                            else
+                            {
+                                <img width="28" height="28" src="https://img.icons8.com/ios/50/FA5252/clock--v1.png" />
+                            }
+                        </td>
+                        <td>@item.puesto.ToUpper()</td>
+                        <td style="text-align:center">
+                            <a onclick="AgregarRegistro('@item.clave_puesto', '@item.puesto');" title="Editar"><img width="28" height="28" src="https://img.icons8.com/arcade/64/add-rule.png" /></a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3"><center>No hay información para cargar</center></td>
+                </tr>
+            }
+
+
+        </tbody>
+    </table>
+</div>
+
+

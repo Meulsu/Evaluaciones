@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+@using System.Web.Optimization
+@using GrupoFormula.Polanco.Utilities
+@using GrupoFormula.Polanco.CultureResources
+
+@{
+    var idioma = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.ToLowerInvariant();
+}
+
+@helper selected(string c, string idioma)
+{
+    if (c == idioma)
+    {
+        @:checked="checked"
+    }
+}
+
+@if (Session["NoEmp"] == null)
+{
+    <script> window.location.href='@Url.Action("Index", "Login", new { Area = "" })'; </script>
+}
+
+<style>
+</style>
+
+
+<html lang="@IdiomaHelper.ObtieneIdiomaActual()" dir="@(IdiomaHelper.EsDerechaAIzquierda() ? "rtl" : "ltr" )">
+<head>
+    @*<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">*@
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Preview page of Metronic Admin Theme #1 for statistics, charts, recent events and reports" name="description" />
+    <meta content="" name="author" />
+
+    <title>Grupo Formula | Proyecto "Polanco"</title>
+
+    @Styles.Render("~/Idioma/css-css" + (IdiomaHelper.EsDerechaAIzquierda() ? "-rtl-css" : ""))
+
+    @Scripts.Render("~/bundles/Polanco/default-js")
+    @Scripts.Render("~/Scripts/Polanco/Global-js")
+    @Scripts.Render("~/Scripts/Polanco/Layout-js")
+
+    @Styles.Render("~/Content/Polanco/GlobalMandatory-css")
+    @Styles.Render("~/Content/Polanco/PageLevel-css")
+    @Styles.Render("~/Content/Polanco/ThemeGlobal-css")
+    @Styles.Render("~/Content/Polanco/ThemeLayout-css")
+
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+    <div class="page-wrapper">
+        <!-- BEGIN HEADER -->
+        <div class="page-header navbar navbar-fixed-top">
+            <!-- BEGIN HEADER INNER -->
+            <div class="page-header-inner ">
+                <!-- BEGIN LOGO -->
+                <div class="page-logo">
+
+
+                    <a href="@Url.Action("UrlRedirectHome", "Principal", new { Area = "Home" })">
+                        @*<img src="~/Images/Polanco/logo2.png" alt="logo" class="logo-default" />*@
+                        <img src="~/Images/Polanco/hrcorporate.png" alt="logo" class="logo-default" style="height:28px; width:127px" />
+
+                    </a>
+                    <div class="menu-toggler sidebar-toggler" id="FormatoHidde">
+                        <span></span>
+                    </div>
+                </div>
+                <!-- END LOGO -->
+                <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+                <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span></span>
+                </a>
+                <!-- END RESPONSIVE MENU TOGGLER -->
+                <!-- BEGIN TOP NAVIGATION MENU -->
+                <div class="top-menu">
+                    <ul class="nav navbar-nav pull-right">
+                        <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
+
+
+                            @*<img src="http://pac2.grupoformula.com.mx/Content/Otros/img/LogoPeque2.png" width="150" height="20" /></h3>*@
+
+                            @*<img src="~/Content/Otros/img/LogoPac2Azul.png" width="150" height="50" />*@
+                            @*<a href="index">
+                                    <div class="form-group" id="grupoIdiomas">
+                                        <div class="mt-radio-list">
+                                            <label class="mt-radio mt-radio-outline">
+                                                <input type="radio"  name="idioma_mx" value="idiomaMexico" /><img src="~/Images/Polanco/BanderaMexico.png" />
+                                                <span></span>
+                                            </label>
+                                            <label class="mt-radio mt-radio-outline">
+                                                <input type="radio" name="idioma_eua" value="idiomaEUA" /><img src="~/Images/Polanco/BanderaEEUU.png" />
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </a>*@
+
+                            @*@using (Html.BeginForm("EstablecerIdioma", "Principal", new { Area = "Home" }))
+                                {
+                                    <div class="form-group">
+                                        <label class="col-sm-2 control-label">Clouds</label>
+                                        <div class="col-sm-10">
+                                            <label class="radio-inline"> <input name="idioma" type="radio" id="en-us" value="en-us" @selected("en-us", idioma) > <img src="~/Images/Polanco/BanderaEEUU.png" style="width:21px; height:13px" /> </label>
+                                            <label class="radio-inline"> <input name="idioma" type="radio" id="es" value="es" @selected("es", idioma) > <img src="~/Images/Polanco/BanderaMexico.png" style="width:21px; height:13px" /> </label>
+                                        </div>
+                                    </div>
+                                }*@
+                        </li>
+
+
+
+                        <!-- END TODO DROPDOWN -->
+                        <!-- BEGIN USER LOGIN DROPDOWN -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <li class="dropdown dropdown">
+                            @{
+                                var NumEmpleado = Session["NoEmp"];
+
+
+                                var Valor = @NumEmpleado + ".jpg";
+
+                                var profileImg = "~/Images/perfil/" + @Valor;
+                                var absolutePath = HttpContext.Current.Server.MapPath(profileImg);
+
+                                <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
+
+                                    @if (System.IO.File.Exists(absolutePath))
+                                    {
+                                        <img alt="" class="img-circle" src="~/Images/perfil/@Valor" width="30" height="30" />
+                                    }
+
+                                    else
+                                    {
+                                        <img alt="" class="img-circle" src="~/Images/Polanco/Layout/avatarman.png" width="30" height="30" />
+                                    }
+                                    <span class="username username-hide-on-mobile"> @Session["NombreUsuario"] </span>
+                                    <i class="fa fa-angle-down"></i>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-default">
+
+                                    <li class="divider"> </li>
+                                    @*<li>
+                                            <a href="page_user_lock_1.html">
+                                                <i class="icon-lock"></i> Lock Screen
+                                            </a>
+                                        </li>*@
+                                    <li>
+                                        <a href=@Url.Action("Index", "Login", new { Area = "" })>
+                                            <i class="icon-key"></i> @Recursos.Salir
+                                        </a>
+                                    </li>
+                                </ul>
+                            }
+                        </li>
+
+                        <!-- END USER LOGIN DROPDOWN -->
+                        <!-- BEGIN QUICK SIDEBAR TOGGLER -->
+                        <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
+                        <!-- END QUICK SIDEBAR TOGGLER -->
+                    </ul>
+                </div>
+                <!-- END TOP NAVIGATION MENU -->
+            </div>
+            <!-- END HEADER INNER -->
+        </div>
+        <!-- END HEADER -->
+        <!-- BEGIN HEADER & CONTENT DIVIDER -->
+        <div class="clearfix"> </div>
+        <!-- END HEADER & CONTENT DIVIDER -->
+        <div class="page-container">
+            <!-- BEGIN SIDEBAR -->
+            <div class="page-sidebar-wrapper">
+                <div class="page-sidebar navbar-collapse collapse">
+                    <!--Aqui estaba el menu-->
+                    @*@Html.Partial("_MenuPrincipal")*@
+                    @{ Html.RenderAction("MenuPrincipal", "Principal", new { Area = "Home", strUsuario = Session["UsuarioId_Interno"] }); }
+                    @*@{ Html.RenderAction("Index", "Objetivos", new { Area = "Evaluaciones", Boton = "1" }); }*@
+                </div>
+            </div>
+            <!-- END SIDEBAR -->
+            <!-- BEGIN CONTENT -->
+            <div class="page-content-wrapper">
+                @RenderBody() <!--ANL-->
+            </div>
+            <!-- END CONTENT -->
+            <!-- BEGIN QUICK SIDEBAR -->
+            <a href="javascript:;" class="page-quick-sidebar-toggler">
+                <i class="icon-login"></i>
+            </a>
+
+            <!-- END QUICK SIDEBAR -->
+        </div>
+        <!-- END CONTAINER -->
+        <!-- BEGIN FOOTER -->
+        <div class="page-footer">
+            <div class="page-footer-inner">
+                2017-2018 &copy; Grupo Fórmula
+            </div>
+            <div class="scroll-to-top">
+                <i class="icon-arrow-up"></i>
+            </div>
+        </div>
+        <!-- END FOOTER -->
+    </div>
+    <!-- BEGIN QUICK NAV -->
+    @*<nav hidden class="quick-nav">
+
+
+            <ul>
+                <li>
+                    <a href="https://themeforest.net/item/metronic-responsive-admin-dashboard-template/4021469?ref=keenthemes" target="_blank" class="active">
+                        <span>Purchase Metronic</span>
+                        <i class="icon-basket"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://themeforest.net/item/metronic-responsive-admin-dashboard-template/reviews/4021469?ref=keenthemes" target="_blank">
+                        <span>Customer Reviews</span>
+                        <i class="icon-users"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://keenthemes.com/showcast/" target="_blank">
+                        <span>Showcase</span>
+                        <i class="icon-user"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="http://keenthemes.com/metronic-theme/changelog/" target="_blank">
+                        <span>Changelog</span>
+                        <i class="icon-graph"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>*@
+    @*<span aria-hidden="true" class="quick-nav-bg"></span>
+        <div class="quick-nav-overlay"></div>*@
+    <!-- END QUICK NAV -->
+    <!--[if lt IE 9]>
+    <script src="~/Scripts/Polanco/Global/Plugins/respond.min.js"></script>
+    <script src="~/Scripts/Polanco/Global/Plugins/excanvas.min.js"></script>
+    <script src="~/Scripts/Polanco/Global/Plugins/ie8.fix.min.js"></script>
+    <![endif]-->
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#clickmewow').click(function () {
+                $('#radio1003').attr('checked', 'checked');
+            });
+        });
+
+        (function ($) {
+            $("input[type = 'radio']").click(function () {
+                $(this).parents("form").submit(); // post form
+
+                return;
+            });
+        })(jQuery);
+    </script>
+
+    @*@section Scripts {
+            @Scripts.Render("~/bundles/jqueryval")
+
+            <script type="text/javascript">
+                //$(document).ready(function () {
+                //    $('#clickmewow').click(function () {
+                //        $('#radio1003').attr('checked', 'checked');
+                //    });
+                //});
+
+                (function ($) {
+                    debugger;
+
+                    $("input[type = 'radio']").click(function () {
+                        $(this).parents("form").submit(); // post form
+                    });
+
+                })(jQuery);
+
+
+            </script>
+        }*@
+</body>
+</html>
+<script src="~/Scripts/sweetalert2.all.min.js"></script>
+<script>
+
+    $(document).ready(function () {
+        var value = sessionStorage.getItem("MyId");
+
+
+        if (value != null) {
+
+            if (value == "page-sidebar-menu page-header-fixed page-sidebar-menu-closed") {
+                $("#FormatoHidde").click();
+            }
+        }
+    });
+
+    $("#FormatoHidde").on("click", function () {
+
+        var d = $("#ExpandMenu").attr("Class");
+
+        if ($("#ExpandMenu").hasClass("page-sidebar-menu-closed")) {
+            $("#ExpandMenu").removeClass("page-sidebar-menu  page-header-fixed page-sidebar-menu-closed").addClass("page-sidebar-menu  page-header-fixed");
+            var d = $("#ExpandMenu").attr("Class");
+            sessionStorage.setItem("MyId", d);
+
+        }
+        else {
+            $("#ExpandMenu").removeClass("page-sidebar-menu  page-header-fixed").addClass("page-sidebar-menu  page-header-fixed page-sidebar-menu-closed");
+            var d = $("#ExpandMenu").attr("Class");
+            sessionStorage.setItem("MyId", d);
+
+        }
+
+
+    });
+
+    function showLoader() {
+        Swal.fire({
+            title: 'Cargando...',
+            icon: 'info',
+            showDenyButton: false,
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showCancelButton: false,
+            showConfirmButton: false,
+
+        })
+    }
+
+    function hideLoader() {
+        Swal.close();
+    }
+
+    function toggle_visibility(menu) {
+        var e = document.getElementById(menu);
+        if (e.style.display === 'block') {
+            e.style.display = 'none';
+        }
+        else {
+            e.style.display = 'block';
+        }
+    }
+
+
+</script>
+

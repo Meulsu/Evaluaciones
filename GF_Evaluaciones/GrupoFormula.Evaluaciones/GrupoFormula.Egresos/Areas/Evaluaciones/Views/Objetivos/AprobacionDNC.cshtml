@@ -1,0 +1,942 @@
+﻿
+@{
+    ViewBag.Title = "AprobacionDNC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>AprobacionDNC</h2>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+      integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+<script src="~/Scripts/sweetalert2.all.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/charts.css/dist/charts.min.css">
+<style>
+    input {
+        text-transform: uppercase !important;
+    }
+
+    textarea {
+        text-transform: uppercase !important;
+    }
+
+    select {
+        text-transform: uppercase !important;
+    }
+
+    .display-hide {
+        display: none !important;
+    }
+</style>
+
+<style>
+    body {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .container-fluid {
+        margin-top: 50px;
+    }
+
+    label.control-label {
+        color: #A3A3A3 !important;
+    }
+
+    .zoom-80 {
+        zoom: 80%;
+    }
+
+    .title-fieldset {
+        color: cornflowerblue;
+        text-align: left;
+        padding-left: 3rem;
+        padding-top: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    .form-card {
+        text-align: left !important;
+    }
+
+    #section-etica {
+        padding-top: .5em !important;
+        padding-bottom: 3rem !important;
+    }
+
+
+
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+
+    .color {
+        background-color: grey;
+    }
+
+    .warning-text {
+        margin: 1rem 2rem 1rem 2rem;
+        border-radius: 0.37rem !important;
+        padding: 3px;
+    }
+
+        .warning-text p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+    /*-----------------------------------------------------------LINEA TIEMPO-------------------------------------------------------------*/
+
+    .text-center {
+        text-align: center;
+        color: #333;
+    }
+
+    .cont {
+        height: 100%;
+        /*left: calc(60% - 450px);*/
+        left: calc(40% - 450px);
+        padding: 0;
+        margin: 15px auto;
+        position: absolute;
+    }
+
+    #nprogress-bar {
+        -webkit-appearance: none;
+        width: 900px;
+        color: #CCC;
+        height: 2px;
+        margin: 0 auto;
+    }
+
+    #first, #second, #third, #fourth, #five, #six, #seven, #eight {
+        margin: 0px 0px 0px 40px;
+    }
+
+    #step span {
+        height: 70px;
+        width: 70px;
+        border-radius: 100% !important;
+        border: 3px solid #CCC;
+        background: #CCCCCC;
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        top: -9px;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 20px;
+        text-align: center;
+    }
+
+    #step {
+        height: 3rem;
+        width: 100%;
+    }
+
+        #step span i {
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 4rem;
+            /*padding-left: 1rem1;*/
+        }
+
+        #step .first {
+            left: -16px;
+        }
+
+
+        #step .second {
+            left: 100px;
+        }
+
+        #step .third {
+            left: 290px
+        }
+
+        #step .fourth {
+            left: 590px;
+        }
+
+        #step .five {
+            left: 890px;
+        }
+
+        #step .six {
+            left: 630px;
+        }
+
+        #step .seven {
+            left: 745px;
+        }
+
+        #step .eight {
+            left: 870px;
+        }
+
+    .detail {
+        position: relative;
+    }
+
+    #nprogress-bar::-webkit-progress-value { /* Changes line color */
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #nprogress-bar::-webkit-progress-bar { /* Changes background color */
+        background: #CCC;
+    }
+
+    #step .border-enabled {
+        border-color: #262b49;
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #step .border-finish {
+        border-color: #262b49;
+        background: #a5d6a7;
+        transition: all 0.4s ease-in-out;
+    }
+
+
+    /*
+
+        ------------------------------BAR---------------------------------*/
+    .progress {
+        border: 1px solid #B0B0B0;
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        height: 3rem;
+    }
+
+    .progress-2 {
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        border-left: solid #B0B0B0;
+        border-top: solid #B0B0B0;
+        border-right: solid #B0B0B0;
+        height: 3rem;
+    }
+
+    .bar {
+        width: 100%;
+        background: forestgreen;
+        box-shadow: inset 0px 12px 1.7px #FFFFFF33;
+        border-radius: 3px;
+        color: white;
+        text-align: center;
+        height: 3rem;
+    }
+
+        .bar.spanish {
+            background: dodgerblue;
+        }
+
+        .bar.italian {
+            background: indigo;
+        }
+
+        .bar.french {
+            background: darkblue;
+        }
+
+        .bar.croatian {
+            background: orange;
+        }
+
+        .bar.russian {
+            background: darkorange;
+        }
+
+        .bar.albanian {
+            background: tomato;
+        }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+    table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    th {
+        min-width: 15rem;
+        width: 15%;
+    }
+</style>
+<style>
+    body {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    .progress-container {
+        width: 100%;
+        background-color: #ddd;
+        border-radius: 20px !important;
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-bar {
+        height: 30px;
+        width: 0;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        text-align: center;
+        line-height: 30px;
+        color: white;
+        border-radius: 20px 0 0 20px !important;
+        transition: width 0.4s ease;
+        /*margin: 2px 2px 2px 4px;*/
+    }
+
+    .progress-text {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #555;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #6a11cb;
+        color: white;
+        border: none;
+        border-radius: 5px !important;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        button:hover {
+            background-color: #5b0ead;
+        }
+
+
+
+    /* primer barra */
+
+    .progress-containerr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 50%;
+        max-width: px;
+        background-color: #e0e0e0;
+        border-radius: 20px !important;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin: 0% 14% 2% 18%;
+    }
+
+    .progress-step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+        padding: 0 5px;
+    }
+
+        .progress-step::before {
+            content: attr(data-label);
+            display: block;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+    .progress-barr {
+        height: 30px;
+        width: 100%;
+        border-radius: 15px !important;
+        background-color: #d3d3d3;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-bar-inner {
+        height: 100%;
+        width: 0;
+        background-color: #234B7A;
+        transition: width 0.4s ease;
+        border-radius: 15px;
+    }
+
+    .progress-step.active .progress-bar-inner {
+        width: 100%;
+    }
+
+    .progress-separator {
+        width: 4px;
+        height: 40px;
+        background-color: #f7f7f7;
+        position: absolute;
+        right: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .progress-step:last-child .progress-separator {
+        display: none;
+    }
+
+    /*div.btns anterior-siguiente  */
+    .buttonBarra-text-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .form-control {
+        border-radius: 4px !important;
+    }
+
+    .modal-lg {
+        width: 1200px !important;
+    }
+</style>
+<style>
+    .panel-group .panel {
+        border-radius: 0;
+        box-shadow: none;
+        border-color: #EEEEEE;
+    }
+
+    .panel-default > .panel-heading {
+        padding: 0;
+        border-radius: 0;
+        color: #212121;
+        background-color: #FAFAFA;
+        border-color: #EEEEEE;
+    }
+
+    .panel-title {
+        font-size: 14px;
+    }
+
+        .panel-title > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    .more-less {
+        float: right;
+        color: #212121;
+    }
+
+    .panel-default > .panel-heading + .panel-collapse > .panel-body {
+        border-top-color: #EEEEEE;
+    }
+
+    /* ----- v CAN BE DELETED v ----- */
+
+    .demo {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .hr-fieldset {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        border: 0;
+        border-top: 1px solid #eee;
+        width: 95%;
+    }
+
+</style>
+
+
+<div class="page-content">
+    <input type="hidden" name="hdNumJefe" id="hdNumJefe" value="@ViewBag.NumJefe" />
+    <div class="col-md-12">
+        <div class="row" style="  margin-top:2%;">
+            <div class="col-lg-12 col-md-12 zoom-80">
+                <label>Objetivo: Identificar las áreas de oportunidad de las habilidades y competencias de los puestos que son parte de tu estructura para priorizarlos y alinearlos a la estrategia de la compañía. </label>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <div class="row" style="  margin-top:2%;">
+            <div class="col-lg-3 col-md-3 zoom-90">
+                <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Director:</label><br />
+                <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="Hector Aguilar" disabled />
+            </div>
+            <div class="col-lg-9 col-md-9 zoom-90">
+                <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Áreas a cargo: </label><br />
+                <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="SISTEMAS,DESARROLLO,SOPORTE TENICO,INFRAESTRUCTURA,REDES" disabled />
+            </div>
+        </div>
+    </div>
+    <hr class="espaciador_20" />
+    <div class="progress-containerr">
+        <div class="progress-step" data-label="Aprobación">
+            <img width="48" height="48" src="https://img.icons8.com/arcade/64/report-card.png" alt="settings" />
+            <div class="progress-barr" onclick="MostrardvdAprob()">
+                <div id="dvdaprobclick" class="progress-bar-inner"></div>
+            </div>
+            <div class="progress-separator"></div>
+        </div>
+        <div class="progress-step" data-label="Avances">
+            <img width="48" height="48" src="https://img.icons8.com/external-smashingstocks-flat-smashing-stocks/66/external-Rating-seo-services-smashingstocks-flat-smashing-stocks.png"
+                 alt="project-setup" />
+            <div class="progress-barr" onclick="MostrardvdAcance()">
+                <div id="dvdavancesclick" class="progress-bar-inner"></div>
+            </div>
+            <div class="progress-separator"></div>
+        </div>
+
+    </div>
+    <hr class="espaciador_20" />
+
+    <div id="dvd_aprob" class="col-md-12">
+        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingOne">
+                    <h4 class="panel-title">
+                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px;" class="">
+                                A. Área de evaluación: Conocimientos técnicos
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="col-lg-6 col-md-3 zoom-80" id="areaconoc">
+                                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Buscar por puesto:</label>
+                                @Html.DropDownList("clave_puesto", (IEnumerable<SelectListItem>)ViewBag.PuestosDir, "Seleccionar..", new { id = "clave_puesto", @class = "form-control", onchange = "FiltrarPuesto(this.value)" })
+                            </div>
+
+                            <div>
+                                <div id="divTablaConocTecTotal" style="border-radius: 4px!important;">
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingTwo">
+                    <h4 class="panel-title">
+                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px;" class="">
+                                B. Área de evaluación: Conocimientos de especialización.
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="col-lg-6 col-md-3 zoom-80" id="areaconoc">
+                                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Buscar por puesto:</label>
+                                @Html.DropDownList("clave_puesto", (IEnumerable<SelectListItem>)ViewBag.PuestosDir, "Seleccionar..", new { id = "clave_puesto", @class = "form-control", onchange = "FiltrarPuesto(this.value)" })
+                            </div>
+
+                            <div>
+                               
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingThree">
+                    <h4 class="panel-title">
+                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px;" class="">
+                                C. Área de evaluación: Habilidades blandas
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <div class="col-lg-6 col-md-3 zoom-80" id="areaconoc">
+                                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Buscar por puesto:</label>
+                                @Html.DropDownList("clave_puesto", (IEnumerable<SelectListItem>)ViewBag.PuestosDir, "Seleccionar..", new { id = "clave_puesto", @class = "form-control", onchange = "FiltrarPuesto(this.value)" })
+                            </div>
+
+                            <div>
+                               
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="dvdGrafica" class="row" style="padding:0px 10px 20px 43px!important" hidden>
+        <div class="col-lg-10">
+            <div class="panel panel-default">
+                <div class="panel-heading"><b>Reporte Avance de necesidades:</b> </div>
+                <div class="panel-body">
+                    <canvas id="myBarChart" width="100" height="50"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        const progressSteps = document.querySelectorAll('.progress-step');
+        progressSteps[0].classList.add('active');
+        progressSteps[0].querySelector('.progress-bar-inner').style.width = '100%';
+        $("#dvd_aprob").show();
+        var NumEmpleadoJefe = $("#hdNumJefe").val();
+        var ClavePuesto = "";
+
+           $.ajax({
+            type: "GET",
+                 url: "@Url.Action("lsttotalempleadostecnicos", "Objetivos")",
+                 data: { NumJefe: NumEmpleadoJefe, ClavePuesto: ClavePuesto},
+                 success: function (content) {
+                     debugger;
+                     $('#divTablaConocTecTotal').html(content);
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+           });
+
+
+        @*var labelsList = @Html.Raw(JsonSerializer.Serialize(Model.Select(x=> x.Articulo1).ToList()))
+
+        var totalesList = @Html.Raw(JsonSerializer.Serialize(Model.Select(x=> x.Total).ToList()));*@
+        //var ctx = document.getElementById('myChart').getContext('2d');
+        //            var myChart = new Chart(ctx, {
+        //                type: 'bar',
+        //                data: {
+        //                    labels: 'Prueba' ,
+        //                    datasets: [{
+        //                        label: '# de votos',
+        //                        data: 5 ,
+        //                        backgroundColor: [
+        //                            'rgba(255, 99, 132, 0.2)',
+        //                            'rgba(54, 162, 235, 0.2)',
+        //                            'rgba(255, 206, 86, 0.2)',
+        //                            'rgba(75, 192, 192, 0.2)',
+        //                            'rgba(153, 102, 255, 0.2)',
+        //                            'rgba(255, 159, 64, 0.2)'
+        //                        ],
+        //                        borderColor: [
+        //                            'rgba(255, 99, 132, 1)',
+        //                            'rgba(54, 162, 235, 1)',
+        //                            'rgba(255, 206, 86, 1)',
+        //                            'rgba(75, 192, 192, 1)',
+        //                            'rgba(153, 102, 255, 1)',
+        //                            'rgba(255, 159, 64, 1)'
+        //                        ],
+        //                        borderWidth: 1
+        //                    }]
+        //                },
+        //                options: {
+        //                    scales: {
+        //                        yAxes: [{
+        //                            ticks: {
+        //                                beginAtZero: true
+        //                            }
+        //                        }]
+        //                    }
+        //                }
+        //            });
+
+
+            });
+
+    function MostrardvdAprob() {
+
+        const progressSteps = document.querySelectorAll('.progress-step');
+        progressSteps[0].classList.add('active');
+        progressSteps[0].querySelector('.progress-bar-inner').style.width = '100%';
+        $("#dvdGrafica").hide();
+        $("#dvd_aprob").show();
+        progressSteps[1].classList.remove('active');
+
+    }
+
+    function MostrardvdAcance() {
+
+        const progressSteps = document.querySelectorAll('.progress-step');
+        progressSteps[1].classList.add('active');
+        progressSteps[0].classList.remove('active');
+        progressSteps[1].querySelector('.progress-bar-inner').style.width = '100%';
+        $("#dvd_aprob").hide();
+        $("#dvdGrafica").show();
+    }
+
+
+    function FiltrarPuesto(val) {
+
+        var NumEmpleadoJefe = $("#hdNumJefe").val();
+
+           $.ajax({
+            type: "GET",
+                 url: "@Url.Action("lsttotalempleadostecnicos", "Objetivos")",
+               data: { NumJefe: NumEmpleadoJefe, ClavePuesto: val},
+                 success: function (content) {
+                     debugger;
+                     $('#divTablaConocTecTotal').html(content);
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+           });
+
+    }
+
+
+
+    function toggleIcon(e) {
+        debugger;
+        $(e.target)
+            .prev('.panel-heading')
+            .find(".more-less")
+            .toggleClass('glyphicon-plus glyphicon-minus');
+    }
+    $('.panel-group').on('hidden.bs.collapse', toggleIcon);
+    $('.panel-group').on('shown.bs.collapse', toggleIcon);
+</script>
+<script>
+    // Bar Chart Example
+    var controlBar = document.getElementById("myBarChart");
+
+    //new Chart(controlBar, {
+    //    type: 'bar',
+    //    data: {
+    //        labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+    //        datasets: [{
+    //            label: "Revenue",
+    //            backgroundColor: "#BB2100",
+    //            borderColor: "rgba(2,117,216,1)",
+    //            data: [4215, 5312, 6251, 7841, 9821, 14984],
+
+    //            backgroundColor: ["#BB2100", "#03B100", "#0083B1", "#0800B1", "#EBFA00", "#FA00D8"],
+    //            borderColor: "#000000",
+    //            borderWidth: 0,
+    //            data: [4215, 5312, 6251, 7841, 9821, 14984],
+    //        }],
+    //    },
+    //    options: {
+    //        scales: {
+    //            y: {
+    //                beginAtZero: true
+    //            }
+    //        }
+    //    }
+    //});
+
+
+
+     jQuery.ajax({
+                url: '@Url.Action("ReportePuestos", "Objetivos")',
+                type: "GET",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: { NumDirec: 1213 },
+                success: function (data) {
+
+                    /*console.log(data);*/
+
+                    var arrayPuesto = [];
+                    var arrayCantidad = [];
+                    var arrayNumEmpleado = [];
+
+                    for (var i = 0; i < data.length; i++) {
+
+                        /*console.log(data[i].mes)*/
+                        arrayPuesto.push(data[i].puesto)
+                        arrayCantidad.push(data[i].Conteo)
+                        arrayNumEmpleado.push(data[i].empleado)
+                    }
+
+                    console.log(arrayPuesto)
+                    console.log(arrayCantidad)
+
+                    var controlBar1 = document.getElementById("myBarChart");
+
+                    var graficoBar1 = new Chart(controlBar1, {
+                        type: 'bar',
+                        data: {
+                            labels: arrayPuesto,
+                            datasets: [{
+                                label: "Total avances",
+                                backgroundColor: "#0003b1",
+                                //backgroundColor: [
+                                //    'rgba(255, 99, 132, 0.2)',
+                                //    'rgba(54, 162, 235, 0.2)',
+                                //    'rgba(255, 206, 86, 0.2)',
+                                //    'rgba(75, 192, 192, 0.2)',
+                                //    'rgba(153, 102, 255, 0.2)',
+                                //    'rgba(255, 159, 64, 0.2)'
+                                //],
+                                borderColor: "#0003b1",
+                                borderWidth: 0,
+                                data: arrayCantidad,
+                                minBarLength: 3,
+                            }],
+                        },
+                        options: {
+                            scales: {
+                                x: {
+                                    gridLines: {
+                                        display: true
+                                    },
+                                },
+                                y: {
+                                    ticks: {
+                                        beginAtZero: true
+                                    },
+                                    gridLines: {
+                                        display: true
+                                    }
+                                },
+                            },
+                            legend: {
+                                display: true
+                            },
+                            onClick(event, elements) {
+                                debugger;
+                                if (elements.length === 1) {
+                                    debugger;
+                                    const selected = arrayNumEmpleado[elements[0].index];
+                                      Swal.fire({
+                                        icon: 'info',
+                                        title: '¿Estas seguro de mandar un recordatorio al lider del puesto?',
+                                        confirmButtonText: 'OK',
+                                    }).then((result) => {
+                                        $.ajax({
+                                        type: 'POST',
+                                        url: "@Url.Action("MandarRecordatorio", "Objetivos")",
+                                        data: {
+                                            NomEmpleado: selected                                        },
+                               
+                                        success: function (data) {
+                                            Swal.fire({
+                                                title: data.Result,
+                                                icon: "success",
+                                                showCancelButton: false,
+                                                showConfirmButton: true
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                   
+                                                }
+                                            });
+                                        },
+                                        error: function (result) {
+                                            alert('Ocurrio un Error');
+                                        }
+
+                                    });
+                                    });
+                                }
+                            }
+                        }
+                    });
+
+
+                },
+                error: function (error) {
+                    console.log(error)
+                }
+        });
+
+
+
+    //var graficoBar = new Chart(controlBar, {
+    //    type: 'bar',
+    //    data: {
+    //        labels: ["January", "February", "March", "April", "May", "June"],
+    //        datasets: [{
+    //            label: "Revenue",
+    //            backgroundColor: "#BB2100",
+    //            borderColor: "rgba(2,117,216,1)",
+    //            data: [4215, 5312, 6251, 7841, 9821, 14984],
+
+    //            backgroundColor: ["#BB2100", "#03B100", "#0083B1", "#0800B1", "#EBFA00", "#FA00D8"],
+    //            borderColor: "#000000",
+    //            borderWidth: 0,
+    //            data: [4215, 5312, 6251, 7841, 9821, 14984],
+    //        }],
+    //    },
+    //    options: {
+    //        scales: {
+    //            x: {
+    //                time: {
+    //                    unit: 'month'
+    //                },
+    //                gridLines: {
+    //                    display: true
+    //                },
+    //                ticks: {
+    //                    maxTicksLimit: 6 //=> cuantos puntos X aparareceran
+    //                }
+    //            },
+    //            y: {
+    //                ticks: {
+    //                    min: 0,
+    //                    max: 15000,
+    //                    maxTicksLimit: 4 //=> cuantos puntos Y aparareceran
+    //                },
+    //                gridLines: {
+    //                    display: true
+    //                }
+    //            },
+    //        },
+    //        legend: {
+    //            display: false // => activalo si deseas ver leyenda
+    //        }
+    //    }
+    //});
+</script>

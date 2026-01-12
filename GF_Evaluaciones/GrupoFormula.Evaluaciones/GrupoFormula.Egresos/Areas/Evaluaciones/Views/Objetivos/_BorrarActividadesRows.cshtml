@@ -1,0 +1,166 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ActividadesUIModel>
+
+<script src="~/Scripts/bootbox.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+
+<script>
+    function UpdateProjectDiv(data) {
+
+        //var idgroup = '#Id_Elemento' + [Id_Elemento];
+        //var idloadfile = '#loadfile' + [Id_Elemento];
+        populateDivaskindustries($("#patientList"), data);
+        //$("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+
+    }
+
+    function populateDivaskindustries(div,data) {
+
+        div.replaceWith(data);
+        //$("span.dtr-data").find(idgroup).replaceWith(data);
+    }
+
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+        //var idloadfile = '#loadfile' + data.Id_Elemento;
+        //$(idloadfile).css({ "display": "none" });
+        $('#modal-container').modal('hide');
+        toastr.success("Se Elminó Correctamente!!", "Aviso");
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+</script>
+
+
+<div class="modal-body">
+
+    @using (Ajax.BeginForm("DeleteSubActividades", "Objetivos", new AjaxOptions
+    {
+        HttpMethod = "Post",
+        OnSuccess = "SuccessMessage",
+        OnFailure = "FailMessage",
+    }))
+    {
+        @Html.AntiForgeryToken()
+
+
+    <form class="form-horizontal" role="form">
+
+        <input type="hidden" name="Id_Elemento" id="Id_Elemento" value="@ViewBag.Id_Elemento" />
+        <input type="hidden" name="Id_Actividad" id="Id_Actividad" value="@ViewBag.Actividad_id" />
+        <input type="hidden" value="@ViewBag.Description" name="Descripcion">
+        <input type="hidden" value="@ViewBag.Periodo" name="Periodo" />
+        <input type="hidden" value="@ViewBag.ObjetivoId" name="Id_Objetivo" />
+        <input type="hidden" name="Evaluacion_Id" id="Evaluacion_Id" value="@ViewBag.EvaluacionId" />
+        <input type="hidden" name="NumEmpleado" id="NumEmpleado" value="@ViewBag.NumEmpleado"  />
+
+
+        @{
+
+
+        var idgroup = "#Id_Elemento" + @ViewBag.Id_Elemento;
+
+
+        }
+
+        <div class="form-body">
+            <div class="form-group">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-warning "></i>BORRAR ACTIVIDADES
+                    </div>
+
+                </div>
+
+                <div class="form-body">
+                    <div class="form-group">
+                        <table class="table table-striped  table-hover table-checkable order-column dataTable no-footer" id="borrar" role="grid" aria-describedby="sample_1_info">
+
+                            <thead>
+                                <tr role="row">
+
+                                    <th tabindex="0" aria-controls="sample_1" style="width: 78px;" rowspan="1" colspan="1"> Esta Seguro de Eliminar el Registro  @ViewBag.Description , Periodo @ViewBag.Periodo </th>
+
+                                </tr>
+                            </thead>
+
+                            <tr>
+                                <td colspan="3">
+
+                                    <div class="row">
+
+                                        <button type="button" class="btn  btn-danger"
+                                                data-dismiss="modal">
+                                            <i class="fa fa-close"></i>
+                                        </button>
+                                        <button type="button" id="approve-btn"
+                                                class="btn  blue" onclick='BorrarActividad()'>
+                                            <i class="fa fa-check"></i>
+                                        </button>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+    </form>
+
+        <div id="result"></div>
+
+    }
+</div>
+<script>
+    function BorrarActividad() {
+
+        debugger;
+
+               var IdActividadvar = $('#Id_Actividad').val();
+               var Id_Elementovar = $("#Id_Elemento").val();
+               var Evaluacion_Idvar = $("#Evaluacion_Id").val();
+               var NumEmpleadovar = $("#NumEmpleado").val();
+
+               $.ajax({
+                type: "POST",
+                cache: false,
+                url: "@Url.Action("DeleteSubActividades", "Objetivos")",
+                data: { Id_Actividad: IdActividadvar, Id_Elemento: Id_Elementovar, Evaluacion_Id: Evaluacion_Idvar, NumEmpleado: NumEmpleadovar},
+                   success: function (data) {
+                       debugger;
+                       SuccessMessage(data);
+               
+                   
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+
+            });
+
+
+    }
+
+</script>

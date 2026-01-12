@@ -1,0 +1,136 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Testigos.Models.Menu>
+<style>
+    .dropdown-menu > li /* Para evitar la selección de texto */ {
+        position: relative;
+        -webkit-user-select: none; /* Chrome/Safari */
+        -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* IE10+ */
+        /* Las reglas a continuación no están implementadas en los navegadores todavía */
+        -o-user-select: none;
+        user-select: none;
+        cursor: pointer;
+    }
+
+    .dropdown-menu .sub-menu {
+        right: 100%;
+        position: absolute;
+        top: 0;
+        display: none;
+        margin-top: -1px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right-color: #fff;
+        box-shadow: none;
+    }
+
+    .left-caret:after, .right-caret:after {
+        content: "";
+        border-bottom: 5px solid transparent;
+        border-top: 5px solid transparent;
+        display: inline-block;
+        height: 0;
+        vertical-align: middle;
+        width: 0;
+        margin-right: 5px;
+    }
+
+    .right-caret:after {
+        border-right: 5px solid #292828;
+    }
+
+    .left-caret:after {
+        border-left: 5px solid #292828;
+    }
+
+    .nav-welcome {
+        line-height: 3;
+        text-align: center;
+    }
+
+    .nav-out {
+        line-height: 3;
+    }
+
+</style>
+
+
+@if (Model != null)
+{
+
+<ul class="page-sidebar-menu  page-header-fixed " id="ExpandMenu" data-keep-expanded="true" data-auto-scroll="true" data-slide-speed="200" style="padding-top: 20px">
+    <li class="sidebar-toggler-wrapper hide">
+        <div class="sidebar-toggler">
+            <span></span>
+        </div>
+    </li>
+
+    <li class="heading">
+        <h3 class="uppercase"> EVALUACIONES </h3>
+    </li>
+
+    @foreach (var item in Model)
+    {
+        <li class="nav-item @ViewBag.MenuSleccionadoTestigos" id="idhorarios">
+            <a href="@Url.Action(item.Accion, item.Controlador, new { Boton=item.ModuleKey, Area = item.Area})" class="nav-link">
+                <i class="fa @item.Icono"></i>
+                <span class="title">@item.NombreGrupo</span>
+            </a>
+        </li>
+    }
+  
+</ul>
+
+}
+
+
+
+<script>
+
+
+
+    function clickTutorial() {
+
+        $("#idCompras").removeClass("open");
+        $("#idAutorizacion").removeClass("open");
+        $("#subTut1").removeClass("active");
+        $("#subTut2").removeClass("active");
+
+    }
+
+    function Consulta() {
+        if ($(location).attr('hostname') == 'localhost') {
+            window.location.href = "/Compras/Inicio";
+        } else {
+            window.location.href = "http://gfdesarrollo01/PortalCompras/Compras/Inicio";
+        }
+    }
+
+    function Tutorial() {
+        if ($(location).attr('hostname') == 'localhost') {
+            window.location.href = "/Compras/Inicio";
+        } else {
+            window.location.href = "http://gfdesarrollo01/PortalCompras/Compras/Inicio";
+        }
+    }
+
+
+    function Autorizacion() {
+        if ($(location).attr('hostname') == 'localhost') {
+            window.location.href = "/Autorizacion/Autorizacion";
+        } else {
+            window.location.href = "http://gfdesarrollo01/PortalCompras/Autorizacion/Autorizacion";
+        }
+    }
+
+    function Dashboard() {
+        if ($(location).attr('hostname') == 'localhost') {
+            window.location.href = "/Dashboard/Dashboard";
+        } else {
+            window.location.href = "http://gfdesarrollo01/PortalCompras/Dashboard/Dashboard";
+        }
+
+    }
+
+</script>
+

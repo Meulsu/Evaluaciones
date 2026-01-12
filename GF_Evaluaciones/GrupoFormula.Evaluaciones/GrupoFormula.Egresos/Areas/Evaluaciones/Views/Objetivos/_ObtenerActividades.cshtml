@@ -1,0 +1,216 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ActividadesUIModel>
+
+<script src="~/Scripts/bootbox.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+<script>
+
+    function UpdateProjectDiv(data, Id_Elemento) {
+
+        var idgroup = '#Id_Elemento' + [Id_Elemento];
+        var idloadfile = '#loadfile' + [Id_Elemento];
+        populateDivmssindustries($(idgroup), data, idgroup);
+        $("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+
+    }
+
+    function populateDivmssindustries(div, data, idgroup) {
+
+
+        div.replaceWith(data);
+        $("span.dtr-data").find(idgroup).replaceWith(data);
+
+    }
+
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view, data.Id_Elemento);
+        var idloadfile = '#loadfile' + data.Id_Elemento;
+        $(idloadfile).css({ "display": "none" });
+        $('#modal-container').modal('hide');
+        toastr.success("Se inserto correctamente", "Guardado Exitosamente");
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+    }
+
+</script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel">Agregar Actividades</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="hdObjetivo" id="hdObjetivo" value="@ViewBag.ObjetivoId " />
+        <input type="hidden" name="hdEvaluacion" id="hdEvaluacion" value="@ViewBag.EvaluacionId " />
+        <input type="hidden" name="hdNumEmpleado" id="hdNumEmpleado" value="@ViewBag.NumEmpleado " />
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @{
+
+
+                var idgroup = "#Id_Elemento" + @ViewBag.Id_Elemento;
+
+
+            }
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-2">
+                        Actividad <span id="spnActividad" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-10">
+                        <textarea rows="2" cols="40" id="txtActividad" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-2">
+                        Comentarios <span id="spnComentarios" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-10">
+                        <textarea rows="2" cols="40" id="txtComentarios" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-2">
+                        Periodo <span id="spnPeriodo" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-10">
+                        <div class="input-group select2-bootstrap-append">
+
+                            @Html.DropDownList("idPeriodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, new { id = "idPeriodo", @class = "form-control select2 css-select", @multiple = "multiple" })
+
+                            <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" data-select2-open="multiappend">
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+}
+
+<div class="modal-footer">
+    <div class="col-md-12">
+        <button type="button" class="btn green" data-dismiss="modal">Cancelar</button>
+        <a onclick='GuardarActividad()' class="btn green" data-style="zoom-in" data-loading>
+            <span class="ladda-label">
+                <i></i>&nbsp;&nbsp;Guardar
+            </span>
+        </a>
+    </div>
+</div>
+
+
+
+<script src="~/assets/pages/scripts/components-select2.min.js"></script>
+
+
+<script type="text/javascript">
+
+      function GuardarActividad() {
+        var transicion = true;
+
+          var multiArray = [];
+          multiArray = $("#idPeriodo").val();
+
+
+
+        if ($("#txtActividad").val() == '') {
+
+            $("#spnActividad").removeClass('display-hide');
+            $("#txtActividad").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnActividad").addClass('display-hide');
+          }
+
+          if ($("#txtComentarios").val() == '') {
+
+              $("#spnComentarios").removeClass('display-hide');
+              $("#txtComentarios").css("border", "1px solid red");
+
+              transicion = false;
+          }
+          else {
+              $("#spnComentarios").addClass('display-hide');
+          }
+
+        //  if ($("#idPeriodo").val() == '') {
+
+        //      $("#spnPeriodo").removeClass('display-hide');
+        //      $("#idPeriodo").css("border", "1px solid red");
+
+        //    transicion = false;
+        //}
+        //else {
+        //      $("#spnPeriodo").addClass('display-hide');
+
+        //}
+
+    if (transicion == true) {
+
+
+
+        var ActividadP = $("#txtActividad").val();
+        var ObservacionesP = $("#txtComentarios").val();
+        //var PeriodoP = $("#idPeriodo").val();
+        var PeriodoP = multiArray;
+        var ObjetivoP = $("#hdObjetivo").val();
+        var EvaluacionesP = $("#hdEvaluacion").val();
+        var NumEmpleadoP = $("#hdNumEmpleado").val();
+
+
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("AgregarActividades", "Objetivos")?Id_Elemento=' + ObjetivoP + ' &EvaluacionId=' + EvaluacionesP + ' &PeriodoId=' + PeriodoP + '&Descripcion=' + ActividadP + '&NumeroEmpleado=' + NumEmpleadoP + '&Observaciones=' + ObservacionesP,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                    SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+    }
+</script>

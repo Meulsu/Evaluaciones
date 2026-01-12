@@ -1,0 +1,3124 @@
+﻿
+
+<style>
+    .panel-group .panel {
+        border-radius: 0;
+        box-shadow: none;
+        border-color: #EEEEEE;
+    }
+
+    .panel-default > .panel-heading {
+        padding: 0;
+        border-radius: 0;
+        color: #212121;
+        background-color: #FAFAFA;
+        border-color: #EEEEEE;
+    }
+
+    .panel-title {
+        font-size: 14px;
+    }
+
+        .panel-title > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    .more-less {
+        float: right;
+        color: #212121;
+    }
+
+    .panel-default > .panel-heading + .panel-collapse > .panel-body {
+        border-top-color: #EEEEEE;
+    }
+
+    /* ----- v CAN BE DELETED v ----- */
+
+    .demo {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .hr-fieldset {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        border: 0;
+        border-top: 2px solid #eee;
+        width: 100%;
+    }
+
+    input {
+        text-transform: uppercase !important;
+    }
+
+    textarea {
+        text-transform: uppercase !important;
+    }
+
+    select {
+        text-transform: uppercase !important;
+    }
+
+    .display-hide {
+        display: none !important;
+    }
+</style>
+<style>
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+</style>
+
+@{
+    var id = 0;
+    var id_b = 0;
+    var id_c = 0;
+    var id_prog = 0;
+
+}
+<div>
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <p>
+            <strong>Da clic en el signo (+) para visualizar la solicitud completa.</strong>
+        </p>
+        @*<p>
+                <strong> @ViewBag.ClavePuesto - @ViewBag.Responsable</strong>
+            </p>*@
+    </div>
+
+
+    <div class="modal-body">
+
+        <input type="hidden" id="hdNumEmpleadoAlta" name="hdNumEmpleadoAlta" value="@ViewBag.NumJefe" />
+        <input type="hidden" name="hdNumDirec" id="hdNumDirec" value="@ViewBag.NumDirec" />
+        <input type="hidden" name="hdNumJefe" id="hdNumJefe" value="@ViewBag.NumDirec" />
+        <input type="hidden" id="hdClavePuesto" name="hdClavePuesto" value="@ViewBag.ClavePuesto" />
+        <input type="hidden" id="hdPuesto" name="hdPuesto" value="@ViewBag.puesto" />
+
+
+        @*<div class="col-lg-offset-10">
+                <button id="btnAgregar_a" class="button" onclick="AprobarTodo();"
+                        style="background-color: #234B7A !important; margin: auto;">
+                    Aprobar Todo
+                </button>
+            </div>*@
+        <hr class="espaciador_10" />
+
+        <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingOne">
+                    <h4 class="panel-title">
+                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="color: cornflowerblue; font-size: 20px;" class="">
+                                A. Área de evaluación: Conocimientos técnicos.
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                    <div class="panel-body">
+                        <div class="form-group">
+
+
+                            @foreach (var item in ViewBag.ListadoTec)
+                            {
+                                <div id="dvdInfo_a" class="col-md-12" style="padding: 1px;">
+
+                                    <input type="hidden" name="hdIdConoc" id="hdIdCono" value="@item.IdConocmientoTecnico" />
+
+
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadotec-@id" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadotec-@id" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+
+                                        @*@if (item.Autorizado == 1)
+                                            {
+                                                <label style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </label>
+                                            }
+                                            @if (item.Rechazado == 1)
+                                            {
+                                                <label style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </label>
+                                            }*@
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                                        <label for="competenciaInput" class="control-label" style="color: #BABABA;  margin-top: 0%;">Área técnica:</label>
+                                        @Html.DropDownList("IdCompetenciaTecnica", (IEnumerable<SelectListItem>)ViewBag.CompetenciaTecnica, "Seleccionar..", new { id = string.Format("IdCompetenciaTecnica{0}", id), @class = "form-control", @onchange = "MostrarHabilidad_Aut(this.value,'" + @id + "')" })
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-3 zoom-80" id="habilidad">
+                                        <label for="inputHabilidad" class="control-label"
+                                               style="color: #BABABA; margin-top: 0%;">Conocimiento:</label>
+                                        @Html.DropDownList("IdHabildiad", Enumerable.Empty<SelectListItem>(), new { id = string.Format("IdHabildiad{0}", id), @class = "form-control", @onchange = "MostrarOtroHabilidad(this.value,'" + @id + "')" })
+
+                                    </div>
+                                    <div class="col-lg-6 col-md-3 zoom-80 display-hide" id="habilidadEspecificacionContainer-@id">
+                                        <label for="habilidadEspecificacionInput" class="control-label" style="color: #BABABA; font-size: 15px; margin-top: 0%;">Si en la lista no encontraste el conocimiento técnico requerido, escribe en el campo para agregar:</label>
+                                        <textarea type="text" class="form-control" id="habilidadEspecificacionInput-@id" rows="1" cols="10"></textarea>
+
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual:</label>
+                                        @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = string.Format("IdNivelActual{0}", id), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado:</label>
+                                        @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = string.Format("IdNivelEsperado{0}", id), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia:</label>
+                                        @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = string.Format("IdNivelImportancia{0}", id), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia:</label>
+                                        @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = string.Format("IdNivelUrgencia{0}", id), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-12 col-md-3 zoom-80">
+                                        <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales:</label>
+                                        <textarea type="text" class="form-control" id="DetallesAdic-@id"></textarea>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobar-@id" class="button" onclick="Aprobar(@item.IdConocmientoTecnico,@id);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Rechazar-@id" class="button" onclick="Rechazar(@item.IdConocmientoTecnico,@id);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Rechazar
+                                            </button>
+                                            <button id="Editar-@id" class="button" onclick="Editar(@item.IdConocmientoTecnico,@id);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Guardar cambios
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="espaciador_10" />
+                                <hr class="hr-fieldset">
+
+                                <div id="dvdInfo_aSinReg" class="col-md-12 display-hide" style="padding: 1px;">
+
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadoSinregtec-@id" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadoSinregtec-@id" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+
+                                    </div>
+
+                                    <div id="dvdConocTec" class="col-lg-6 col-md-4 zoom-80">
+                                        <label for="inputState" class="control-label" style="color: #BABABA;">¿El puesto tiene necesidades de formación en herramientas o software?</label><span style="color:red">*</span>
+                                        <div class="radio">
+                                            <label style="margin-right: 40px;">
+                                                <input type="radio" id="optradiosi" name="optradiosi" value="1" onclick="MostrardvdInfo_a()" ;>Si
+                                            </label>
+                                            <label>
+                                                <input type="radio" id="optradiono" name="optradiono" value="0" onclick="MostrarTablaSin()">No
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <table id="tabla_a_SinReg" class="table table-bordered" style="border-radius: 4px !important;">
+                                        <thead class="" style="background-color: #f0f0f0;">
+                                            <tr>
+                                                <th scope="col" style="width: 20%;">Área técnica</th>
+                                                <th scope="col" style="width: 20%;">Conocimiento</th>
+                                                <th scope="col" style="width: 20%;">Nivel de domino actual</th>
+                                                <th scope="col" style="width: 20%;">Nivel de dominio deseado</th>
+                                                <th scope="col" style="width: 20%;">Nivel de importancia</th>
+                                                <th scope="col" style="width: 20%;">Nivel de urgencia</th>
+                                                <th scope="col" style="width: 20%;">Comentarios adicionales</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr>
+                                                <td style="text-align:center" colspan="8">No se registró por su jefe inmediato la necesidad de capacitación en áreas técnicas </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobar" class="button" onclick="Aprobar(@item.IdConocmientoTecnico,@id);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Notificar" class="button" onclick="ModalNotificar(1,@item.IdConocmientoTecnico,@item.NumEmpleadoAlta);"
+                                                    style="background-color: #234B7A !important; margin: auto;" data-toggle="tooltip" title="Si no estás de acuerdo, por favor da clic en Notificar para solicitar la creación de una nueva solicitud">
+                                                Notificar
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                id++;
+                            }
+
+                            <div id="dvdInfo_a_Agregar" class="col-md-12 display-hide" style="padding: 0px;">
+                                <label class="control-label zoom-80" style="color: #BABABA;margin-left:15px">
+                                    <strong>Selecciona el área técnica y especifica el conocimiento que necesita el puesto para mejorar su desempeño:</strong>
+                                </label>
+
+                                <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                                    <label for="competenciaInput" class="control-label" style="color: #BABABA;  margin-top: 0%;">Área técnica:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdCompetenciaTecnica", (IEnumerable<SelectListItem>)ViewBag.CompetenciaTecnica, "Seleccionar..", new { id = "IdCompetenciaTecnica", @class = "form-control", onchange = "MostrarHabilidadAgregarDirec(this.value)" })
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80" id="habilidad">
+                                    <label for="inputHabilidad" class="control-label"
+                                           style="color: #BABABA; margin-top: 0%;">Conocimiento:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdHabildiad", Enumerable.Empty<SelectListItem>(), new { id = "IdHabildiad", @class = "form-control", onchange = "MostrarOtroHabilidadAgregarDirec(this.value)" })
+
+                                </div>
+                                <div class="col-lg-6 col-md-3 zoom-80 display-hide" id="habilidadEspecificacionContainer">
+                                    <label for="habilidadEspecificacionInput" class="control-label" style="color: #BABABA; font-size: 15px; margin-top: 0%;">Si en la lista no encontraste el conocimiento técnico requerido, escribe en el campo para agregar:</label><span id="spnPeso" style="color:red">*</span>
+                                    <textarea type="text" class="form-control" id="habilidadEspecificacionInput" rows="1" cols="10"></textarea>
+
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = "IdNivelActual", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = "IdNivelEsperado", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = "IdNivelImportancia", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = "IdNivelUrgencia", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-12 col-md-3 zoom-80">
+                                    <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales:</label>
+                                    <textarea type="text" class="form-control" id="DetallesAdic" name="DetallesAdic" placeholder="Campo de escritura."></textarea>
+                                </div>
+                                <div class="col-lg-12 col-md-12 zoom-80">
+                                    <hr class="espaciador_10" />
+                                    <div class="col-md-10">
+                                        <button id="btnAgregar_a" class="button" onclick="GuardarInfo_a();"
+                                                style="background-color: #234B7A !important; margin: auto;">
+                                            Agregar
+                                        </button>
+                                        <hr class="espaciador_10" />
+                                        <strong>
+                                            <p style="color: #BABABA;">
+                                                Nota: Cada puesto tiene el limite de 3 necesidades, te sugerimos registrar las prioritarias en cada puesto.
+                                            </p>
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <hr class="espaciador_20" />
+
+                                <div id="divTabla_a" style="border-radius:4px !important;">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingTwo">
+                    <h4 class="panel-title">
+                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="color: cornflowerblue; font-size: 20px;" class="">
+                                B. Área de evaluación: Conocimientos de especialización.
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            @foreach (var item in ViewBag.ListadoEspc)
+                            {
+
+                                <div id="dvdInfo_b" class="col-md-12" style="padding: 0px;">
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadoesp-@id_b" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadoesp-@id_b" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-3 zoom-80" id="areaconoc">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Área de conocimiento</label>
+                                        @Html.DropDownList("IdAreaConoc", (IEnumerable<SelectListItem>)ViewBag.Areaconocimiento, "Seleccionar..", new { id = string.Format("IdAreaConoc{0}", id_b), @class = "form-control", @onchange = "MostrarConocimiento_Aut(this.value,'" + @id_b + "')" })
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-3 zoom-80" id="habilidad">
+                                        <label class="control-label"
+                                               style="color: #BABABA; margin-top: 0%;">Habilidad</label>
+                                        @Html.DropDownList("IdHabildiad", Enumerable.Empty<SelectListItem>(), new { id = string.Format("IdHabildiadTec{0}", id_b), @class = "form-control", @onchange = "OtroHabilidadConoc(this.value,'" + @id_b + "')" })
+
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 zoom-80 display-hide" id="dvdhabilidadConc-@id_b">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Si en la lista no encontraste la habilidad requerida, escribe en el campo para agregar:</label>
+                                        <textarea type="text" class="form-control" id="habilidadEspecificacionConoc-@id_b" rows="1" cols="10" maxlength="100"></textarea>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual</label>
+                                        @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = string.Format("IdNivelActual_b{0}", id_b), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado</label>
+                                        @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = string.Format("IdNivelEsperado_b{0}", id_b), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia</label>
+                                        @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = string.Format("IdNivelImportancia_b{0}", id_b), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia</label>
+                                        @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = string.Format("IdNivelUrgencia_b{0}", id_b), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-12 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales</label>
+                                        <textarea type="text" class="form-control" id="DetallesAdc_b-@id_b"></textarea>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobar_b-@id_b" class="button" onclick="Aprobar_b(@item.IdConocmientoEspecializado,@id_b);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Rechazar_b-@id_b" class="button" onclick="Rechazar_b(@item.IdConocmientoEspecializado,@id_b);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Rechazar
+                                            </button>
+                                            <button id="Editar_b-@id_b" class="button" onclick="Editar_b(@item.IdConocmientoEspecializado,@id_b);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Guardar cambios
+                                            </button>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <hr class="espaciador_10" />
+                                <hr class="hr-fieldset">
+                                <div id="dvdInfo_bSinReg" class="col-md-12 display-hide" style="padding: 1px;">
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadoSinregesp-@id_b" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadoSinregesp-@id_b" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+
+                                    </div>
+                                    <div id="dvdConocEsp" class="col-lg-6 col-md-4 zoom-80">
+                                        <label for="inputState" class="control-label" style="color: #BABABA;">¿El puesto tiene necesidades de formación en alguna especialidad?</label><span style="color:red">*</span>
+                                        <div class="radio">
+                                            <label style="margin-right: 40px;">
+                                                <input type="radio" id="optradiosi_b" name="optradiosi_b" value="1" onclick="MostradrvdInfo_b()" ;>Si
+                                            </label>
+                                            <label>
+                                                <input type="radio" id="optradiono_b" name="optradiono_b" value="0" onclick="MostrarTablaSinEsp()">No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <table id="tabla_b_SinReg" class="table table-bordered" style="border-radius: 4px !important;">
+                                        <thead class="" style="background-color: #f0f0f0;">
+                                            <tr>
+                                                <th scope="col">Área de conocimiento</th>
+                                                <th scope="col">Habilidad</th>
+                                                <th scope="col">Nivel de domino actual</th>
+                                                <th scope="col">Nivel de dominio deseado</th>
+                                                <th scope="col">Nivel de importancia</th>
+                                                <th scope="col">Nivel de urgencia</th>
+                                                <th scope="col">Comentarios adicionales</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr>
+                                                <td style="text-align:center" colspan="7">No se registró por su jefe inmediato la necesidad de capacitación en conocmientos especializados </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobarb" class="button" onclick="Aprobar_b(@item.IdConocmientoEspecializado,@id_b);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Notificarb" class="button" data-toggle="tooltip" title="Si no estás de acuerdo, por favor da clic en Notificar para solicitar la creación de una nueva solicitud" onclick="ModalNotificar(2,@item.IdConocmientoEspecializado,@item.NumEmpleadoAlta);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Notificar
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                id_b++;
+                            }
+                            <div id="dvdInfo_b_Agregar" class="col-md-12 display-hide" style="padding: 0px;">
+                                <label class="control-label zoom-80" style="color: #BABABA;margin-left:15px">
+                                    <strong>¿Qué área de conocimiento y habilidad especializada necesita el puesto para mejorar su calidad de trabajo y/o productividad?</strong>
+                                </label>
+                                <div class="col-lg-6 col-md-3 zoom-80" id="areaconoc">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Área de conocimiento</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdAreaConoc", (IEnumerable<SelectListItem>)ViewBag.Areaconocimiento, "Seleccionar..", new { id = "IdAreaConoc", @class = "form-control", onchange = "MostrarConocimientoAgregarDirec(this.value)" })
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80" id="habilidad">
+                                    <label class="control-label"
+                                           style="color: #BABABA; margin-top: 0%;">Habilidad</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdHabildiad", Enumerable.Empty<SelectListItem>(), new { id = "IdHabildiadTec", @class = "form-control", onchange = "OtroHabilidadConocAgregarDirec(this.value)" })
+
+                                </div>
+                                <div class="col-lg-6 col-md-6 zoom-80 display-hide" id="dvdhabilidadConc">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Si en la lista no encontraste la habilidad requerida, escribe en el campo para agregar:</label><span style="color:red">*</span>
+                                    <textarea type="text" class="form-control" id="habilidadEspecificacionConoc" rows="1" cols="10" maxlength="100"></textarea>
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = "IdNivelActual_b", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = "IdNivelEsperado_b", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = "IdNivelImportancia_b", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = "IdNivelUrgencia_b", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-12 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales</label>
+                                    <textarea type="text" class="form-control" id="DetallesAdc_b" placeholder="Campo de escritura."></textarea>
+                                </div>
+                                <div class="col-lg-12 col-md-12 zoom-80">
+                                    <hr class="espaciador_10" />
+                                    <div class="col-md-10">
+                                        <button id="btnAgregar_b" class="button" onclick="GuardarInfo_b();"
+                                                style="background-color: #234B7A !important; margin: auto;">
+                                            Agregar
+                                        </button>
+                                        <hr class="espaciador_10" />
+                                        <strong>
+                                            <p style="color: #BABABA;">
+                                                Nota: Cada puesto tiene el limite de 3 necesidades, te sugerimos registrar las prioritarias en cada puesto.
+                                            </p>
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <hr class="espaciador_20" />
+
+                                <div id="divTabla_b" style="border-radius: 4px !important;">
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingThree">
+                    <h4 class="panel-title">
+                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="color: cornflowerblue; font-size: 20px;" class="">
+                                C. Área de evaluación: Habilidades blandas.
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+                    <div class="panel-body">
+                        <div class="form-group">
+
+                            @foreach (var item in ViewBag.ListadoBlandas)
+                            {
+                                <div id="dvdInfo_c" class="col-md-12" style="padding: 0px;">
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadoblandos-@id_c" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadoblandos-@id_c" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-6 zoom-80" id="competencia">
+                                        <label for="competenciaInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Competencia blanda:</label>
+                                        @Html.DropDownList("IdCompetenciaBlanda", (IEnumerable<SelectListItem>)ViewBag.CompetenciaBlanda, "Seleccionar..", new { id = string.Format("IdCompetenciaBlanda{0}", id_c), @class = "form-control", @onchange = "MostrarComportamientoBlando_Aut(this.value,'" + @id_c + "')" })
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-3 zoom-80" id="comportamiento">
+                                        <label for="competenciaInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Comportamientos:</label>
+                                        @Html.DropDownList("IdComportamiento", Enumerable.Empty<SelectListItem>(), new { id = string.Format("IdComportamientoBlando{0}", id_c), @class = "form-control", @onchange = "MostrarOtroComportamiento(this.value,'" + @id_c + "')" })
+                                    </div>
+
+                                    <div class="col-lg-6 col-md-6 zoom-80 display-hide" id="dvdComportamientoOtro-@id_c">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Si en la lista no encontraste el comportamiento requerida, escribe en el campo para agregar:</label>
+                                        <textarea type="text" class="form-control" id="EspecificacionComportamiento-@id_c" rows="1" cols="10" maxlength="100"></textarea>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual:</label>
+                                        @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = string.Format("IdNivelActual_c{0}", id_c), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado:</label>
+                                        @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = string.Format("IdNivelEsperado_c{0}", id_c), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia:</label>
+                                        @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = string.Format("IdNivelImportancia_c{0}", id_c), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-3 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia:</label>
+                                        @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = string.Format("IdNivelUrgencia_c{0}", id_c), @class = "form-control" })
+                                    </div>
+                                    <div class="col-lg-12 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Consecuencia que ha identificado por la falta o ausencia en la competencia:</label>
+                                        <select id="ConsecuenciaAdc_c-@id_c" name="ConsecuenciaAdc_c-@id_c" class="form-control">
+                                            <option value="0">Seleccionar....</option>
+
+                                            @foreach (var item2 in @ViewBag.ConsecuendiaIdentificada)
+                                            {
+                                                var myVal = item2.Text.Split(':');
+                                                string Descripcion = myVal[0];
+                                                string Tooltip = myVal[1];
+
+                                                <option title="@Tooltip" value="@item2.Value">@Descripcion</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-12 col-md-3 zoom-80">
+                                        <label class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales:</label>
+                                        <textarea type="text" class="form-control" id="DetallesAdic_c-@id_c"></textarea>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobar_c-@id_c" class="button" onclick="Aprobar_c(@item.IdConocmientoBlandos,@id_c);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Rechazar_c-@id_c" class="button" onclick="Rechazar_c(@item.IdConocmientoBlandos,@id_c);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Rechazar
+                                            </button>
+                                            <button id="Editar_c-@id_c" class="button" onclick="Editar_c(@item.IdConocmientoBlandos,@id_c);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Guardar cambios
+                                            </button>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+                                <hr class="espaciador_10" />
+                                <hr class="hr-fieldset">
+
+                                <hr class="espaciador_20" />
+                                <div id="dvdInfo_cSinReg" class="col-md-12 display-hide" style="padding: 1px;">
+
+                                    <div class="col-md-12">
+                                        <p id="lblAutorizadoSinregblandos-@id_c" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                        <p id="lblRechazadoSinregblandos-@id_c" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+                                    </div>
+                                    <div id="dvdConocblandas" class="col-lg-6 col-md-4 zoom-80">
+                                        <label class="control-label" style="color: #BABABA;">¿El puesto tiene la necesidad de desarrollar sus competencias blandas?</label><span style="color:red">*</span>
+                                        <div class="radio">
+                                            <label style="margin-right: 40px;">
+                                                <input type="radio" id="optradiosi_c" name="optradiosi_c" value="1" onclick="MostradrvdInfo_c()" ;>Si
+                                            </label>
+                                            <label>
+                                                <input type="radio" id="optradiono_c" name="optradiono_c" value="0" onclick="MostrarTablaSinBland()">No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <table id="tabla_c_SinReg" class="table table-bordered" style="border-radius: 4px !important;">
+                                        <thead class="" style="background-color: #f0f0f0;">
+                                            <tr>
+                                                <th scope="col">Competencia blanda</th>
+                                                <th scope="col">Comportamiento</th>
+                                                <th scope="col">Nivel de domino actual</th>
+                                                <th scope="col">Nivel de dominio deseado</th>
+                                                <th scope="col">Nivel de importancia</th>
+                                                <th scope="col">Nivel de urgencia</th>
+                                                <th scope="col">Consecuencias</th>
+                                                <th scope="col">Detalles adicionales</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr>
+                                                <td style="text-align:center" colspan="7">No se registró por su jefe inmediato la necesidad de capacitación en conocimientos blandos </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="col-lg-12 col-md-12 zoom-80">
+                                        <hr class="espaciador_10" />
+                                        <div class="col-md-10">
+                                            <button id="Aprobarc" class="button" onclick="Aprobar_c(@item.IdConocmientoBlandos,@id_c);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Autorizar
+                                            </button>
+                                            <button id="Notificarc" class="button" data-toggle="tooltip" title="Si no estás de acuerdo, por favor da clic en Notificar para solicitar la creación de una nueva solicitud" onclick="ModalNotificar(3,@item.IdConocmientoBlandos,@item.NumEmpleadoAlta);"
+                                                    style="background-color: #234B7A !important; margin: auto;">
+                                                Notificar
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                id_c++;
+                            }
+                            <div id="dvdInfo_c_Agregar" class="col-md-12 display-hide" style="padding: 0px;">
+                                <label class="control-label zoom-80" style="color: #BABABA;margin-left:15px">
+                                    <strong>¿Has notado algún desafío recurrente en el puesto que podría mejorarse con el desarrollo de habilidades blandas? Si es así, selecciona la competencia blanda de la lista desplegable y elige el comportamiento a desarrollar."</strong>
+                                </label>
+                                <div class="col-lg-6 col-md-6 zoom-80" id="competencia">
+                                    <label for="competenciaInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Competencia blanda:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdCompetenciaBlanda", (IEnumerable<SelectListItem>)ViewBag.CompetenciaBlanda, "Seleccionar..", new { id = "IdCompetenciaBlanda", @class = "form-control", onchange = "MostrarComportamientoBlandoAgregarDirec(this.value)" })
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80" id="comportamiento">
+                                    <label for="competenciaInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Comportamientos:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdComportamiento", Enumerable.Empty<SelectListItem>(), new { id = "IdComportamientoBlando", @class = "form-control", onchange = "MostrarOtroComportamientoAgregarDirec(this.value)" })
+                                </div>
+
+                                <div class="col-lg-6 col-md-6 zoom-80 display-hide" id="dvdComportamientoOtro">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Si en la lista no encontraste el comportamiento requerida, escribe en el campo para agregar:</label><span style="color:red">*</span>
+                                    <textarea type="text" class="form-control" id="EspecificacionComportamiento" rows="1" cols="10" maxlength="100"></textarea>
+                                </div>
+
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = "IdNivelActual_c", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = "IdNivelEsperado_c", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = "IdNivelImportancia_c", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-3 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia:</label><span style="color:red">*</span>
+                                    @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = "IdNivelUrgencia_c", @class = "form-control" })
+                                </div>
+                                <div class="col-lg-12 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Consecuencia que ha identificado por la falta o ausencia en la competencia:</label><span style="color:red">*</span>
+                                    <select id="ConsecuenciaAdc" name="ConsecuenciaAdc" class="form-control">
+                                        <option value="0">Seleccionar....</option>
+
+                                        @foreach (var item in @ViewBag.ConsecuendiaIdentificada)
+                                        {
+                                            var myVal = item.Text.Split(':');
+                                            string Descripcion = myVal[0];
+                                            string Tooltip = myVal[1];
+
+                                            <option title="@Tooltip" value="@item.Value">@Descripcion</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-lg-12 col-md-3 zoom-80">
+                                    <label class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales:</label>
+                                    <textarea type="text" class="form-control" id="DetallesAdic_c" placeholder="Campo de escritura."></textarea>
+                                </div>
+                                <div class="col-lg-12 col-md-12 zoom-80">
+                                    <hr class="espaciador_10" />
+                                    <div class="col-md-10">
+                                        <button id="btnAgregar_c" class="button" onclick="GuardarInfo_c();"
+                                                style="background-color: #234B7A !important; margin: auto;">
+                                            Agregar
+                                        </button>
+                                        <hr class="espaciador_10" />
+                                        <strong>
+                                            <p style="color: #BABABA;">
+                                                Nota: Cada puesto tiene el limite de 3 necesidades, te sugerimos registrar las prioritarias en cada puesto.
+                                            </p>
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <hr class="espaciador_20" />
+
+                                <div id="divTabla_c" style="border-radius: 4px !important;">
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-default">
+                <div class="panel-heading" role="tab" id="headingFour">
+                    <h4 class="panel-title">
+                        <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            <i class="more-less glyphicon glyphicon-plus"></i>
+                            <h5 style="color: cornflowerblue; font-size: 20px;" class="">
+                                D. Candidatos: Instructor interno.
+                            </h5>
+                        </a>
+                    </h4>
+                </div>
+                <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
+                    <div class="panel-body">
+                        <div class="form-group">
+
+                            <div id="dvdInfo_d" class="col-md-12" style="padding: 0px;">
+
+                                <p>Por favor, revisa la tabla adjunta y decide si los ocupantes de puesto que aparecen pueden considerarse expertos en la materia indicada para convertirse en instructores internos. Considera su experiencia, conocimientos y habilidades relevantes.</p>
+
+                                <table id="tablaformacion" class="table responsive table-bordered">
+
+                                    <thead class="" style="background-color: #f0f0f0;">
+                                        <tr>
+                                            <th scope="col">No. empleado</th>
+                                            <th scope="col">Nombre</th>
+                                            <th scope="col">Clave puesto</th>
+                                            <th scope="col">Puesto</th>
+                                            <th scope="col">Especialista en:</th>
+                                            <th scope="col" style="text-align:center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (ViewBag.LstsProgramacion.Count > 0)
+                                        {
+
+                                            foreach (var item in ViewBag.LstsProgramacion)
+                                            {
+
+                                                if (item.Empleado != 0)
+                                                {
+
+                                                    <tr>
+                                                        <td class="zoom-80">@item.Empleado</td>
+                                                        <td class="zoom-80">@item.Nombre_Completo.ToUpper()</td>
+                                                        <td class="zoom-80">@item.Clave_puesto.ToUpper()</td>
+                                                        <td class="zoom-80">@item.puesto.ToUpper()</td>
+                                                        <td class="zoom-80">@item.EspecialistaDetalle.ToUpper()</td>
+                                                        <td class="zoom-80" style="text-align:center">
+
+                                                            <p id="lblAutorizadoProg-@id_prog" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                                            <p id="lblRechazadoProg-@id_prog" class="display-hide" style="font-size: 1.6rem;">Estatus Actual:Rechazado<img width="28" height="28" src="https://img.icons8.com/dusk/64/delete-file.png" /> </p>
+
+
+                                                            @if (item.Autorizado == 0 && item.Rechazado == 0)
+                                                            {
+                                                                <div id="dvdclick">
+                                                                    <a onclick="AutInstructor(4,@item.IdPrograma, '@item.Clave_puesto',@item.NumEmpleadoAlta,@id_prog);" data-toggle="tooltip" title="Autorizar">
+                                                                        <img width="28" height="28" src="https://img.icons8.com/external-tal-revivo-fresh-tal-revivo/28/external-verified-face-scan-with-checkmark-logotype-layout-mobile-fresh-tal-revivo.png" />
+
+                                                                    </a>
+                                                                    <a onclick="AutInstructor(5,@item.IdPrograma, '@item.Clave_puesto',@item.NumEmpleadoAlta,@id_prog);" data-toggle="tooltip" title="Rechazar">
+                                                                        <img width="28" height="28" src="https://img.icons8.com/external-tal-revivo-duo-tal-revivo/25/external-face-scan-on-smartphone-with-error-logotype-layout-mobile-duo-tal-revivo.png" />
+
+                                                                    </a>
+                                                                </div>
+                                                            }
+                                                        </td>
+                                                    </tr>
+
+                                                    id_prog++;
+                                                }
+                                                else
+                                                {
+                                                    <tr>
+                                                        <td colspan="5" class="zoom-90" style="text-align:center">No contiene especialistas en su área</td>
+                                                        <td class="zoom-80" style="text-align:center">
+                                                            <p id="lblAutorizadoProg-@id_prog" style="font-size: 1.6rem;">Estatus Actual:Autorizado<img width="28" height="28" src="https://img.icons8.com/dusk/64/check-file.png" /> </p>
+                                                        </td>
+                                                    </tr>
+
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="6"><center>No hay información para cargar</center></td>
+                                            </tr>
+                                        }
+
+
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- panel-group -->
+
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-success" onclick="Aceptar_AutNece();">Aceptar</button>
+        <button type="button" class="btn btn-default" onclick="Aceptar_AutNece();">Cerrar</button>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+
+        var jsonObj = @Html.Raw(Json.Encode(ViewBag.ListadoTec));
+        var jsonObj_b = @Html.Raw(Json.Encode(ViewBag.ListadoEspc));
+        var jsonObj_c = @Html.Raw(Json.Encode(ViewBag.ListadoBlandas));
+        var jsonProg =  @Html.Raw(Json.Encode(ViewBag.LstsProgramacion));
+
+        for (var i = 0; i < jsonObj.length; i++) {
+
+            if (jsonObj[i].TieneConoc == 1) {
+                $('#dvdInfo_a').removeClass('display-hide');
+                $("#IdCompetenciaTecnica" + i + "").val(jsonObj[i].IdCompetencia);
+                if (jsonObj[i].IdCompetencia == 20 && jsonObj[i].IdHabilidad == 130) {
+                    $("#habilidadEspecificacionContainer-" + i + "").removeClass('display-hide');
+                    $("#habilidadEspecificacionInput-" + i + "").val(jsonObj[i].CompetenciaTecnica);
+                }
+                $("#IdHabildiad" + i + "").val(jsonObj[i].IdHabilidad);
+                if (jsonObj[i].IdHabilidad == 130 && jsonObj[i].IdCompetencia != 20) {
+                    $("#habilidadEspecificacionContainer-" + i + "").removeClass('display-hide');
+                    $("#habilidadEspecificacionInput-" + i + "").val(jsonObj[i].HabilidadTecnica);
+                }
+                $("#IdNivelActual" + i + "").val(jsonObj[i].IdNivelDominioActual);
+                $("#IdNivelEsperado" + i + "").val(jsonObj[i].IdNivelDominioEsperado);
+                $("#IdNivelImportancia" + i + "").val(jsonObj[i].IdNivelImportancia);
+                $("#IdNivelUrgencia" + i + "").val(jsonObj[i].IdNivelUrgencia);
+                $("#DetallesAdic-" + i + "").val(jsonObj[i].DetallesAdic);
+                MostrarHabilidad(jsonObj[i].IdCompetencia, i, jsonObj[i].IdHabilidad);
+
+                if (jsonObj[i].Autorizado == 1) {
+                    $("#lblAutorizadotec-" + i + "").removeClass('display-hide');
+                    $("#IdCompetenciaTecnica" + i + "").attr('disabled', true);
+                    $("#IdHabildiad" + i + "").attr('disabled', true);
+                    $("#habilidadEspecificacionInput-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia" + i + "").attr('disabled', true);
+                    $("#DetallesAdic-" + i + "").attr('disabled', true);
+                    $("#Aprobar-" + i + "").attr('disabled', true);
+                    $("#Rechazar-" + i + "").attr('disabled', true);
+                    $("#Editar-" + i + "").attr('disabled', true);
+
+                }
+
+                if (jsonObj[i].Rechazado == 1) {
+                    $("#lblRechazadotec-" + i + "").removeClass('display-hide');
+                    $("#IdCompetenciaTecnica" + i + "").attr('disabled', true);
+                    $("#IdHabildiad" + i + "").attr('disabled', true);
+                    $("#habilidadEspecificacionInput-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia" + i + "").attr('disabled', true);
+                    $("#DetallesAdic-" + i + "").attr('disabled', true);
+                    $("#Aprobar-" + i + "").attr('disabled', true);
+                    $("#Rechazar-" + i + "").attr('disabled', true);
+                    $("#Editar-" + i + "").attr('disabled', true);
+                }
+
+            }
+            else {
+
+
+                $('#dvdInfo_a').addClass('display-hide');
+                $('#dvdInfo_aSinReg').removeClass('display-hide');
+                $('#optradiono').prop('checked', true);
+
+                if (jsonObj[i].Autorizado == 1) {
+                    $("#lblAutorizadoSinregtec-" + i + "").removeClass('display-hide');
+                    $("#Aprobar").attr('disabled', true);
+                    $("#Notificar").attr('disabled', true);
+                    $('#optradiono').attr('disabled', true);
+                    $('#optradiosi').attr('disabled', true);
+
+
+                }
+
+                if (jsonObj[i].Rechazado == 1) {
+                    $("#lblRechazadoSinregtec-" + i + "").removeClass('display-hide');
+                    $("#Aprobar").attr('disabled', true);
+                    $("#Notificar").attr('disabled', true);
+                    $('#optradiono').attr('disabled', true);
+                    $('#optradiosi').attr('disabled', true);
+
+                }
+
+            }
+
+        }
+
+        for (var i = 0; i < jsonObj_b.length; i++) {
+
+            debugger;
+            if (jsonObj_b[i].TieneConoc == 1) {
+
+                $('#dvdInfo_b').removeClass('display-hide');
+                $("#IdAreaConoc" + i + "").val(jsonObj_b[i].IdAreaCon);
+                if (jsonObj_b[i].IdAreaCon == 15 && jsonObj_b[i].IdHabilidad == 82) {
+                    $("#dvdhabilidadConc-" + i + "").removeClass('display-hide');
+                    $("#habilidadEspecificacionConoc-" + i + "").val(jsonObj_b[i].AreaConocimiento);
+                }
+                $("#IdHabildiadTec" + i + "").val(jsonObj_b[i].IdHabilidad);
+                if (jsonObj_b[i].IdHabilidad == 82 && jsonObj_b[i].IdAreaCon != 15) {
+                    $("#dvdhabilidadConc-" + i + "").removeClass('display-hide');
+                    $("#habilidadEspecificacionConoc-" + i + "").val(jsonObj_b[i].HabilidadTecnica);
+                }
+                $("#IdNivelActual_b" + i + "").val(jsonObj_b[i].IdNivelDominioActual);
+                $("#IdNivelEsperado_b" + i + "").val(jsonObj_b[i].IdNivelDominioEsperado);
+                $("#IdNivelImportancia_b" + i + "").val(jsonObj_b[i].IdNivelImportancia);
+                $("#IdNivelUrgencia_b" + i + "").val(jsonObj_b[i].IdNivelUrgencia);
+                $("#DetallesAdc_b-" + i + "").val(jsonObj_b[i].DetallesAdic);
+                MostrarConocimiento(jsonObj_b[i].IdAreaCon, i, jsonObj_b[i].IdHabilidad);
+
+                if (jsonObj_b[i].Autorizado == 1) {
+                    $("#lblAutorizadoesp-" + i + "").removeClass('display-hide');
+                    $("#IdAreaConoc" + i + "").attr('disabled', true);
+                    $("#IdHabildiadTec" + i + "").attr('disabled', true);
+                    $("#habilidadEspecificacionConoc-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual_b" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado_b" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia_b" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia_b" + i + "").attr('disabled', true);
+                    $("#DetallesAdc_b-" + i + "").attr('disabled', true);
+                    $("#Aprobar_b-" + i + "").attr('disabled', true);
+                    $("#Rechazar_b-" + i + "").attr('disabled', true);
+                    $("#Editar_b-" + i + "").attr('disabled', true);
+
+                }
+
+                if (jsonObj_b[i].Rechazado == 1) {
+                    $("#lblRechazadoesp-" + i + "").removeClass('display-hide');
+                    $("#IdAreaConoc" + i + "").attr('disabled', true);
+                    $("#IdHabildiadTec" + i + "").attr('disabled', true);
+                    $("#habilidadEspecificacionConoc-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual_b" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado_b" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia_b" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia_b" + i + "").attr('disabled', true);
+                    $("#DetallesAdc_b-" + i + "").attr('disabled', true);
+                    $("#Aprobar_b-" + i + "").attr('disabled', true);
+                    $("#Rechazar_b-" + i + "").attr('disabled', true);
+                    $("#Editar_b-" + i + "").attr('disabled', true);
+                }
+
+            }
+            else {
+                $('#dvdInfo_b').addClass('display-hide');
+                $('#dvdInfo_bSinReg').removeClass('display-hide');
+                $('#optradiono_b').prop('checked', true);
+
+
+                if (jsonObj_b[i].Autorizado == 1) {
+                    $("#lblAutorizadoSinregesp-" + i + "").removeClass('display-hide');
+                    $("#Aprobarb").attr('disabled', true);
+                    $("#Notificarb").attr('disabled', true);
+                    $('#optradiono_b').attr('disabled', true);
+                    $('#optradiosi_b').attr('disabled', true);
+
+                }
+
+                if (jsonObj_b[i].Rechazado == 1) {
+                    $("#lblRechazadoSinregesp-" + i + "").removeClass('display-hide');
+                    $("#Aprobarb").attr('disabled', true);
+                    $("#Notificarb").attr('disabled', true);
+                    $('#optradiono_b').attr('disabled', true);
+                    $('#optradiosi_b').attr('disabled', true);
+                }
+            }
+
+        }
+
+
+        for (var i = 0; i < jsonObj_c.length; i++) {
+            debugger;
+            if (jsonObj_c[i].TieneConoc == 1) {
+                $('#dvdInfo_c').removeClass('display-hide');
+                $("#IdCompetenciaBlanda" + i + "").val(jsonObj_c[i].IdCompetenciaBlanda);
+                if (jsonObj_c[i].IdCompetenciaBlanda == 12 && jsonObj_c[i].IdComportamientoBlanda == 42) {
+
+                    $("#dvdComportamientoOtro" + i + "").removeClass('display-hide');
+                    $("#EspecificacionComportamiento-" + i + "").val(jsonObj_c[i].CompetenciaBlanda);
+                }
+                $("#IdComportamientoBlando" + i + "").val(jsonObj_c[i].IdComportamientoBlanda);
+                if (jsonObj_c[i].IdComportamientoBlanda == 42 && jsonObj_c[i].IdCompetenciaBlanda != 12) {
+                    $("#dvdComportamientoOtro" + i + "").removeClass('display-hide');
+                    $("#EspecificacionComportamiento-" + i + "").val(jsonObj_c[i].ComportamientoBlanda);
+                }
+                $("#IdNivelActual_c" + i + "").val(jsonObj_c[i].IdNivelDominioActual);
+                $("#IdNivelEsperado_c" + i + "").val(jsonObj_c[i].IdNivelDominioEsperado);
+                $("#IdNivelImportancia_c" + i + "").val(jsonObj_c[i].IdNivelImportancia);
+                $("#IdNivelUrgencia_c" + i + "").val(jsonObj_c[i].IdNivelUrgencia);
+                $("#DetallesAdic_c-" + i + "").val(jsonObj_c[i].DetallesAdic);
+                $("#ConsecuenciaAdc_c-" + i + "").val(jsonObj_c[i].IdConsecuencia);
+
+                MostrarComportamientoBlando(jsonObj_c[i].IdCompetenciaBlanda, i, jsonObj_c[i].IdComportamientoBlanda);
+
+                if (jsonObj_c[i].Autorizado == 1) {
+                    $("#lblAutorizadoblandos-" + i + "").removeClass('display-hide');
+                    $("#IdCompetenciaBlanda" + i + "").attr('disabled', true);
+                    $("#IdComportamientoBlando" + i + "").attr('disabled', true);
+                    $("#EspecificacionComportamiento-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual_c" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado_c" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia_c" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia_c" + i + "").attr('disabled', true);
+                    $("#ConsecuenciaAdc_c-" + i + "").attr('disabled', true);
+                    $("#DetallesAdic_c-" + i + "").attr('disabled', true);
+                    $("#Aprobar_c-" + i + "").attr('disabled', true);
+                    $("#Rechazar_c-" + i + "").attr('disabled', true);
+                    $("#Editar_c-" + i + "").attr('disabled', true);
+
+                }
+
+                if (jsonObj_c[i].Rechazado == 1) {
+                    $("#lblRechazadoblandos-" + i + "").removeClass('display-hide');
+                    $("#IdCompetenciaBlanda" + i + "").attr('disabled', true);
+                    $("#IdComportamientoBlando" + i + "").attr('disabled', true);
+                    $("#EspecificacionComportamiento-" + i + "").attr('disabled', true);
+                    $("#IdNivelActual_c" + i + "").attr('disabled', true);
+                    $("#IdNivelEsperado_c" + i + "").attr('disabled', true);
+                    $("#IdNivelImportancia_c" + i + "").attr('disabled', true);
+                    $("#IdNivelUrgencia_c" + i + "").attr('disabled', true);
+                    $("#ConsecuenciaAdc_c-" + i + "").attr('disabled', true);
+                    $("#DetallesAdic_c-" + i + "").attr('disabled', true);
+                    $("#Aprobar_c-" + i + "").attr('disabled', true);
+                    $("#Rechazar_c-" + i + "").attr('disabled', true);
+                    $("#Editar_c-" + i + "").attr('disabled', true);
+                }
+
+
+            }
+            else {
+                $('#dvdInfo_c').addClass('display-hide');
+                $('#dvdInfo_cSinReg').removeClass('display-hide');
+                $('#optradiono_c').prop('checked', true);
+
+                if (jsonObj_c[i].Autorizado == 1) {
+                    $("#lblAutorizadoSinregblandos-" + i + "").removeClass('display-hide');
+                    $("#Aprobarc").attr('disabled', true);
+                    $("#Notificarc").attr('disabled', true);
+                    $('#optradiono_c').attr('disabled', true);
+                    $('#optradiosi_c').attr('disabled', true);
+
+                }
+
+                if (jsonObj_c[i].Rechazado == 1) {
+                    $("#lblRechazadoSinregblandos-" + i + "").removeClass('display-hide');
+                    $("#Aprobarc").attr('disabled', true);
+                    $("#Notificarc").attr('disabled', true);
+                    $('#optradiono_c').attr('disabled', true);
+                    $('#optradiosi_c').attr('disabled', true);
+
+                }
+            }
+
+        }
+
+        for (var i = 0; i < jsonProg.length; i++) {
+            if (jsonProg[i].Autorizado == 1) {
+                $("#lblAutorizadoProg-" + i + "").removeClass('display-hide');
+            }
+
+            if (jsonProg[i].Rechazado == 1) {
+                $("#lblRechazadoProg-" + i + "").removeClass('display-hide');
+            }
+        }
+
+
+        function MostrarHabilidad(val, i, idhabilidad) {
+            debugger;
+            $("#habilidadEspecificacionContainer-" + i + "").addClass('display-hide');
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaHabilidad", "Objetivos")",
+                dataType: 'json',
+                data: { IdCompetenciaTecnica: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var IdHabildiad = $("#IdHabildiad" + i + "");
+                        IdHabildiad.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            IdHabildiad.append(p);
+                        });
+
+
+                        if (val == 20 && idhabilidad == 130) {
+
+                            $(IdHabildiad).val(idhabilidad);
+                            $("#habilidadEspecificacionContainer-" + i + "").removeClass('display-hide');
+
+                        }
+                        if (val != 20 && idhabilidad == 130) {
+
+                            $(IdHabildiad).val(idhabilidad);
+                            $("#habilidadEspecificacionContainer-" + i + "").removeClass('display-hide');
+
+                        }
+                        else {
+                            $(IdHabildiad).val(idhabilidad);
+
+                        }
+
+
+                    });
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+
+
+        function MostrarConocimiento(val, i, idhabilidad) {
+
+            $("#dvdhabilidadConc-" + i + "").addClass('display-hide');
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaHabilidadTecnico", "Objetivos")",
+                dataType: 'json',
+                data: { IdConocimientoTec: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var IdHabildiad = $("#IdHabildiadTec" + i + "");
+                        IdHabildiad.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            IdHabildiad.append(p);
+                        });
+
+
+
+                        if (val == 15 && idhabilidad == 82) {
+
+                            $(IdHabildiad).val(idhabilidad);
+                            $("#dvdhabilidadConc-" + i + "").removeClass('display-hide');
+
+                        }
+                        if (val != 15 && idhabilidad == 82) {
+
+                            $(IdHabildiad).val(idhabilidad);
+                            $("#dvdhabilidadConc-" + i + "").removeClass('display-hide');
+                        }
+
+                        else {
+                            $(IdHabildiad).val(idhabilidad);
+                        }
+
+
+                    });
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+
+
+        function MostrarComportamientoBlando(val, i, IdComportamientoBlanda) {
+            debugger;
+
+            $("#dvdComportamientoOtro-" + i + "").addClass('display-hide');
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaComportamientoBlando", "Objetivos")",
+                dataType: 'json',
+                data: { IdCompetenciaBlanda: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        debugger;
+                        var IdComportamiento = $("#IdComportamientoBlando" + i + "");
+                        IdComportamiento.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            IdComportamiento.append(p);
+                        });
+
+                        if (val == 12 && IdComportamientoBlanda == 42) {
+
+                            $(IdComportamiento).val(IdComportamientoBlanda);
+                            $("#dvdComportamientoOtro-" + i + "").removeClass('display-hide');
+
+                        }
+                        if (val != 12 && IdComportamientoBlanda == 42) {
+
+                            $(IdComportamiento).val(IdComportamientoBlanda);
+                            $("#dvdComportamientoOtro-" + i + "").removeClass('display-hide');
+
+                        }
+                        else {
+                            $(IdComportamiento).val(IdComportamientoBlanda);
+
+                        }
+
+
+                    });
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+
+    });
+</script>
+<script>
+
+    function MostrarHabilidad_Aut(val, id) {
+
+        $("#habilidadEspecificacionContainer-" + id + "").addClass('display-hide');
+
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_LLenaHabilidad", "Objetivos")",
+            dataType: 'json',
+            data: { IdCompetenciaTecnica: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var IdHabildiad = $("#IdHabildiad" + id + "");
+                    IdHabildiad.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        IdHabildiad.append(p);
+                    });
+
+                    if (val != 20) {
+
+                        $(IdHabildiad).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                        document.getElementById("#IdHabildiad" + id + "").value = ''
+                    }
+                    else {
+                        $("#habilidadEspecificacionContainer-" + id + "").removeClass('display-hide');
+                    }
+
+                });
+            },
+            failure: function (errMsg) {
+                alert("No hay datos");
+            }
+        });
+    }
+
+    function MostrarConocimiento_Aut(val,id) {
+           debugger;
+           $("#dvdhabilidadConc-" + id + "").addClass('display-hide');
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaHabilidadTecnico", "Objetivos")",
+                dataType: 'json',
+                data: { IdConocimientoTec: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+                        debugger;
+                        var IdHabildiad = $("#IdHabildiadTec" + id + "");
+                        IdHabildiad.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            IdHabildiad.append(p);
+                        });
+
+                        if (val != 15) {
+
+                            $(IdHabildiad).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                            document.getElementById("#IdHabildiadTec" + id + "").value = ''
+                        }
+                        else {
+                            $("#dvdhabilidadConc-" + id + "").removeClass('display-hide');
+                        }
+
+
+                    });
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+
+    function MostrarComportamientoBlando_Aut(val,id) {
+          debugger;
+        $("#dvdComportamientoOtro-" + id + "").addClass('display-hide');
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_LLenaComportamientoBlando", "Objetivos")",
+            dataType: 'json',
+            data: { IdCompetenciaBlanda: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var IdComportamiento = $("#IdComportamientoBlando" + id + "");
+                    IdComportamiento.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        IdComportamiento.append(p);
+                    });
+
+                    if (val != 12) {
+
+                        $(IdComportamiento).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                        document.getElementById("#IdComportamientoBlando" + id + "").value = '';
+                    }
+                    else {
+                        $("#dvdComportamientoOtro-" + id + "").removeClass('display-hide');
+                    }
+
+                });
+            },
+            failure: function (errMsg) {
+                alert("No hay datos");
+            }
+        });
+    }
+
+    function MostrarOtroHabilidad(val, id) {
+
+        debugger;
+
+        if (val == "130") {
+            $("#habilidadEspecificacionContainer-" + id + "").removeClass('display-hide');
+        }
+        else {
+            $("#habilidadEspecificacionContainer-" + id + "").addClass('display-hide');
+
+        }
+
+    }
+
+
+    function OtroHabilidadConoc(val,id) {
+        debugger;
+        if (val == "82") {
+            $("#dvdhabilidadConc-" + id + "").removeClass('display-hide');
+        }
+        else {
+            $("#dvdhabilidadConc-" + id + "").addClass('display-hide');
+        }
+    }
+
+    function MostrarOtroComportamiento(val,id) {
+        debugger;
+        if (val == "42") {
+            $("#dvdComportamientoOtro-" + id + "").removeClass('display-hide');
+        }
+        else {
+            $("#dvdComportamientoOtro-" + id + "").addClass('display-hide');
+        }
+    }
+
+
+
+    function Aprobar(IdConocmientoTecnico,id)
+    {
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var IdConocimientoTecnicovar = IdConocmientoTecnico;
+        var IdCompetenciaTecnicavar = 0;
+        var IdHabildiadvar = 0;
+        var habilidadEspecificacionvar = "";
+        var IdNivelActualvar = 0;
+        var IdNivelEsperadovar = 0;
+        var IdNivelImportanciavar = 0;
+        var IdNivelUrgenciavar = 0;
+        var DetallesAdicvar = "";
+        var Action = 1;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdCompetencia: IdCompetenciaTecnicavar, IdHabilidad: IdHabildiadvar, OtroHabilidad: habilidadEspecificacionvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+              success: function (data) {
+               /*toastr.success('Los objetivos fueron aut correctamente!!.', "Aviso");*/
+
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        debugger;
+
+                        if (data.TieneConoc == 1) {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadotec-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaTecnica" + id + "").attr('disabled', true);
+                                $("#IdHabildiad" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionInput-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia" + id + "").attr('disabled', true);
+                                $("#DetallesAdic-" + id + "").attr('disabled', true);
+                                $("#Aprobar-" + id + "").attr('disabled', true);
+                                $("#Rechazar-" + id + "").attr('disabled', true);
+                                $("#Editar-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadotec-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaTecnica" + id + "").attr('disabled', true);
+                                $("#IdHabildiad" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionInput-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia" + id + "").attr('disabled', true);
+                                $("#DetallesAdic-" + id + "").attr('disabled', true);
+                                $("#Aprobar-" + id + "").attr('disabled', true);
+                                $("#Rechazar-" + id + "").attr('disabled', true);
+                                $("#Editar-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregtec-" + id + "").removeClass('display-hide');
+                                $("#Aprobar").attr('disabled', true);
+                                $("#Notificar").attr('disabled', true);
+                                $('#optradiono').attr('disabled', true);
+                                $('#optradiosi').attr('disabled', true);
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregtec-" + id + "").removeClass('display-hide');
+                                $("#Aprobar").attr('disabled', true);
+                                $("#Notificar").attr('disabled', true);
+                                $('#optradiono').attr('disabled', true);
+                                $('#optradiosi').attr('disabled', true);
+
+                            }
+                        }
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+     function Rechazar(IdConocmientoTecnico,id)
+    {
+         var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+         var ClavePuestovar = $("#hdClavePuesto").val();
+         var IdConocimientoTecnicovar = IdConocmientoTecnico;
+         var IdCompetenciaTecnicavar = 0;
+         var IdHabildiadvar = 0;
+         var habilidadEspecificacionvar = "";
+         var IdNivelActualvar = 0;
+         var IdNivelEsperadovar = 0;
+         var IdNivelImportanciavar = 0;
+         var IdNivelUrgenciavar = 0;
+         var DetallesAdicvar = "";
+         var Action = 2;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdCompetencia: IdCompetenciaTecnicavar, IdHabilidad: IdHabildiadvar, OtroHabilidad: habilidadEspecificacionvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+              success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        if (data.TipoConoc == 1) {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadotec-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaTecnica" + id + "").attr('disabled', true);
+                                $("#IdHabildiad" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionInput-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia" + id + "").attr('disabled', true);
+                                $("#DetallesAdic-" + id + "").attr('disabled', true);
+                                $("#Aprobar-" + id + "").attr('disabled', true);
+                                $("#Rechazar-" + id + "").attr('disabled', true);
+                                $("#Editar-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadotec-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaTecnica" + id + "").attr('disabled', true);
+                                $("#IdHabildiad" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionInput-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia" + id + "").attr('disabled', true);
+                                $("#DetallesAdic-" + id + "").attr('disabled', true);
+                                $("#Aprobar-" + id + "").attr('disabled', true);
+                                $("#Rechazar-" + id + "").attr('disabled', true);
+                                $("#Editar-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregtec-" + id + "").removeClass('display-hide');
+                                $("#Aprobar").attr('disabled', true);
+                                $("#Notificar").attr('disabled', true);
+                                $('#optradiono').attr('disabled', true);
+                                $('#optradiosi').attr('disabled', true);
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregtec-" + id + "").removeClass('display-hide');
+                                $("#Aprobar").attr('disabled', true);
+                                $("#Notificar").attr('disabled', true);
+                                $('#optradiono').attr('disabled', true);
+                                $('#optradiosi').attr('disabled', true);
+
+                            }
+                        }
+
+
+                        //$('#modal-container_Detalle').modal('hide');
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+     function Editar(IdConocmientoTecnico,contador)
+     {
+         debugger;
+
+         var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+         var ClavePuestovar = $("#hdClavePuesto").val();
+         var IdConocimientoTecnicovar = IdConocmientoTecnico;
+         var habilidadEspecificacionvar = "";
+         var IdCompetenciaTecnicavar = $("#IdCompetenciaTecnica" + contador + "").val();
+         var IdHabildiadvar = $("#IdHabildiad" + contador + "").val();
+         if (IdHabildiadvar == 130) {
+             if ($("#habilidadEspecificacionInput-" + contador + "").val() != "") {
+                 habilidadEspecificacionvar = $("#habilidadEspecificacionInput-" + contador + "").val();
+             }
+             else {
+                 Swal.fire({
+                     title: "Validé que todos los campos  hayan sido llenados. ",
+                     text: "Falta llenar el campo : Especifique",
+                     icon: "error",
+                     showCancelButton: false,
+                     confirmButtonText: "Ok"
+                 }).then((result) => {
+                 });
+                 return;
+             }
+         }
+         var IdNivelActualvar = $("#IdNivelActual" + contador + "").val();
+         var IdNivelEsperadovar = $("#IdNivelEsperado" + contador + "").val();
+         var IdNivelImportanciavar = $("#IdNivelImportancia" + contador + "").val();
+         var IdNivelUrgenciavar = $("#IdNivelUrgencia" + contador + "").val();
+         var DetallesAdicvar = $("#DetallesAdic-" + contador + "").val();
+
+         var Action = 3;
+
+         if (IdCompetenciaTecnicavar == '' || IdHabildiadvar == '' || IdNivelActualvar == '' || IdNivelEsperadovar == '' || IdNivelImportanciavar == '' || IdNivelUrgenciavar == '') {
+
+             var nombreCampo = "";
+
+
+             if (IdCompetenciaTecnicavar == '') { nombreCampo = " Falta llenar el campo: Área técnica"; }
+             else if (IdHabildiadvar == '') { nombreCampo = "Falta llenar el campo: Habilidad"; }
+             else if (IdNivelActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+             else if (IdNivelEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+             else if (IdNivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+             else if (IdNivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+
+
+             Swal.fire({
+                 title: "Validé que todos los campos  hayan sido llenados. ",
+                 text: nombreCampo,
+                 icon: "error",
+                 showCancelButton: false,
+                 confirmButtonText: "Ok"
+             }).then((result) => {
+             });
+
+             varnext = false;
+             return;
+         }
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdCompetencia: IdCompetenciaTecnicavar, IdHabilidad: IdHabildiadvar, OtroHabilidad: habilidadEspecificacionvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+              success: function (data) {
+                  Swal.fire({
+                      title: data.Result,
+                      icon: "success",
+                      showCancelButton: false,
+                      showConfirmButton: true
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          // $('#modal-container').modal('hide');
+                          //SuccessMessage(data);
+                          //$('#modal-container_Detalle').modal('hide');
+
+
+                      }
+                  });
+              },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    @*function AprobarTodo() {
+
+        var ClavePuestovar = $("#hdClavePuesto").val();
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AprobarTodasNecesidades", "Objetivos")",
+            data: {
+                ClavePuesto: ClavePuestovar
+            },
+
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        $('#modal-containerPuestoDir').modal('hide');
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+    }*@
+
+    function GuardarInfo_a() {
+
+        debugger;
+        var radiovar = 0;
+        var IdConocTecvar = 0;
+        var noEmpleadoVar = $('#hdNumEmpleadoAlta').val();
+        var NumJefevar = $('#hdNumJefe').val();
+        var HabilidadOtrovar = "";
+        var Clave_PuestoVar = $('#hdClavePuesto').val();
+        var Puestovar = $("#hdPuesto").val();
+        if ($('input:radio[name=optradiosi]:checked').is(":checked"))
+        {
+            radiovar = 1;
+        }
+
+       var Competenciasvar = $("#IdCompetenciaTecnica").val();
+
+       var Habilidadvar = $("#IdHabildiad").val();
+       if ($('#IdHabildiad option:selected').html() == "OTRO") {
+
+           if ($('#habilidadEspecificacionInput').val() != "") {
+               HabilidadOtrovar = $('#habilidadEspecificacionInput').val();
+           }
+           else {
+               Swal.fire({
+                   title: "Validé que todos los campos  hayan sido llenados. ",
+                   text: "Falta llenar el campo : Especifique",
+                   icon: "error",
+                   showCancelButton: false,
+                   confirmButtonText: "Ok"
+               }).then((result) => {
+               });
+               return;
+           }
+        }
+
+        var NivelDominioActualvar = $("#IdNivelActual").val();
+        var NivelDominioEsperadovar = $("#IdNivelEsperado").val();
+        var NivelImportanciavar = $("#IdNivelImportancia").val();
+        var NivelUrgenciavar = $("#IdNivelUrgencia").val();
+        var DetallesAdicionalesvar = $("#DetallesAdic").val();
+
+
+       if (Competenciasvar == '' || Habilidadvar == '' || NivelDominioActualvar == '' || NivelDominioEsperadovar == '' || NivelImportanciavar == '' || NivelUrgenciavar == '')
+       {
+
+           var nombreCampo = "";
+
+
+           if (Competenciasvar == '') { nombreCampo = " Falta llenar el campo: Área técnica"; }
+           else if (Habilidadvar == '') { nombreCampo = "Falta llenar el campo: Habilidad"; }
+           else if (NivelDominioActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+           else if (NivelDominioEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+           else if (NivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+           else if (NivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+
+
+           Swal.fire({
+               title: "Validé que todos los campos  hayan sido llenados. ",
+               text: nombreCampo,
+               icon: "error",
+               showCancelButton: false,
+               confirmButtonText: "Ok"
+           }).then((result) => {
+           });
+
+           varnext = false;
+           return;
+       }
+
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddConocimientoTecnico", "Objetivos")",
+            data: {
+                Action: 1, IdConocTecnico: IdConocTecvar, NomEmpleadoAlta: noEmpleadoVar, NumJefe: NumJefevar, ClavePuesto: Clave_PuestoVar, TieneConoc: radiovar, IdCompetencia: Competenciasvar, IdHabilidad: Habilidadvar, HabilidadOtro: HabilidadOtrovar,
+                IdNivelDominioActual: NivelDominioActualvar, IdNivelDominioEsperado: NivelDominioEsperadovar, IdNivelImportancia: NivelImportanciavar, IdNivelUrgencia: NivelUrgenciavar, DetallesAdic: DetallesAdicionalesvar, Puesto: Puestovar, BanderaDirec:1
+            },
+
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        ListaTabla_a(1, Clave_PuestoVar, noEmpleadoVar);
+                        $('#optradiono').prop('checked', false);
+                        //var contPuestos = $("#hdConteoPuestos").val();
+                       //setProgressBar(contPuestos, data.valorconteo);
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+       function ListaTabla_a(TipoConoc, ClavePuesto, NoEmpleado) {
+
+             $.ajax({
+            type: "GET",
+                 url: "@Url.Action("listtablaconocimientostec", "Objetivos")",
+                 data: { TipoConoc: TipoConoc, ClavePuesto: ClavePuesto, NoEmpleado: NoEmpleado },
+                 success: function (content) {
+                     debugger;
+                     $('#divTabla_a').html(content);
+                     var rowCount = $('#tabla_a tbody tr').length;
+
+                     if (rowCount == 3) {
+                         $("#btnAgregar_a").attr('disabled', true);
+                     }
+                     else {
+                         $("#btnAgregar_a").attr('disabled', false);
+
+                     }
+                     LimpiarRows_Tabla_a();
+
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+        });
+    }
+
+    function LimpiarRows_Tabla_a() {
+
+        $("#IdCompetenciaTecnica").val("");
+        $("#IdHabildiad").val("");
+        $("#IdDesarrollo").val("");
+        $("#IdNivelActual").val("");
+        $("#IdNivelEsperado").val("");
+        $('#habilidadEspecificacionInput').val("");
+        $('#DetallesAdic').val('');
+        $("#IdNivelImportancia").val("");
+        $("#IdNivelUrgencia").val("");
+
+    }
+
+
+    function MostrardvdInfo_a() {
+        debugger;
+        $('#dvdInfo_a_Agregar').removeClass('display-hide');
+        $('#tabla_a_SinReg').addClass('display-hide');
+        $('#Aprobar').addClass('display-hide');
+        $('#Notificar').addClass('display-hide');
+        $('#optradiono').prop('checked', false);
+        var NumEmpleadoAlta = $("#hdNumEmpleadoAlta").val();
+        var Clave_Puesto = $("#hdClavePuesto").val();
+        ListaTabla_a(1, Clave_Puesto, NumEmpleadoAlta);
+    }
+
+
+    function MostrarHabilidadAgregarDirec(val) {
+        $("#habilidadEspecificacionContainer").addClass('display-hide');
+
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_LLenaHabilidad", "Objetivos")",
+            dataType: 'json',
+            data: { IdCompetenciaTecnica: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var IdHabildiad = $("#IdHabildiad");
+                    IdHabildiad.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        IdHabildiad.append(p);
+                    });
+
+                    if (val != 20) {
+
+                        $(IdHabildiad).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                        document.getElementById("IdHabildiad").value = ''
+                    }
+                    else {
+                        $("#habilidadEspecificacionContainer").removeClass('display-hide');
+                    }
+
+                });
+            },
+            failure: function (errMsg) {
+                alert("No hay datos");
+            }
+        });
+    }
+
+
+    function MostrarOtroHabilidadAgregarDirec(val) {
+        debugger;
+        if (val == "130") {
+            $("#habilidadEspecificacionContainer").removeClass('display-hide');
+        }
+        else {
+            $("#habilidadEspecificacionContainer").addClass('display-hide');
+
+        }
+
+    }
+
+    function MostrarTablaSin() {
+
+        $('#optradiosi').prop('checked', false);
+        $('#optradiono').prop('checked', true);
+        $('#dvdInfo_a_Agregar').addClass('display-hide');
+        $('#tabla_a_SinReg').removeClass('display-hide');
+    }
+
+
+    ////////////////////////////////////////////////////////////// OPCION B ESPECIALIZACION
+
+
+      function GuardarInfo_b()
+    {
+
+        debugger;
+       var radiovar = 0;
+       var IdConocEspvar  = 0;
+       var noEmpleadoVar = $('#hdNumEmpleadoAlta').val();
+       var HabilidadOtrovar = "";
+       var Clave_PuestoVar = $('#hdClavePuesto').val();
+       var Puestovar = $("#hdPuesto").val();
+       var NumJefevar = $('#hdNumJefe').val();
+        if ($('input:radio[name=optradiosi_b]:checked').is(":checked"))
+        {
+            radiovar = 1;
+        }
+
+       var AreaConocvar = $("#IdAreaConoc").val();
+       var HabilidadEspvar = $("#IdHabildiadTec").val();
+       if ($('#IdHabildiadTec option:selected').html() == "OTRO") {
+
+           if ($('#IdHabildiadTec').val() != "") {
+               HabilidadOtrovar = $('#habilidadEspecificacionConoc').val();
+           }
+           else {
+               Swal.fire({
+                   title: "Validé que todos los campos  hayan sido llenados. ",
+                   text: "Falta llenar el campo : Especifique",
+                   icon: "error",
+                   showCancelButton: false,
+                   confirmButtonText: "Ok"
+               }).then((result) => {
+               });
+               return;
+           }
+
+
+        }
+        var NivelDominioActualvar = $("#IdNivelActual_b").val();
+        var NivelDominioEsperadovar = $("#IdNivelEsperado_b").val();
+        var NivelImportanciavar = $("#IdNivelImportancia_b").val();
+        var NivelUrgenciavar = $("#IdNivelUrgencia_b").val();
+        var DetallesAdicionalesvar = $("#DetallesAdc_b").val();
+
+
+       if (AreaConocvar == '' || HabilidadEspvar == '' || NivelDominioActualvar == '' || NivelDominioEsperadovar == '' || NivelImportanciavar == '' || NivelUrgenciavar == '') {
+
+           var nombreCampo = "";
+
+
+           if (AreaConocvar == '') { nombreCampo = " Falta llenar el campo: Área de conocimiento"; }
+           else if (HabilidadEspvar == '') { nombreCampo = "Falta llenar el campo: Habilidad"; }
+           else if (NivelDominioActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+           else if (NivelDominioEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+           else if (NivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+           else if (NivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+
+
+           Swal.fire({
+               title: "Validé que todos los campos  hayan sido llenados. ",
+               text: nombreCampo,
+               icon: "error",
+               showCancelButton: false,
+               confirmButtonText: "Ok"
+           }).then((result) => {
+           });
+
+           varnext = false;
+           return;
+       }
+
+
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddConocimientoEspecializados", "Objetivos")",
+            data: {
+                Action: 1, IdConocmientoEspecializado: IdConocEspvar, NomEmpleadoAlta: noEmpleadoVar, NumJefe: NumJefevar, ClavePuesto: Clave_PuestoVar, TieneConoc: radiovar, IdAreaCompetenciaTec: AreaConocvar, IdHabilidad: HabilidadEspvar, HabilidadOtro: HabilidadOtrovar, IdNivelDominioActual: NivelDominioActualvar,
+                IdNivelDominioEsperado: NivelDominioEsperadovar, IdNivelImportancia: NivelImportanciavar, IdNivelUrgencia: NivelUrgenciavar, DetallesAdic: DetallesAdicionalesvar, Puesto: Puestovar, BanderaDirec:1
+
+            },
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        ListaTabla_b(1, Clave_PuestoVar, noEmpleadoVar);
+                        $('#optradiono_b').prop('checked', false);
+                        //var contPuestos = $("#hdConteoPuestos").val();
+                        //setProgressBar_b(contPuestos, data.valorconteo);
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+
+    function MostradrvdInfo_b() {
+        $('#dvdInfo_b_Agregar').removeClass('display-hide');
+        $('#tabla_b_SinReg').addClass('display-hide');
+        $('#Aprobarb').addClass('display-hide');
+        $('#Notificarb').addClass('display-hide');
+        $('#optradiono_b').prop('checked', false);
+        var NumEmpleadoAlta = $("#hdNumEmpleadoAlta").val();
+        var Clave_Puesto = $("#hdClavePuesto").val();
+        ListaTabla_b(1, Clave_Puesto, NumEmpleadoAlta);
+    }
+    function MostrarTablaSinEsp() {
+
+        $('#optradiosi_b').prop('checked', false);
+        $('#optradiono_b').prop('checked', true);
+        $('#dvdInfo_b_Agregar').addClass('display-hide');
+        $('#tabla_b_SinReg').removeClass('display-hide');
+    }
+
+    function LimpiarRows_Tabla_b() {
+
+        $("#IdAreaConoc").val("");
+        $("#otroareaconoc").val("");
+        $("#IdHabildiadTec").val("");
+        $("#habilidadEspecificacionConoc").val("");
+        $("#IdNivelActual_b").val("");
+        $("#IdNivelEsperado_b").val("");
+        $("#IdNivelImportancia_b").val("");
+        $('#DetallesAdc_b').val('');
+        $("#IdNivelUrgencia_b").val("");
+
+    }
+
+      function ListaTabla_b(TipoConoc, ClavePuesto, NoEmpleado) {
+        debugger;
+
+             $.ajax({
+            type: "GET",
+                 url: "@Url.Action("listtablaconocimientosEspecializados", "Objetivos")",
+                 data: { TipoConoc: TipoConoc, ClavePuesto: ClavePuesto, NoEmpleado: NoEmpleado },
+                 success: function (content) {
+                     debugger;
+                     $('#divTabla_b').html(content);
+                     var rowCount = $('#tabla_b tbody tr').length;
+
+                     if (rowCount == 3) {
+                         $("#btnAgregar_b").attr('disabled', true);
+                     }
+                     else {
+                         $("#btnAgregar_b").attr('disabled', false);
+
+                     }
+                     LimpiarRows_Tabla_b();
+
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+        });
+    }
+    function MostrarConocimientoAgregarDirec(val) {
+        $("#dvdhabilidadConc").addClass('display-hide');
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_LLenaHabilidadTecnico", "Objetivos")",
+            dataType: 'json',
+            data: { IdConocimientoTec: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var IdHabildiad = $("#IdHabildiadTec");
+                    IdHabildiad.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        IdHabildiad.append(p);
+                    });
+
+                    if (val != 15) {
+
+                        $(IdHabildiad).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                        document.getElementById("IdHabildiadTec").value = ''
+                    }
+                    else {
+                        $("#dvdhabilidadConc").removeClass('display-hide');
+                    }
+
+
+                });
+            },
+            failure: function (errMsg) {
+                alert("No hay datos");
+            }
+        });
+    }
+    function OtroHabilidadConocAgregarDirec(val) {
+        debugger;
+        if (val == "82") {
+            $("#dvdhabilidadConc").removeClass('display-hide');
+        }
+        else {
+            $("#dvdhabilidadConc").addClass('display-hide');
+        }
+    }
+
+
+
+    function Aprobar_b(IdConocmientoEspecializado,id)
+    {
+
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var IdConocmientoEspecializadovar = IdConocmientoEspecializado;
+        var IdAreaConocvar = 0;
+        var habilidadEspecificacionConvar = "";
+        var IdHabildiadTecvar = 0;
+        var IdNivelActualvar = 0;
+        var IdNivelEsperadovar = 0;
+        var IdNivelImportanciavar = 0;
+        var IdNivelUrgenciavar = 0;
+        var DetallesAdicvar = "";
+        var Action = 1;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocEsp", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoEspecializado: IdConocmientoEspecializadovar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, OtroHabilidad: habilidadEspecificacionConvar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+              success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        debugger;
+
+                        if (data.TieneConoc == 1) {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoesp-" + id + "").removeClass('display-hide');
+                                $("#IdAreaConoc" + id + "").attr('disabled', true);
+                                $("#IdHabildiadTec" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionConoc-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_b" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_b" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_b" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_b" + id + "").attr('disabled', true);
+                                $("#DetallesAdc_b-" + id + "").attr('disabled', true);
+                                $("#Aprobar_b-" + id + "").attr('disabled', true);
+                                $("#Rechazar_b-" + id + "").attr('disabled', true);
+                                $("#Editar_b-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoesp-" + id + "").removeClass('display-hide');
+                                $("#IdAreaConoc" + id + "").attr('disabled', true);
+                                $("#IdHabildiadTec" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionConoc-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_b" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_b" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_b" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_b" + id + "").attr('disabled', true);
+                                $("#DetallesAdc_b-" + id + "").attr('disabled', true);
+                                $("#Aprobar_b-" + id + "").attr('disabled', true);
+                                $("#Rechazar_b-" + id + "").attr('disabled', true);
+                                $("#Editar_b-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else
+                        {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregesp-" + id + "").removeClass('display-hide');
+                                $("#Aprobarb").attr('disabled', true);
+                                $("#Notificarb").attr('disabled', true);
+                                $('#optradiono_b').attr('disabled', true);
+                                $('#optradiosi_b').attr('disabled', true);
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregesp-" + id + "").removeClass('display-hide');
+                                $("#Aprobarb").attr('disabled', true);
+                                $("#Notificarb").attr('disabled', true);
+                                $('#optradiono_b').attr('disabled', true);
+                                $('#optradiosi_b').attr('disabled', true);
+                            }
+                        }
+
+                       // $('#modal-container').modal('hide');
+                        //SuccessMessage(data);
+                        //$('#modal-container_Detalle').modal('hide');
+
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function Rechazar_b(IdConocmientoEspecializado,id)
+    {
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var IdConocmientoEspecializadovar = IdConocmientoEspecializado;
+        var IdAreaConocvar = 0;
+        var IdHabildiadTecvar = 0;
+        var habilidadEspecificacionConvar = "";
+         var IdNivelActualvar = 0;
+         var IdNivelEsperadovar = 0;
+         var IdNivelImportanciavar = 0;
+         var IdNivelUrgenciavar = 0;
+         var DetallesAdicvar = "";
+         var Action = 2;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocEsp", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoEspecializado: IdConocmientoEspecializadovar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, OtroHabilidad: habilidadEspecificacionConvar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //$('#modal-container_Detalle').modal('hide');
+
+                        if (data.TieneConoc == 1) {
+
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoesp-" + id + "").removeClass('display-hide');
+                                $("#IdAreaConoc" + id + "").attr('disabled', true);
+                                $("#IdHabildiadTec" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionConoc-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_b" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_b" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_b" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_b" + id + "").attr('disabled', true);
+                                $("#DetallesAdc_b-" + id + "").attr('disabled', true);
+                                $("#Aprobar_b-" + id + "").attr('disabled', true);
+                                $("#Rechazar_b-" + id + "").attr('disabled', true);
+                                $("#Editar_b-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoesp-" + id + "").removeClass('display-hide');
+                                $("#IdAreaConoc" + id + "").attr('disabled', true);
+                                $("#IdHabildiadTec" + id + "").attr('disabled', true);
+                                $("#habilidadEspecificacionConoc-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_b" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_b" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_b" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_b" + id + "").attr('disabled', true);
+                                $("#DetallesAdc_b-" + id + "").attr('disabled', true);
+                                $("#Aprobar_b-" + id + "").attr('disabled', true);
+                                $("#Rechazar_b-" + id + "").attr('disabled', true);
+                                $("#Editar_b-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregesp-" + id + "").removeClass('display-hide');
+                                $("#Aprobarb").attr('disabled', true);
+                                $("#Notificarb").attr('disabled', true);
+                                $('#optradiono_b').attr('disabled', true);
+                                $('#optradiosi_b').attr('disabled', true);
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregesp-" + id + "").removeClass('display-hide');
+                                $("#Aprobarb").attr('disabled', true);
+                                $("#Notificarb").attr('disabled', true);
+                                $('#optradiono_b').attr('disabled', true);
+                                $('#optradiosi_b').attr('disabled', true);
+                            }
+                        }
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function Editar_b(IdConocmientoEspecializado,contador)
+    {
+
+        var IdConocmientoEspecializadovar = IdConocmientoEspecializado;
+        var habilidadEspecificacionConvar = "";
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var IdAreaConocvar = $("#IdAreaConoc" + contador + "").val();
+        var IdHabildiadTecvar = $("#IdHabildiadTec" + contador + "").val();
+        if (IdHabildiadTecvar == 82) {
+            if ($("#habilidadEspecificacionConoc-" + contador + "").val() != "") {
+                habilidadEspecificacionConvar = $("#habilidadEspecificacionConoc-" + contador + "").val();
+            }
+            else {
+                Swal.fire({
+                    title: "Validé que todos los campos  hayan sido llenados. ",
+                    text: "Falta llenar el campo : Especifique",
+                    icon: "error",
+                    showCancelButton: false,
+                    confirmButtonText: "Ok"
+                }).then((result) => {
+                });
+                return;
+            }
+        }
+        var IdNivelActualvar = $("#IdNivelActual_b" + contador + "").val();
+        var IdNivelEsperadovar = $("#IdNivelEsperado_b" + contador + "").val();
+        var IdNivelImportanciavar = $("#IdNivelImportancia_b" + contador + "").val();
+        var IdNivelUrgenciavar = $("#IdNivelUrgencia_b" + contador + "").val();
+        var DetallesAdicvar = $("#DetallesAdc_b-" + contador + "").val();
+        var Action = 3;
+
+        if (IdAreaConocvar == '' || IdHabildiadTecvar == '' || IdNivelActualvar == '' || IdNivelEsperadovar == '' || IdNivelImportanciavar == '' || IdNivelUrgenciavar == '') {
+
+            var nombreCampo = "";
+
+
+            if (IdAreaConocvar == '') { nombreCampo = " Falta llenar el campo: Área de conocimiento"; }
+            else if (IdHabildiadTecvar == '') { nombreCampo = "Falta llenar el campo: Habilidad"; }
+            else if (IdNivelActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+            else if (IdNivelEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+            else if (IdNivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+            else if (IdNivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+
+
+            Swal.fire({
+                title: "Validé que todos los campos  hayan sido llenados. ",
+                text: nombreCampo,
+                icon: "error",
+                showCancelButton: false,
+                confirmButtonText: "Ok"
+            }).then((result) => {
+            });
+
+            varnext = false;
+            return;
+        }
+
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocEsp", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoEspecializado: IdConocmientoEspecializadovar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, OtroHabilidad: habilidadEspecificacionConvar, IdAreaConoc: IdAreaConocvar, IdHabilidad: IdHabildiadTecvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+             success: function (data) {
+
+                  Swal.fire({
+                      title: data.Result,
+                      icon: "success",
+                      showCancelButton: false,
+                      showConfirmButton: true
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          // $('#modal-container').modal('hide');
+                          //SuccessMessage(data);
+                          //$('#modal-container_Detalle').modal('hide');
+
+
+                      }
+                  });
+              },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+///////////////////////////////////////////////////////////////////////////// OPCION C BLANDAS
+    function Aprobar_c(IdConocmientoBlandos,id)
+    {
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var IdConocmientoBlandosvar = IdConocmientoBlandos;
+        var IdCompetenciaBlandavar = 0;
+        var IdComportamientoBlandovar = 0;
+        var habilidadEspecificacionConvar = "";
+        var IdNivelActualvar = 0;
+        var IdNivelEsperadovar = 0;
+        var IdNivelImportanciavar = 0;
+        var IdNivelUrgenciavar = 0;
+        var ConsecuenciaAdcvar = 0;
+        var DetallesAdicvar = "";
+        var Action = 1;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocBlandos", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoBlandos: IdConocmientoBlandosvar, IdCompetenciaBlanda: IdCompetenciaBlandavar, IdComportamientoBlando: IdComportamientoBlandovar, OtroComportamientoBlando: habilidadEspecificacionConvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, Consecuencia: ConsecuenciaAdcvar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+              success: function (data) {
+
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        debugger;
+
+                        if (data.TieneConoc == 1) {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoblandos-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaBlanda" + id + "").attr('disabled', true);
+                                $("#IdComportamientoBlando" + id + "").attr('disabled', true);
+                                $("#EspecificacionComportamiento-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_c" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_c" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_c" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_c" + id + "").attr('disabled', true);
+                                $("#ConsecuenciaAdc_c-" + id + "").attr('disabled', true);
+                                $("#DetallesAdic_c-" + id + "").attr('disabled', true);
+                                $("#Aprobar_c-" + id + "").attr('disabled', true);
+                                $("#Rechazar_c-" + id + "").attr('disabled', true);
+                                $("#Editar_c-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoblandos-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaBlanda" + id + "").attr('disabled', true);
+                                $("#IdComportamientoBlando" + id + "").attr('disabled', true);
+                                $("#EspecificacionComportamiento-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_c" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_c" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_c" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_c" + id + "").attr('disabled', true);
+                                $("#ConsecuenciaAdc_c-" + id + "").attr('disabled', true);
+                                $("#DetallesAdic_c-" + id + "").attr('disabled', true);
+                                $("#Aprobar_c-" + id + "").attr('disabled', true);
+                                $("#Rechazar_c-" + id + "").attr('disabled', true);
+                                $("#Editar_c-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregblandos-" + id + "").removeClass('display-hide');
+                                $("#Aprobarc").attr('disabled', true);
+                                $("#Notificarc").attr('disabled', true);
+                                $('#optradiono_c').attr('disabled', true);
+                                $('#optradiosi_c').attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregblandos-" + id + "").removeClass('display-hide');
+                                $("#Aprobarc").attr('disabled', true);
+                                $("#Notificarc").attr('disabled', true);
+                                $('#optradiono_c').attr('disabled', true);
+                                $('#optradiosi_c').attr('disabled', true);
+                            }
+                        }
+                       // $('#modal-container').modal('hide');
+                        //SuccessMessage(data);
+                        //$('#modal-container_Detalle').modal('hide');
+
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function Rechazar_c(IdConocmientoBlandos,id)
+    {
+         var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+         var ClavePuestovar = $("#hdClavePuesto").val();
+         var IdConocmientoBlandosvar = IdConocmientoBlandos;
+         var IdCompetenciaBlandavar = 0;
+         var IdComportamientoBlandovar = 0;
+         var habilidadEspecificacionConvar = "";
+         var IdNivelActualvar = 0;
+         var IdNivelEsperadovar = 0;
+         var IdNivelImportanciavar = 0;
+         var IdNivelUrgenciavar = 0;
+        var ConsecuenciaAdcvar = 0;
+        var DetallesAdicvar = "";
+         var Action = 2;
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocBlandos", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoBlandos: IdConocmientoBlandosvar, IdCompetenciaBlanda: IdCompetenciaBlandavar, IdComportamientoBlando: IdComportamientoBlandovar, OtroComportamientoBlando: habilidadEspecificacionConvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, Consecuencia: ConsecuenciaAdcvar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //$('#modal-container_Detalle').modal('hide');
+
+                        if (data.TieneConoc == 1) {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoblandos-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaBlanda" + id + "").attr('disabled', true);
+                                $("#IdComportamientoBlando" + id + "").attr('disabled', true);
+                                $("#EspecificacionComportamiento-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_c" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_c" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_c" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_c" + id + "").attr('disabled', true);
+                                $("#ConsecuenciaAdc_c-" + id + "").attr('disabled', true);
+                                $("#DetallesAdic_c-" + id + "").attr('disabled', true);
+                                $("#Aprobar_c-" + id + "").attr('disabled', true);
+                                $("#Rechazar_c-" + id + "").attr('disabled', true);
+                                $("#Editar_c-" + id + "").attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoblandos-" + id + "").removeClass('display-hide');
+                                $("#IdCompetenciaBlanda" + id + "").attr('disabled', true);
+                                $("#IdComportamientoBlando" + id + "").attr('disabled', true);
+                                $("#EspecificacionComportamiento-" + id + "").attr('disabled', true);
+                                $("#IdNivelActual_c" + id + "").attr('disabled', true);
+                                $("#IdNivelEsperado_c" + id + "").attr('disabled', true);
+                                $("#IdNivelImportancia_c" + id + "").attr('disabled', true);
+                                $("#IdNivelUrgencia_c" + id + "").attr('disabled', true);
+                                $("#ConsecuenciaAdc_c-" + id + "").attr('disabled', true);
+                                $("#DetallesAdic_c-" + id + "").attr('disabled', true);
+                                $("#Aprobar_c-" + id + "").attr('disabled', true);
+                                $("#Rechazar_c-" + id + "").attr('disabled', true);
+                                $("#Editar_c-" + id + "").attr('disabled', true);
+                            }
+                        }
+                        else {
+                            if (data.Autorizado == 1) {
+                                $("#lblAutorizadoSinregblandos-" + id + "").removeClass('display-hide');
+                                $("#Aprobarc").attr('disabled', true);
+                                $("#Notificarc").attr('disabled', true);
+                                $('#optradiono_c').attr('disabled', true);
+                                $('#optradiosi_c').attr('disabled', true);
+
+                            }
+
+                            if (data.Rechazado == 1) {
+                                $("#lblRechazadoSinregblandos-" + id + "").removeClass('display-hide');
+                                $("#Aprobarc").attr('disabled', true);
+                                $("#Notificarc").attr('disabled', true);
+                                $('#optradiono_c').attr('disabled', true);
+                                $('#optradiosi_c').attr('disabled', true);
+                            }
+                        }
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function Editar_c(IdConocmientoBlandos,contador)
+    {
+        debugger;
+        var IdConocmientoBlandosvar = IdConocmientoBlandos;
+        var habilidadEspecificacionConvar = "";
+        var NumjefeAltavar = $("#hdNumEmpleadoAlta").val();
+        var ClavePuestovar = $("#hdClavePuesto").val();
+
+        var IdCompetenciaBlandavar = $("#IdCompetenciaBlanda" + contador + "").val();
+        var IdComportamientoBlandovar = $("#IdComportamientoBlando" + contador + "").val();
+
+        if (IdComportamientoBlandovar == 42) {
+            if ($("#EspecificacionComportamiento-" + contador + "").val() != "") {
+                habilidadEspecificacionConvar = $("#EspecificacionComportamiento-" + contador + "").val();
+            }
+            else {
+                Swal.fire({
+                    title: "Validé que todos los campos  hayan sido llenados. ",
+                    text: "Falta llenar el campo : Especifique",
+                    icon: "error",
+                    showCancelButton: false,
+                    confirmButtonText: "Ok"
+                }).then((result) => {
+                });
+                return;
+            }
+        }
+
+        var IdNivelActualvar = $("#IdNivelActual_c" + contador + "").val();
+        var IdNivelEsperadovar = $("#IdNivelEsperado_c" + contador + "").val();
+        var IdNivelImportanciavar = $("#IdNivelImportancia_c" + contador + "").val();
+        var IdNivelUrgenciavar = $("#IdNivelUrgencia_c" + contador + "").val();
+        var ConsecuenciaAdcvar = $("#ConsecuenciaAdc_c-" + contador + "").val();
+        var DetallesAdicvar = $("#DetallesAdic_c-" + contador + "").val();
+        var Action = 3;
+
+
+        if (IdCompetenciaBlandavar == '' || IdComportamientoBlandovar == '' || IdNivelActualvar == '' || IdNivelEsperadovar == '' || IdNivelImportanciavar == '' || IdNivelUrgenciavar == '') {
+
+            var nombreCampo = "";
+
+
+            if (IdCompetenciaBlandavar == '') { nombreCampo = " Falta llenar el campo: Competencia blanda"; }
+            else if (IdComportamientoBlandovar == '') { nombreCampo = "Falta llenar el campo: Comportaiento"; }
+            else if (IdNivelActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+            else if (IdNivelEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+            else if (IdNivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+            else if (IdNivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+
+
+            Swal.fire({
+                title: "Validé que todos los campos  hayan sido llenados. ",
+                text: nombreCampo,
+                icon: "error",
+                showCancelButton: false,
+                confirmButtonText: "Ok"
+            }).then((result) => {
+            });
+
+            varnext = false;
+            return;
+        }
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocBlandos", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoBlandos: IdConocmientoBlandosvar, IdCompetenciaBlanda: IdCompetenciaBlandavar, IdComportamientoBlando: IdComportamientoBlandovar, OtroComportamientoBlando: habilidadEspecificacionConvar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar, Consecuencia: ConsecuenciaAdcvar, NumJefeAlta: NumjefeAltavar, ClavePuesto: ClavePuestovar, DetallesAdic: DetallesAdicvar
+            },
+
+              success: function (data) {
+                  Swal.fire({
+                      title: data.Result,
+                      icon: "success",
+                      showCancelButton: false,
+                      showConfirmButton: true
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          // $('#modal-container').modal('hide');
+                          //SuccessMessage(data);
+                          //$('#modal-container_Detalle').modal('hide');
+
+
+                      }
+                  });
+              },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+       function GuardarInfo_c()
+       {
+
+        debugger;
+       var radiovar = 0;
+       var IdConocBlandosvar = 0;
+       var noEmpleadoVar = $('#hdNumEmpleadoAlta').val();
+       var NumJefevar = $('#hdNumJefe').val();
+       var Clave_PuestoVar = $('#hdClavePuesto').val();
+       var Puestovar = $("#hdPuesto").val();
+       var ComportamientoOtrovar = "";
+        if ($('input:radio[name=optradiosi_c]:checked').is(":checked"))
+        {
+            radiovar = 1;
+        }
+
+        var Competenciablandavar = $("#IdCompetenciaBlanda").val();
+        var Comportamientoblandavar = $("#IdComportamientoBlando").val();
+       if ($('#IdComportamientoBlando option:selected').html() == "OTRO") {
+
+           if ($('#IdComportamientoBlando').val() != "") {
+               ComportamientoOtrovar = $('#EspecificacionComportamiento').val();
+           }
+           else {
+               Swal.fire({
+                   title: "Validé que todos los campos  hayan sido llenados. ",
+                   text: "Falta llenar el campo : Especifique",
+                   icon: "error",
+                   showCancelButton: false,
+                   confirmButtonText: "Ok"
+               }).then((result) => {
+               });
+               return;
+           }
+
+
+       }
+
+        var NivelDominioActualvar = $("#IdNivelActual_c").val();
+        var NivelDominioEsperadovar = $("#IdNivelEsperado_c").val();
+        var NivelImportanciavar = $("#IdNivelImportancia_c").val();
+        var NivelUrgenciavar = $("#IdNivelUrgencia_c").val();
+        var DetallesAdicionalesvar = $("#DetallesAdic_c").val();
+       var Consecuenciavar = $("#ConsecuenciaAdc").val();
+
+       if (Competenciablandavar == '' || Comportamientoblandavar == '' || NivelDominioActualvar == '' || NivelDominioEsperadovar == '' || NivelImportanciavar == '' || NivelUrgenciavar == '' || Consecuenciavar == '') {
+
+           var nombreCampo = "";
+
+
+           if (Competenciablandavar == '') { nombreCampo = " Falta llenar el campo: Área de conocimiento"; }
+           else if (Comportamientoblandavar == '') { nombreCampo = "Falta llenar el campo: Habilidad"; }
+           else if (NivelDominioActualvar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio actual"; }
+           else if (NivelDominioEsperadovar == '') { nombreCampo = "Falta llenar el campo: Nivel dominio deseado"; }
+           else if (NivelImportanciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de importancia"; }
+           else if (NivelUrgenciavar == '') { nombreCampo = "Falta llenar el campo: Nivel de urgencia"; }
+           else if (Consecuenciavar == '') { nombreCampo = "Falta llenar el campo: Consecuencia"; }
+
+
+           Swal.fire({
+               title: "Validé que todos los campos  hayan sido llenados. ",
+               text: nombreCampo,
+               icon: "error",
+               showCancelButton: false,
+               confirmButtonText: "Ok"
+           }).then((result) => {
+           });
+
+           varnext = false;
+           return;
+       }
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddConocimientoBlandos", "Objetivos")",
+            data: {
+                Action: 1, IdConocmientoBlandos: IdConocBlandosvar, NomEmpleadoAlta: noEmpleadoVar, NumJefe: NumJefevar, ClavePuesto: Clave_PuestoVar, TieneConoc: radiovar, IdCompetenciaBlanda: Competenciablandavar, IdComportamientoBlando: Comportamientoblandavar, OtroComportamientoBlando: ComportamientoOtrovar, IdNivelDominioActual: NivelDominioActualvar,
+                IdNivelDominioEsperado: NivelDominioEsperadovar, IdNivelImportancia: NivelImportanciavar, IdNivelUrgencia: NivelUrgenciavar, DetallesAdic: DetallesAdicionalesvar, IdConsecuencia: Consecuenciavar, Puesto: Puestovar, BanderaDirec:1
+            },
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        ListaTabla_c(1, Clave_PuestoVar, noEmpleadoVar);
+                        $('#optradiono_c').prop('checked', false);
+                        //var contPuestos = $("#hdConteoPuestos").val();
+                        //setProgressBar_c(contPuestos, data.valorconteo);
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function Aceptar_AutNece() {
+
+        var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+
+        $.ajax({
+            type: 'Post',
+            url: '@Url.Action("Aceptar_CerrarAutNec", "Objetivos")',
+            dataType: "json",
+            data: { NumAlta: NumEmpleadoAltavar },
+            success: function (data) {
+                debugger;
+
+                SuccessMessage(data);
+
+                $('#modal-containerPuestoDir').modal('hide');
+
+                hideLoader();
+
+            }
+        });
+
+    }
+
+    function ModalNotificar(TipoNecesidadvar, Idvar, NumEmpleadoAltavar)
+    {
+        debugger;
+
+           $.ajax({
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            url: "@Url.Action("ModalNotificar", "Objetivos")",
+            data: { TipoNecesidad: TipoNecesidadvar, Id: Idvar, NumEmpeladoAlta: NumEmpleadoAltavar },
+               success: function (data) {
+                   debugger;
+
+                   $('#divNotificacion').html(data);
+                   $('#modal-container_Notificacion').modal('show');
+            },
+               error: function (result) {
+                   alert('Ocurrio un Error');
+               }
+        });
+    }
+
+    function MostradrvdInfo_c() {
+        $('#dvdInfo_c_Agregar').removeClass('display-hide');
+        $('#tabla_c_SinReg').addClass('display-hide');
+        $('#Aprobarc').addClass('display-hide');
+        $('#Notificarc').addClass('display-hide');
+        $('#optradiono_c').prop('checked', false);
+        var NumEmpleadoAlta = $("#hdNumEmpleadoAlta").val();
+        var Clave_Puesto = $("#hdClavePuesto").val();
+        ListaTabla_c(1, Clave_Puesto, NumEmpleadoAlta);
+    }
+    function MostrarTablaSinBland() {
+
+        $('#optradiosi_c').prop('checked', false);
+        $('#optradiono_c').prop('checked', true);
+        $('#dvdInfo_c_Agregar').addClass('display-hide');
+        $('#tabla_c_SinReg').removeClass('display-hide');
+    }
+
+    function LimpiarRows_Tabla_c() {
+
+        $("#IdCompetenciaBlanda").val("");
+        $("#IdComportamientoBlando").val("");
+        $("#Capacitacionprev").val("");
+        $("#IdNivelActual_c").val("");
+        $("#IdNivelEsperado_c").val("");
+        $("#IdNivelImportancia_c").val("");
+        $('#DetallesAdic_c').val('');
+        $("#ConsecuenciaAdc").val("");
+        $("#IdNivelUrgencia_c").val("");
+
+    }
+
+    function ListaTabla_c(TipoConoc, ClavePuesto, NoEmpleado) {
+        debugger;
+
+             $.ajax({
+            type: "GET",
+                 url: "@Url.Action("listtablaconocimientosBlandos", "Objetivos")",
+                 data: { TipoConoc: TipoConoc, ClavePuesto: ClavePuesto, NoEmpleado: NoEmpleado },
+                 success: function (content) {
+                     debugger;
+                     $('#divTabla_c').html(content);
+                     var rowCount = $('#tabla_c tbody tr').length;
+
+                     if (rowCount == 3) {
+                         $("#btnAgregar_c").attr('disabled', true);
+                     }
+                     else {
+                         $("#btnAgregar_c").attr('disabled', false);
+
+                     }
+                     LimpiarRows_Tabla_c();
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+        });
+    }
+
+    function MostrarComportamientoBlandoAgregarDirec(val) {
+        debugger;
+        $("#dvdComportamientoOtro").addClass('display-hide');
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_LLenaComportamientoBlando", "Objetivos")",
+            dataType: 'json',
+            data: { IdCompetenciaBlanda: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var IdComportamiento = $("#IdComportamientoBlando");
+                    IdComportamiento.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        IdComportamiento.append(p);
+                    });
+
+                    if (val != 12) {
+
+                        $(IdComportamiento).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                        document.getElementById("IdComportamientoBlando").value = '';
+                    }
+                    else {
+                        $("#dvdComportamientoOtro").removeClass('display-hide');
+                    }
+
+                });
+            },
+            failure: function (errMsg) {
+                alert("No hay datos");
+            }
+        });
+    }
+
+    function MostrarOtroComportamientoAgregarDirec(val) {
+        debugger;
+        if (val == "42") {
+            $("#dvdComportamientoOtro").removeClass('display-hide');
+        }
+        else {
+            $("#dvdComportamientoOtro").addClass('display-hide');
+        }
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////INSTRUCTOR
+    function AutInstructor(Action, IdPrograma, Clave_puesto, NumEmpleadoAlta,id) {
+
+        debugger;
+
+       $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecProgramacionEspc", "Objetivos")",
+              data: {
+                  Action: Action, IdPrograma: IdPrograma, Clave_puesto: Clave_puesto, NumJefe: NumEmpleadoAlta
+            },
+
+              success: function (data) {
+
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        debugger;
+
+                        if (data.Autorizado == 1) {
+                            $("#lblAutorizadoProg-" + id + "").removeClass('display-hide');
+
+                        }
+                        if (data.Rechazado == 1) {
+                            $("#lblRechazadoProg-" + id + "").removeClass('display-hide');
+                        }
+
+
+                        $("#dvdclick").addClass('display-hide');
+                        //$("#tablaformacion").html(data.view);
+
+                       // $('#modal-container').modal('hide');
+                        //SuccessMessage(data);
+                        //$('#modal-container_Detalle').modal('hide');
+
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+
+    }
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#dvd_Lista_Direc"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+
+</script>

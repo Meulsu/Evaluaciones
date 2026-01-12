@@ -1,0 +1,1459 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ObjetivosUIModel
+
+@*<script src="~/Scripts/bootbox.min.js"></script>
+    <script src="~/assets/pages/scripts/components-select2.min.js"></script>*@
+<style>
+    .display-hide {
+        display: none !important;
+    }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 5px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_5 {
+        margin: 0px;
+        padding: 2px 0px 2px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+
+    .info-text {
+        margin: 1rem 2rem 1rem 2rem;
+        border-radius: 0.37rem !important;
+        padding: 3px;
+    }
+
+        .info-text p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+        toastr.success(data.Result, "Aviso");
+
+
+        if (data.Bandera == "2" || data.Bandera == "3") {
+            $('#JustificacionObjetivos').modal('hide');
+        }
+        else {
+
+            $('#JustificacionObjetivos').modal('hide');
+
+        }
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+</script>
+
+@*<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+    <script src="~/Scripts/loading-Polanco.js"></script>*@
+
+@*<div id="modal-container" class="modal fade"
+         tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" id="Contentmodal1">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+
+        </div>
+    </div>
+    <div id="stack2" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" style="width:80% !important;">
+            <div class="modal-content" id="Contentmodalprog">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+    </div>*@
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    @{
+        string titulo = ViewBag.Estatus == 9 ? "Justificaciones" : ViewBag.Estatus == 12 ? "Autoevaluación" : "Editar objetivos";
+    }
+    <h4 class="modal-title" id="myModalLabel">@titulo </h4>
+
+</div>
+
+@using (Html.BeginForm())
+{
+    var ObjetivoId = Model.ObjetivoId;
+    var EvaluacionId = Model.EvaluacionId;
+    var NumEmpleado = Model.NumeroEmpleado;
+    var TipoEval = Model.Tipo;
+    var EstatusIDMed = Model.EstatusId;
+    var NumEvaluador = Model.NumEvaluador;
+    var FechaCumpl = Model.FechaCumplimiento.ToString("dd/MM/yyyy") == "01/01/1900" ? "" : Model.FechaCumplimiento.ToString("dd/MM/yyyy");
+    var TipoObjetivo = Model.IdTipoObjetivo;
+
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="NumEmpleado" name="NumEmpleado" value="@NumEmpleado" />
+    <input type="hidden" id="hdObjetivoid" name="hdObjetivoid" value="@ObjetivoId" />
+    <input type="hidden" id="hdEvaluacion" name="hdEvaluacion" value="@EvaluacionId" />
+    <input type="hidden" id="hdBandera" name="hdBandera" value="@ViewBag.Bandera" />
+    <input type="hidden" id="hdSuma" name="hdSuma" value="@ViewBag.Suma" />
+    <input type="hidden" id="hdEstatus" name="hdEstatus" value="@ViewBag.Estatus" />
+    <input type="hidden" id="hdTipEval" name="hdTipEval" value="@TipoEval" />
+    <input type="hidden" id="hdLoggueado" name="hdLogueado" value="@ViewBag.NumeroEmpleadoLogueado" />
+    <input type="hidden" id="hdEstatusIdMed" name="hdEstatusIdMed" value="@EstatusIDMed" />
+    <input type="hidden" id="hdNumEvaluador" name="hdNumEvaluador" value="@NumEvaluador" />
+    <input type="hidden" name="hdTipoCalif" id="hdTipoCalif" value="@ViewBag.AutoEva" />
+    <input type="hidden" name="hdCalJefe" id="hdCalJefe" value="@ViewBag.CalJefe" />
+    <input type="hidden" name="hdValBandera" id="hdValBandera" value="@ViewBag.ValBandera" />
+    <input type="hidden" name="hdPeriodoObjetivo" id="hdPeriodoObjetivo" value="@ViewBag.IdPeriodo" />
+    <input type="hidden" name="hdFechaCumplimiento" id="hdFechaCumplimiento" value="@FechaCumpl" />
+    <input type="hidden" name="hdTipoObjetivos" id="hdTipoObjetivos" value="@TipoObjetivo" />
+    <input type="hidden" name="hdRevision" id="hdRevision" value="@ViewBag.IdTipoRevision" />
+    <input type="hidden" name="hdActividadId" id="hdActividadId" value="@ViewBag.ActividadId" />
+    <input type="hidden" name="hdEstatusPeriodo" id="hdEstatusPeriodo" value="@ViewBag.EstatusPeriodo" />
+    <div class="bg-info info-text" id="divInfo" hidden>
+
+    </div>
+
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width: 15px; height: 15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(0).Descripcion" />Objetivo <span id="spndescripcion" style="color:red;border:1px">*</span>
+                </label>
+                <div class="col-md-8">
+                    <textarea rows="4" cols="40" id="txtDescripcion" onclick="showAlert(1);" class="form-control">@Model.Descripcion</textarea>
+                </div>
+                <input id="txtMensajeDescripcion" hidden type="text" name="txtMensajeDescripcion" class="alert-danger" style="border:hidden; width:97%" />
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(1).Descripcion" />Actividades <span id="spnComo" style="color:red">*</span>
+                </label>
+                @*<img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" />@Html.LabelFor(model => model.Como, "Actividades", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnComo" style="color:red">*</span>*@
+                <div class="col-md-8">
+                    <textarea rows="4" cols="40" onclick="showAlert(3);" id="txtComo" class="form-control">@Model.Como</textarea>
+                </div>
+                @Html.ValidationMessageFor(model => model.Como, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(2).Descripcion" />Indicador de medición<span id="spnMedicion" style="color:red">*</span>
+                </label>
+                @*<img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" />  @Html.LabelFor(model => model.Medicion, "Indicador de medición", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnMedicion" style="color:red">*</span>*@
+                <div class="col-md-8">
+                    <textarea rows="4" cols="40" id="txtMedicion" onclick="showAlert(2);" class="form-control">@Model.Medicion</textarea>
+                </div>
+                @Html.ValidationMessageFor(model => model.Medicion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Evaluador
+                </label>
+                <div class="col-md-8">
+                    @Html.DropDownList("NumEvaluador", (IEnumerable<SelectListItem>)ViewBag.Evaluadores, new { id = "EvaluadorID", @class = "form-control", @disabled = "disabled" })
+                    <input id="txtEvaluador" hidden type="text" name="txtMensajeEvaluador" class="alert-danger" style="border:hidden; width:97%" />
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Tipo == 1) //se vera solo si es por objetivo
+        {
+            <div class="col-md-6 display-hide">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Comentarios, "Comentarios", htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="40" id="txtCometarios" class="form-control">@Model.Comentarios</textarea>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(3).Descripcion" />Enfoque de negocio<span id="spnTipoObj" style="color:red">*</span>
+                </label>
+                <div class="col-md-8">
+                    <div class="input-group select2-bootstrap-append">
+                        @Html.DropDownList("IdTipoObjetivo", (IEnumerable<SelectListItem>)ViewBag.TipoObj, new { id = "IdTipoObjetivo", @class = "form-control select2", @multiple = "multiple" })
+                        <span class="input-group-btn">
+                            <button class="btn btn-default" type="button" data-select2-open="multiappend">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        @if (Model.Tipo == 1) //se vera solo si es por objetivo
+        {
+            if (ViewBag.AutoEva == 1 && ViewBag.Estatus == 12) // AutoEvaluacion y Abierto a Evaluacion
+            {
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="La calificación deberá ser de 0 a 100" /> Mi calificación <span id="spncalificacion" style="color:red">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            <input type="text" name="CalificacionPropia" id="CalificacionPropia" class="form-control input-number" style="width:100%" maxlength="3" value="@Model.CalificacionPropia" />
+                            <input id="txtCalificacion" hidden type="text" name="txtCalificacion" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Mi calificación <span id="spncalificacion" style="color:red">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            @Html.DropDownList("CalificacionPropia", new SelectList(ViewBag.UCalif, "Value", "Text"), new { id = "CalificacionPropia", @class = "form-control" })
+                            <input id="txtCalif" hidden type="text" name="txtCalif" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>*@
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Mi justificación <span id="spnMijustificacion" style="color:red">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            <textarea rows="4" cols="40" id="mijustificacion" name="mijustificacion" class="form-control">@Model.MisJustificaciones</textarea>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
+
+        @if (ViewBag.Bandera == 2 || (ViewBag.Bandera == 1 && ViewBag.Estatus == 4))//Se muestra a jefes sea objetivo o medicion
+        {
+
+            if (Model.Tipo == 2)
+            {
+
+                <div class="col-md-6" style="visibility:hidden;">
+                    <div class="form-group">
+                        <div class="col-md-8">
+                            <textarea rows="1" cols="43" id="txtMedicion"></textarea>
+                        </div>
+                    </div>
+                </div>
+            }
+            <div class="col-md-6" id="dvdCaljefe">
+                <div class="form-group">
+                    @if (@TipoEval == 1)//Cambio de texto dependiendo de que tipo es 1= Objetivo
+                    {
+
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(6).Descripcion" />Calificación del jefe<span id="spncalificacionjefe" style="color:red">*</span>
+                        </label>
+                    }
+                    else //Tip 2 = Medicion
+                    {
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(6).Descripcion" />Calificación Eval<span id="spncalificacionjefe" style="color:red">*</span>
+                        </label>
+                    }
+                    <div class="col-md-8">
+                        <input type="text" name="CalificacionJefe" id="CalificacionJefe" placeholder="Calificación será de 0 a 100" class="form-control input-number" maxlength="3" style="width:100%" value="@Model.CalificacionJefe" />
+                        <input id="txtCalificacionJefe" hidden type="text" name="txtCalificacioJefe" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+
+                    @*<div class="col-md-8">
+                        @Html.DropDownList("CalificacionJefe", new SelectList(ViewBag.UCalif, "Value", "Text"), new { id = "CalificacionJefe", @class = "form-control" })
+                        <input id="txtCalificacionJefe" hidden type="text" name="txtCalificacioJefe" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>*@
+
+                </div>
+            </div>
+
+            <div class="col-md-6" id="dvdComentariosJefe">
+                <div class="form-group">
+                    @if (@TipoEval == 1)//Cambio de texto dependiendo de que tipo es 1= Objetivo
+                    {
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(10).Descripcion" />Comentarios del jefe <span id="spnComentjefe" style="color:red">*</span>
+                        </label>
+                    }
+                    else
+                    {
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(10).Descripcion" />Comentarios Eval<span id="spnComentjefe" style="color:red">*</span>
+                        </label>
+                    }
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="40" id="txtCometariosJefe" class="form-control">@Model.ComentariosJefe</textarea>
+                    </div>
+
+                </div>
+            </div>
+
+        }
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(4).Descripcion" />Peso (%)<span id="spnPeso" style="color:red">*</span>
+                </label>
+                @*<img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" />  @Html.LabelFor(model => model.Peso, "Peso(%)", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnPeso" style="color:red">*</span>*@
+                <div class="col-md-8">
+                    @Html.DropDownList("Peso", new SelectList(ViewBag.UPeso, "Value", "Text"), new { id = "Peso", @class = "form-control" })
+                    <input id="txtPeso" hidden type="text" name="txtPeso" class="alert-danger" style="border:hidden; width:97%" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(5).Descripcion" />Fecha de cumplimiento<span id="spnFechaCum" style="color:red">*</span>
+                </label>
+                @*<label class="control-label col-md-4">
+                    Fecha Cumplimiento
+                </label><span id="spnFechaCum" style="color:red">*</span>*@
+                <div class="col-md-8" id="dvFechaCumplimimento">
+                    <div class="input-group input-daterange">
+                        @*<span class="input-group-addon">de</span>*@
+                        <i class="fa"></i>
+                        <input type="text" class="form-control" id="FechaCumpl" value="@FechaCumpl">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 display-hide" id="RevisionFeedback">
+            <div class="form-group">
+                <label class="control-label col-md-4" style="text-align:right">
+                    Revisión Feedback <span id="spnComentariosjusti" style="color:red">*</span>
+                </label>
+                <div class="col-md-8">
+                    <textarea rows="4" cols="40" id="ComentarioFeed" name="ComentarioFeed" class="form-control disabled" style="width:107%!important">@ViewBag.RevisionFeed</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    //ESTO SERA JUSTIFICACIONES PARA COLABORADOR Y JEFES
+
+    // AQUI IRA  COMBO DE PERIODO  Y GRID SERA HASTA EL FINAL CUANDO EL COLABORADOR TERMINE
+
+    <div id="DropJustificaciones" class="display-hide">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4" style="text-align:right">
+                    Periodo<span id="spnPeriodo" style="color:red">*</span>
+                </label>
+                <div class="col-md-8">
+                    @Html.DropDownList("idPeriodo", (IEnumerable<SelectListItem>)ViewBag.PeriodosJefe, "Seleecionar", new { id = "idPeriodoJefe", @class = "form-control", onchange = "MostrarJustificaciones(this.value)", style = "width:107%!important" })
+                </div>
+            </div>
+        </div>
+        @*<hr class="espaciador_10">*@
+    </div>
+
+
+    <div id="JustificacionesColaborador" class="display-hide">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4" style="text-align:right">
+                    <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(7).Descripcion" />Justificación <span id="spnActividad" style="color:red">*</span>
+                </label>
+                <div class="col-md-8">
+                    <textarea rows="4" cols="40" id="Descripcion" name="Descripcion" class="form-control" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(7).Descripcion" style="width:107%!important">@ViewBag.Justi</textarea>
+                    @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 display-hide">
+            <div class="form-group">
+                <label class="control-label col-md-2">
+                    Comentarios <span id="spnComentarios" style="color:red" class="display-hide">*</span>
+                </label>
+                <div class="col-md-10">
+                    <textarea rows="4" cols="40" id="Comentarios" name="Comentarios" class="form-control"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label id="periodolbl" class="control-label col-md-4" style="text-align:right">
+                    Periodo <span id="spnPeriodo" style="color:red">*</span>
+                </label>
+                <div class="col-md-8">
+                    @Html.DropDownList("idPeriodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, new { id = "idPeriodo", @class = "form-control", style = "width:107%!important" })
+                </div>
+            </div>
+        </div>
+
+        @if (ViewBag.IdTipoRevision != 1)//Cuando tenga AutoEvaluacion y Calificacion
+        {
+            <hr class="espaciador_10">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4" style="text-align:right">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(8).Descripcion" /> AutoEval <span id="spnAutoEval" style="color:red">*</span>
+                    </label>
+                    @*@Html.LabelFor(model => model.AutoEval, "AutoEval", htmlAttributes: new { @class = "control-label col-md-2" })*@
+                    <div class="col-md-8">
+                        <input type="text" name="AutoEval" id="AutoEval" class="form-control input-number" style="width:107%!important" value="@ViewBag.AutoEval" />
+                        @*@Html.DropDownList("AutoEval", new SelectList(ViewBag.UAutoEval, "Value", "Text"), new { id = "AutoEval", @class = "form-control", style = "width:107%!important" })*@
+                        <input id="txtAutoEval" hidden type="text" name="txtAutoEval" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+            <hr class="espaciador_10">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4" style="text-align:right">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(9).Descripcion" /> Calificación <span id="spnCalifi" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <input type="text" name="Calificacion" id="Calificacion" class="form-control input-number" style="width:107%!important" value="@ViewBag.Calificacion" disabled />
+                        @*@Html.DropDownList("Calificacion", new SelectList(ViewBag.UCalif, "Value", "Text"), new { id = "Calificacion", @class = "form-control", @disabled = "disabled", style = "width:107%!important" })*@
+                        <input id="txtCalif" hidden type="text" name="txtCalif" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <hr class="espaciador_10">
+            <div class="col-md-6" id="dvdComentariosJusti">
+                <div class="form-group">
+                    <label class="control-label col-md-4" style="text-align:right">
+                        Comentarios <span id="spnComentariosjusti" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="40" id="Comentario" name="Comentario" class="form-control disabled" style="width:107%!important">@ViewBag.ComentJusti</textarea>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="modal-footer">
+            <div class="col-md-12">
+                @if (ViewBag.Estatus == 9)
+                {
+                    <button type="button" id="approve-btn" class="btn btn-primary" onclick='GuardarJusti()'>Guardar justificaciones</button>
+
+                }
+                else
+                {
+                    <button type="button" id="approve-btn" class="btn btn-primary" onclick='GuardarJusti()'>Guardar comentarios</button>
+
+                }
+                <button type="button" id="cerrarJusti" class="btn btn-primary" data-style="zoom-in" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button id="Cancelar" type="button" class="btn btn-primary" data-dismiss="modal">Cerrar</button>
+            @if (ViewBag.Bandera == 1 || ViewBag.Bandera == 2) //Colaborador y Jefe
+            {
+
+                if (ViewBag.Estatus != 4 && ViewBag.Estatus != 10)
+                {
+
+                    <a onclick='Guardar()' id="Guardar" class="btn btn-primary" data-style="zoom-in" data-loading>Guardar </a>
+
+                }
+
+            }
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    $('.input-number').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    $(document).ready(function () {
+        debugger;
+
+        if ($("#hdBandera").val() == "1")//Colaborador
+        {
+            if ($("#hdEstatus").val() == "3")// se muestra botones para guardar colaboradores  y para que guarden Jefes
+            {
+                $("#Guardar").addClass('disabled', true);
+            }
+
+            if ($("#hdEstatus").val() == "9") // Viene Como Justificacion del Colaborador
+            {
+
+                //se vere el div de Justificaciones por Periodo Abierto Correspondiente
+                //Se vera Los objetivos Bloqueados
+
+                $("#txtDescripcion").prop('disabled', true);
+                $("#txtComo").prop('disabled', true);
+                $("#txtMedicion").prop('disabled', true);
+                $("#CalificacionPropia").prop('disabled', true);
+                $("#mijustificacion").prop('disabled', true);
+                $("#txtCometarios").prop('disabled', true);
+                $("#Peso").prop('disabled', true);
+                $("#IdTipoObjetivo").prop('disabled', true);
+                $("#EvaluadorID").prop('disabled', true);
+                $("#FechaCumpl").prop('disabled', true);
+                $("#Guardar").prop('disabled', true);
+                $("#CalificacionJefe").prop('disabled', true);
+                $("#txtCometariosJefe").prop('disabled', true);
+                $("#JustificacionesColaborador").removeClass('display-hide');
+                $("#Guardar").addClass('display-hide');
+                $("#Cancelar").addClass('display-hide');
+                $("#dvdComentariosJusti").addClass('display-hide');
+
+            }
+            if ($("#hdEstatus").val() == "12") // Viene a AutoEvaluarse
+            {
+                $("#txtDescripcion").prop('disabled', true);
+                $("#txtComo").prop('disabled', true);
+                $("#txtMedicion").prop('disabled', true);
+                $("#CalificacionPropia").prop('disabled', false);
+                $("#mijustificacion").prop('disabled', false);
+                $("#txtCometarios").prop('disabled', true);
+                $("#Peso").prop('disabled', true);
+                $("#IdTipoObjetivo").prop('disabled', true);
+                $("#EvaluadorID").prop('disabled', true);
+                $("#FechaCumpl").prop('disabled', true);
+
+            }
+
+            if ($("#hdEstatus").val() == "12") // Viene a AutoEvaluarse
+            {
+                $("#txtDescripcion").prop('disabled', true);
+                $("#txtComo").prop('disabled', true);
+                $("#txtMedicion").prop('disabled', true);
+                $("#CalificacionPropia").prop('disabled', false);
+                $("#mijustificacion").prop('disabled', false);
+                $("#txtCometarios").prop('disabled', true);
+                $("#Peso").prop('disabled', true);
+                $("#IdTipoObjetivo").prop('disabled', true);
+                $("#EvaluadorID").prop('disabled', true);
+                $("#FechaCumpl").prop('disabled', true);
+
+            }
+
+            if ($("#hdEstatusPeriodo").val() == "4") // Periodo Revisado de Feedback
+            {
+                $("#RevisionFeedback").removeClass('display-hide');
+            
+
+            }
+        }
+
+        if ($("#hdBandera").val() == "2") {//Jefe Objetivo y Medicion
+
+            $("#txtDescripcion").prop('disabled', true);
+            $("#txtComo").prop('disabled', true);
+            $("#txtMedicion").prop('disabled', true);
+            $("#CalificacionPropia").prop('disabled', true);
+            $("#mijustificacion").prop('disabled', true);
+            $("#txtCometarios").prop('disabled', true);
+            $("#Peso").prop('disabled', true);
+            $("#IdTipoObjetivo").prop('disabled', true);
+            $("#EvaluadorID").prop('disabled', true);
+            $("#FechaCumpl").prop('disabled', true);
+
+            if ($("#hdEstatus").val() == "3")// Sera Solo Revision  y Periodo Abierto y pordra si quiere modificar el Jefe
+            {
+                $("#txtDescripcion").prop('disabled', false);
+                $("#txtComo").prop('disabled', false);
+                $("#txtMedicion").prop('disabled', false);
+                $("#CalificacionPropia").prop('disabled', false);
+                $("#mijustificacion").prop('disabled', false);
+                $("#txtCometarios").prop('disabled', false);
+                $("#Peso").prop('disabled', false);
+                $("#IdTipoObjetivo").prop('disabled', false);
+                $("#EvaluadorID").prop('disabled', false);
+                $("#FechaCumpl").prop('disabled', false);
+                $("#Guardar").prop('disabled', false);
+                $("#CalificacionJefe").prop('disabled', true);
+                $("#txtCometariosJefe").prop('disabled', true);
+
+            }
+
+            if ($("#hdEstatus").val() == "9" && $("#hdRevision").val() == "1" )// Sera Solo si esta Pendiente de Calificar Periodo y IdTipoRevision Retroalimentacion  y por eso se bloquea
+            {
+                $("#dvdCaljefe").addClass('display-hide');
+                $("#dvdComentariosJefe").addClass('display-hide');
+                $("#Guardar").addClass('disabled', false);
+                $("#JustificacionesColaborador").removeClass('display-hide');
+                $("#DropJustificaciones").addClass('display-hide');
+                $("#Guardar").addClass('display-hide');
+                $("#Cancelar").addClass('display-hide');
+                $("#Calificacion").prop('disabled', true);
+                $("#Descripcion").prop('disabled', true);
+                $("#idPeriodo").prop('disabled', true)
+                if ($("#hdRevision").val() == "2") {
+                    var vAutoEval = '@ViewBag.AutoEval';
+                    $("#AutoEval").val(vAutoEval);
+                    $("#AutoEval").prop('disabled', true);
+                    $("#Calificacion").prop('disabled', false);
+                }
+
+
+            }
+
+            if ($("#hdEstatus").val() == "9" && $("#hdRevision").val() == "2" )// Sera Solo si esta Pendiente de Calificar Periodo Retroalimentacion y Trimestral y por eso se bloquea
+            {
+
+                $("#dvdCaljefe").addClass('display-hide');
+                $("#dvdComentariosJefe").addClass('display-hide');
+                $("#Guardar").addClass('disabled', false);
+                $("#JustificacionesColaborador").removeClass('display-hide');
+                $("#DropJustificaciones").addClass('display-hide');
+                $("#Guardar").addClass('display-hide');
+                $("#Cancelar").addClass('display-hide');
+                $("#Calificacion").prop('disabled', true);
+                $("#Descripcion").prop('disabled', true);
+                $("#idPeriodo").prop('disabled', true)
+                if ($("#hdRevision").val() == "2") {
+                    var vAutoEval = '@ViewBag.AutoEval';
+                    $("#AutoEval").val(vAutoEval);
+                    $("#AutoEval").prop('disabled', true);
+                    $("#Calificacion").prop('disabled', false);
+                }
+
+
+            }
+
+
+
+            if ($("#hdEstatus").val() == "4" || $("#hdEstatus").val() == "8")// se muestra botones para guardar colaboradores  y para que guarden Jefes
+            {
+
+                $("#Guardar").addClass('disabled', true);
+            }
+
+            if ($("#hdEstatus").val() == "12") { //Viene para Calificar y ver justificaciones
+
+                $("#DropJustificaciones").removeClass('display-hide');
+                $("#dvdCaljefe").removeClass('display-hide');
+                $("#Calificacion").prop('disabled', true);
+                $("#Descripcion").prop('disabled', true);
+                $("#idPeriodo").prop('disabled', true);
+                $("#AutoEval").prop('disabled', true)
+
+            }
+
+            if ($("#hdEstatus").val() == "10") //Viene periodo cerrado cambio CH 19/07/2024
+            { 
+
+                $("#JustificacionesColaborador").removeClass('display-hide');
+                $("#dvdComentariosJefe").addClass('display-hide');
+                $("#dvdCaljefe").addClass('display-hide');
+                $("#approve-btn").addClass('display-hide');
+                $("#cerrarJusti").addClass('display-hide');
+                $("#periodolbl").addClass('display-hide');
+                $("#idPeriodo").addClass('display-hide');
+               
+
+            }
+        }
+
+        if ($("#hdBandera").val() == "2") { //viene de jefes y no podran modificar las calif de los colab
+
+            //$("#txtDescripcion").prop('disabled', true);
+            //$("#txtComo").prop('disabled', true);
+            //$("#txtMedicion").prop('disabled', true);
+            $("#CalificacionPropia").prop('disabled', true);
+            $("#mijustificacion").prop('disabled', true);
+            $("#txtCometarios").prop('disabled', true);
+            //$("#Peso").prop('disabled', true);
+        }
+
+
+        if ($("#hdEstatus").val() == "4") {// es Objetivo con Estatus Calificado
+            $("#txtDescripcion").prop('disabled', true);
+            $("#txtComo").prop('disabled', true);
+            $("#txtMedicion").prop('disabled', true);
+            $("#CalificacionPropia").prop('disabled', true);
+            $("#mijustificacion").prop('disabled', true);
+            $("#txtCometarios").prop('disabled', true);
+            $("#Peso").prop('disabled', true);
+            $("#CalificacionJefe").prop('disabled', true);
+            $("#txtCometariosJefe").prop('disabled', true);
+            $("#FechaCumpl").prop('disabled', true);
+        }
+
+
+        if ($("#hdTipEval").val() == "1" && $("#hdBandera").val() == "2") { //TipoObjetivo  *** duda
+            if ($("#hdLoggueado").val() != $("#hdNumEvaluador").val()) {
+
+                $("#Guardar").addClass('disabled', true);
+            }
+        }
+
+
+        if ($("#hdTipEval").val() == "2") { //TipoMed
+
+            if ($("#hdLoggueado").val() == $("#hdNumEvaluador").val()) {
+
+
+                if ($("#hdEstatusIdMed").val() == "6" || $("#hdEstatusIdMed").val() == "7") {// puedo calificar
+                    //alert("Puede calf");
+                    $("#txtDescripcion").prop('disabled', true);
+                    $("#txtComo").prop('disabled', true);
+                    $("#txtMedicion").prop('disabled', true);
+                    $("#CalificacionPropia").prop('disabled', true);
+                    $("#mijustificacion").prop('disabled', true);
+                    $("#txtCometarios").prop('disabled', true);
+                    $("#Peso").prop('disabled', true);
+                    $("#IdTipoObjetivo").prop('disabled', true);
+                    $("#FechaCumpl").prop('disabled', true);
+                    $("#EvaluadorID").prop('disabled', true);
+                }
+                else { // 5 y 8 no pueden evaluar
+                    $("#txtDescripcion").prop('disabled', true);
+                    $("#txtComo").prop('disabled', true);
+                    $("#txtMedicion").prop('disabled', true);
+                    $("#CalificacionPropia").prop('disabled', true);
+                    $("#mijustificacion").prop('disabled', true);
+                    $("#txtCometarios").prop('disabled', true);
+                    $("#Peso").prop('disabled', true);
+                    $("#CalificacionJefe").prop('disabled', true);
+                    $("#txtCalificacioJefe").prop('disabled', true);
+                    $("#txtCometariosJefe").prop('disabled', true);
+                    $("#IdTipoObjetivo").prop('disabled', true);
+                    $("#FechaCumpl").prop('disabled', true);
+                    $("#EvaluadorID").prop('disabled', true);
+
+                }
+
+            }
+            else {
+
+                $("#txtDescripcion").prop('disabled', true);
+                $("#txtComo").prop('disabled', true);
+                $("#txtMedicion").prop('disabled', true);
+                $("#CalificacionPropia").prop('disabled', true);
+                $("#mijustificacion").prop('disabled', true);
+                $("#txtCometarios").prop('disabled', true);
+                $("#Peso").prop('disabled', true);
+                $("#EvaluadorID").prop('disabled', true);
+                $("#CalificacionJefe").prop('disabled', true);
+                $("#txtCalificacioJefe").prop('disabled', true);
+                $("#txtCometariosJefe").prop('disabled', true);
+                $("#IdTipoObjetivo").prop('disabled', true);
+                $("#FechaCumpl").prop('disabled', true);
+                $("#Guardar").addClass('disabled', true);
+
+            }
+        }
+
+    });
+
+</script>
+<script type="text/javascript">
+
+    $("#CalificacionPropia").blur(function () {
+        var CalificacionP = $("#CalificacionPropia").val();
+        var CalificacionJefeP = $("#CalificacionJefe").val();
+
+        if (parseInt(CalificacionP) > 100) {
+            bootbox.alert('La calificación no debe ser mayor a 100.');
+            document.getElementById("CalificacionPropia").value = "";
+            transicion = false;
+            return;
+        }
+
+        //if (parseInt(CalificacionP) <= 0) {
+           // bootbox.alert('La calificación debe ser mayor a 0.');
+            //document.getElementById("CalificacionPropia").value = "";
+            //transicion = false;
+            //return;
+        //}
+        //else {
+        //
+		      //if (parseInt(CalificacionP) <= 20) {
+        //          bootbox.alert('La Calificación debe ser correspondiente de 20 a 100.');
+        //          document.getElementById("CalificacionPropia").value = "";
+        //          transicion = false;
+        //          return;
+        //   }
+        //}
+
+        if (parseInt(CalificacionJefeP) > 100) {
+            bootbox.alert('La Calificación no debe ser mayor a 100.');
+            document.getElementById("CalificacionPropia").value = "";
+        }
+
+        //if (parseInt(CalificacionJefeP) <= 0) {
+        //    bootbox.alert('La Calificación debe ser mayor a 0.');
+        //    document.getElementById("CalificacionPropia").value = "";
+        //}
+
+    });
+
+    function Guardar() {
+        debugger;
+        var transicion = true;
+        var Tipo_Calif = $("#hdTipoCalif").val();
+
+        if (Tipo_Calif == 1) {//solo si el colaborador puso autoevaluarse
+
+            var CalificacionP = $("#CalificacionPropia").val();
+        }
+
+
+        var CalificacionJefeP = $("#CalificacionJefe").val();
+        var Suma = $("#hdSuma").val();
+
+       if ($("#txtDescripcion").val().trim() == '') {
+
+            toastr.warning('El objetivo es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#txtComo").val().trim() == '') {
+
+
+            toastr.warning('La actividad es obligatoria.', "Aviso");
+
+            transicion = false;
+        }
+         if ($("#txtMedicion").val().trim() == '') {
+
+
+            toastr.warning('El indicador de medición es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#IdTipoObjetivo").val() == '' || $("#IdTipoObjetivo").val() == null) {
+
+            toastr.warning('El Enfoque de Negocio es Obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+
+       if ($("#IdTipoObjetivo").val() != null) {
+
+            if ($("#IdTipoObjetivo").val().length >= 3) {
+                toastr.warning('Únicamente puedes seleccionar máximo dos enfoques de negocio.', "Aviso");
+                transicion = false;
+
+            }
+        }
+
+         if ($("#Peso").val() == '') {
+
+            toastr.warning('El peso es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+         if ($("#FechaCumpl").val() == '') {
+
+            toastr.warning('La fecha de cumplimiento es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+
+
+        //if ($("#CalificacionPropia").val() == '') {
+
+        //    $("#spncalificacion").removeClass('display-hide');
+        //    $("#CalificacionPropia").css("border", "1px solid red");
+
+        //    transicion = false;
+        //}
+        //else {
+        //    $("#spncalificacion").addClass('display-hide');
+
+        //}
+
+        if ($("#hdBandera").val() == "2") { // viene como jefe
+            if ($("#hdEstatus").val() == "12") {
+
+                if ($("#CalificacionJefe").val() == '') {
+                    toastr.warning('La calificacion es obligaratoria.', "Aviso");
+                    transicion = false;
+                }
+
+                if ($("#txtCometariosJefe").val() == '') {
+
+                    toastr.warning('Los comentarios son obligaratorios.', "Aviso");
+                    transicion = false;
+
+                }
+
+                if (parseInt(CalificacionJefeP) > 100) {
+                    toastr.warning('La calificación no debe ser mayor a 100.', "Aviso");
+                    document.getElementById("CalificacionJefe").value = "";
+                    transicion = false;
+                }
+
+                //if (parseInt(CalificacionJefeP) <= 0) {
+                //    toastr.warning('La Calificación debe ser mayor a 0.', "Aviso");
+                //    document.getElementById("CalificacionJefe").value = "";
+                //    transicion = false;
+                //}
+
+
+                 // if (parseInt(CalificacionJefeP) <= 20) {
+                 // bootbox.alert('La calificación debe ser correspondiente de 20 a 100.');
+                 // document.getElementById("CalificacionJefe").value = "";
+                 // transicion = false;
+                 //}
+
+            }
+
+        }
+        else {
+             if ($("#mijustificacion").val() == '') {
+                    toastr.warning('La justificación es obligaratoria.', "Aviso");
+                    transicion = false;
+            }
+             if ($("#CalificacionPropia").val() == '') {
+                   toastr.warning('La calificacion es obligaratoria.', "Aviso");
+                    transicion = false;
+            }
+            if (parseInt(CalificacionP) > 100) {
+                //bootbox.alert('La Calificación no debe ser mayor a 100.');
+                toastr.warning('La calificación no debe ser mayor a 100.', "Aviso")
+                document.getElementById("CalificacionPropia").value = "";
+                transicion = false;
+            }
+
+            //if (parseInt(CalificacionP) <= 0) {
+            //    toastr.warning('La Calificación debe ser mayor a 0.', "Aviso");
+            //    document.getElementById("CalificacionPropia").value = "";
+            //    transicion = false;
+            //}
+        }
+
+        if (parseInt(Suma) > 100) {
+            toastr.warning("El porcentaje no debe ser mayor a 100","Aviso");
+            transicion = false;
+            return;
+        }
+
+
+
+
+        if (transicion == true) {
+
+
+            var TipoObjP = "";
+            var FechaP = "";
+            var PesoP = 0;
+
+            var Tipo_Calif = $("#hdTipoCalif").val();
+            var CalificacionJefeP = "0";
+            var ComentariosJefeP = "";
+            var ComentariosP = "";
+            var BanderaP = "0";
+            var EstatusMedP = "0";
+            var PeriodoObjetivoP = "0";
+            var ValBanderaP = $("#hdValBandera").val(); //Validacion cuando es por objetivo por periodo
+            var Logueado = $("#hdLoggueado").val();
+
+            if (ValBanderaP == "1") {
+
+                PeriodoObjetivoP = $("#hdPeriodoObjetivo").val();
+            }
+
+
+            if ($("#hdBandera").val() == "2") //Solo cuando es jefe por objetivo y medicion
+            {
+                if ($("#CalificacionJefe").val() != "") {
+                    CalificacionJefeP = $("#CalificacionJefe").val();
+                }
+                ComentariosJefeP = $("#txtCometariosJefe").val();
+                var CalificacionP = $("#CalificacionPropia").val();
+                var MiJustifi = $("#mijustificacion").val();
+                var ComentariosP = $("#txtCometarios").val();
+
+            }
+            else {
+                if (Tipo_Calif == 1) {//solo si el colaborador puso autoevaluarse
+
+                    var CalificacionP = $("#CalificacionPropia").val();
+                }
+                else {
+                    var CalificacionP = "0";
+
+                }
+                var ComentariosP = $("#txtCometarios").val();
+            }
+
+            if ($("#hdTipEval").val() == "2") {// mandar validacion para el tipo de medicion
+                CalificacionJefeP = $("#CalificacionJefe").val();
+                ComentariosJefeP = $("#txtCometariosJefe").val();
+                CalificacionP = "0";
+                ComentariosP = "";
+                EstatusMedP = $("#hdEstatusIdMed").val();
+                BanderaP = "3";
+            }
+            else {
+                BanderaP = $("#hdBandera").val();
+            }
+
+
+            if (Tipo_Calif == 1) {//solo si el colaborador puso autoevaluarse
+
+               if ($("#CalificacionPropia").val() != undefined) {
+                var CalificacionP = $("#CalificacionPropia").val();
+                }
+                else {
+                     var CalificacionP = "0";
+                }
+
+                if ($("#mijustificacion").val() != "") {
+                    var Mijusti = $("#mijustificacion").val();
+                }
+                else {
+                    var Mijusti = "";
+                }
+            }
+            else {
+                var CalificacionP = "0";
+                var Mijusti = "";
+            }
+
+            var DescripcionP = $("#txtDescripcion").val();
+            var ComoP = $("#txtComo").val();
+            var MedicionP = $("#txtMedicion").val();
+
+            if ($("#Peso").val() != ' ') {
+
+                PesoP = $("#Peso").val();
+            }
+
+            var EvaluacionIdP = $("#hdEvaluacion").val();
+            var NumEmpleadoP = $("#NumEmpleado").val();
+            var ObjetivoIdP = $("#hdObjetivoid").val();
+            var EvaluadorIDP = $("#EvaluadorID").val();
+            if ($("#IdTipoObjetivo").val() != null) {
+                TipoObjP = $("#IdTipoObjetivo").val();
+            }
+            if ($("#FechaCumpl").val() != "") {
+                FechaP = $("#FechaCumpl").val();
+            }
+            if ($("#mijustificacion").val() == undefined) {
+                 var Mijusti = "";
+            }
+
+
+             $.ajax({
+                 type: "POST",
+                 url: "@Url.Action("EditarObjetivos", "Objetivos")",
+                 data: { Descripcion: DescripcionP, ObjetivoId: ObjetivoIdP, EvaluacionId: EvaluacionIdP, Como: ComoP, Medicion: MedicionP, Peso: PesoP, Calificacion: CalificacionP, CalificacionJefe: CalificacionJefeP, Comentarios: ComentariosP, NumEmpleado: NumEmpleadoP, ComentariosJefe: ComentariosJefeP, Bandera: BanderaP, EstatusMed: EstatusMedP, NumEvaluador: EvaluadorIDP, valBandera: ValBanderaP, IdPeriodo: PeriodoObjetivoP, TipoObj: TipoObjP, FechaCumpl: FechaP, ActualizadoPor: Logueado, MiJustificacion: Mijusti },
+                 beforeSend: function () {
+                     showLoader();
+                 },
+                 success: function (data) {
+                     hideLoader();
+             /*    SuccessMessage(data);*/
+
+                     Swal.fire({
+                         title: data.Result,
+                         icon: "info",
+                         showCancelButton: false,
+                         showConfirmButton: true
+                     }).then((result) => {
+                         if (result.isConfirmed) {
+                             debugger;
+
+                           if (@ViewBag.Estatus == 12) {
+                              // location.reload();
+                               $("#EditarObjetivos").modal("hide");
+                               UpdateProjectDiv(data.view);
+
+                             }
+                           else {
+                               if ($("#hdBandera").val() == "2") { // viene como jefe
+
+                                   $("#stack2").modal("hide");
+                                   UpdateProjectDiv(data.view);
+
+                               }
+                               else {
+
+                                   $("#EditarObjetivos").modal("hide");
+                                   UpdateProjectDiv(data.view);
+                               }
+                             }
+                         }
+                     });
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+    }
+
+    function GuardarJusti() {
+        debugger;
+        var transicion = true;
+
+        if ($("#hdValBandera").val() == "1") { // sera el Jefe
+
+            if ($("#Comentario").val() == '') {
+
+                toastr.warning('El campo de comentario es obligatorio', "Aviso");
+                transicion = false;
+            }
+
+        }
+        else {
+            if ($("#Descripcion").val().trim() == '') {
+
+            toastr.warning('La justificación es obligatoria.', "Aviso");
+            transicion = false;
+        }
+
+
+            if ($("#idPeriodo").val() == '' || $("#idPeriodo").val() == null) {
+
+            toastr.warning('El campo de periodo es obligatorio', "Aviso");
+             transicion = false;
+            }
+
+          if ($("#AutoEval").val() == '') {
+
+            toastr.warning('El campo de autoevaluación es obligatorio', "Aviso");
+             transicion = false;
+        }
+        }
+
+        if (transicion) {
+
+            var Comentariosvar = "";
+            var AutoEvalvar = 0;
+            var CalifJefevar = 0;
+            var Descripcionvar = "*";
+            var Banderavar = 0; //se ocupa par que el jefe pueda comentar feedback se manda para llenar actividades cuando el colab no tiene
+            var ObjetivoIdvar = $('#hdObjetivoid').val();
+            var EvaluacionIdvar = $("#hdEvaluacion").val();
+            var NumEmpleadovar = $("#NumEmpleado").val();
+            if ($("#Descripcion").val() != "") {
+                Descripcionvar = $("#Descripcion").val();
+            }
+
+            var IdPeriodovar = $("#idPeriodo").val();
+            //if ($("#Comentario").val() != undefined) {  //Jefe
+            //    Comentariosvar = $("#Comentario").val();
+            //    Banderavar = 1;
+            //}
+
+            var TipoRevisionvar = $("#hdRevision").val();
+
+            if (TipoRevisionvar != 1) { //Se puede Autoevaluar y calificar
+
+                AutoEvalvar = $("#AutoEval").val();
+                if ($("#hdBandera").val() == "2") //Es Jefe y el pone calificacion
+                {
+                    CalifJefevar = $("#Calificacion").val();
+                }
+            }
+            else {
+
+                if ($("#Comentario").val() != "") {
+                    Comentariosvar = $("#Comentario").val();
+                    Banderavar = 1;
+                }
+
+            }
+
+
+
+            if ($("#hdActividadId").val() == "") { //Viene Como Una Justificacion Nueva
+                //alert("111");
+                // alert($("#hdEstatus").val());
+                //  return;
+
+
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    beforeSend: function () {
+                        showLoader();
+                    },
+                    url: "@Url.Action("AgregarSubActividades", "Objetivos")",
+                    data: { Id_Elemento: ObjetivoIdvar, EvaluacionId: EvaluacionIdvar, NumEmpleado: NumEmpleadovar, Descripcion: Descripcionvar, IdPeriodo: IdPeriodovar, Comentarios: Comentariosvar, TipoRevision: TipoRevisionvar , Bandera:Banderavar, AutoEval:AutoEvalvar },
+                    success: function (data) {
+
+                        /*  SuccessMessage(data);*/
+                        //UpdateProjectDiv(data.view);
+
+                        Swal.fire({
+                            title: data.Result,
+                            icon: "info",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                debugger;
+                                UpdateProjectDiv(data.view);
+                                $("#JustificacionObjetivos").modal("hide");
+                                hideLoader();
+
+                               @*if (@ViewBag.Estatus == 9) {
+                                        location.reload();
+                                    }
+                                    else {
+                                        UpdateProjectDiv(data.view);
+                                    }*@
+                            }
+                        });
+                    },
+                    failure: function (errMsg) {
+                        alert("No hay datos");
+                    }
+
+                });
+            }
+            else {
+                //if ($("#AutoEval").val() != undefined || $("#AutoEval").val() != "") {
+
+                //    AutoEvalvar = $("#AutoEval").val();
+                //}
+                //if ($("#Calificacion").val() != undefined || $("#Calificacion").val() != "") {
+
+                //    CalifJefevar = $("#Calificacion").val();
+                //}
+
+                var ActividadesIdvar = $("#hdActividadId").val();
+                BanderaP = $("#hdBandera").val();
+                var ValBanderaP = $("#hdValBandera").val();
+
+                 $.ajax({
+                    type: "POST",
+                    cache: false,
+                     url: "@Url.Action("ActualizaActividades", "Objetivos")",
+                     beforeSend: function () {
+                         showLoader();
+                     },
+                    data: { Id_Elemento: ObjetivoIdvar, EvaluacionId: EvaluacionIdvar, NumEmpleado: NumEmpleadovar, Descripcion: Descripcionvar, IdPeriodo: IdPeriodovar, Comentarios: Comentariosvar, ActividadesId: ActividadesIdvar,AutoEval: AutoEvalvar,Bandera:BanderaP,ValBandera:ValBanderaP, CalifJefe:CalifJefevar },
+                    success: function (data) {
+
+                        hideLoader();
+                       Swal.fire({
+                            title: data.Result,
+                            icon: "info",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                debugger;
+                                UpdateProjectDiv(data.view);
+                               
+
+                                if ($("#hdBandera").val() == "2") //Es Jefe y el pone calificacion
+                                {
+                                    $("#stack2").modal("hide");
+                                }
+                                else {
+                                    $("#modal-container").modal("hide");
+
+                                }
+
+                                hideLoader();
+
+                                @*if (@ViewBag.Estatus == 9) {
+                                    UpdateProjectDiv(data.view);
+                                    if (ValBanderaP = 2) {
+                                        $("#stack2").modal("hide");
+
+                                    }
+                                    else {
+                                        $("#modal-container").modal("hide");
+                                    }
+                                }
+                                else {
+
+                                    return;
+                                }*@
+
+                            }
+                        });
+                     /*   SuccessMessage(data);*/
+
+
+                    },
+                    failure: function (errMsg) {
+                        alert("No hay datos");
+                    }
+
+                });
+            }
+
+        }
+
+
+    }
+
+    function Limpiar_Filtros() {
+        document.getElementById("Texto").value = "";
+    }
+
+    function MostrarJustificaciones(val)
+    {
+        var NumEmpleadovar = $("#NumEmpleado").val();
+        //var ActividadIdvar = $("#hdActividadId").val();
+        var Evaluacionvar = $("#hdEvaluacion").val();
+        var ObjetivoIdvar = $("#hdObjetivoid").val();
+            $.ajax({
+                type: "POST",
+                cache: false,
+                url: "@Url.Action("ObtenerJustificacionesJefe", "Objetivos")",
+                data: { Periodo: val, EvaluacionId: Evaluacionvar, NumEmpleado: NumEmpleadovar, ObjetivoId:ObjetivoIdvar},
+                    success: function (data) {
+
+                        $("#JustificacionesColaborador").removeClass('display-hide');
+                        $("#approve-btn").addClass('display-hide');
+                        $("#cerrarJusti").addClass('display-hide');
+                        $("#idPeriodo").addClass('display-hide');
+                        $("#periodolbl").addClass('display-hide');
+                        //$("#comentarioespacio").addClass('display-hide');
+
+                        $("#Descripcion").val(data.Descripcion).prop('disabled', true);
+                        $("#AutoEval").val(data.AutoEvaluacion).prop('disabled', true);
+                        $("#Calificacion").val(data.CalificacionJefe).prop('disabled', true);
+                        $("#Comentario").val(data.ObservacionesJefe).prop('disabled', true);
+
+                    },
+                    failure: function (errMsg) {
+                        alert("No hay datos");
+                    }
+                });
+    }
+
+    function showAlert(option) {
+        var varHTML = '';
+        switch (option) {
+            case 1: //objetivos
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Objetivo</strong> <i class="fa fa-info-circle"></i><br/> La Metodología SMART es una herramienta eficaz para establecer y alcanzar objetivos de manera más efectiva, definiendo metas específicas, medibles, alcanzables, relevantes para el negocio y con un tiempo determinado. Al enfocarte en estos elementos, aumentas la probabilidad de éxito y mejoras tu capacidad para evaluar y ajustar tus objetivos según sea necesario.' +
+                    '<br/><br/><strong>Ejemplo:</strong> Incrementar durante el 2024 un 10% las ventas contra 2023, utilizando estrategias de activación de marca, crecimiento de la cartera de clientes, nuevas propuestas comerciales y mejora del servicio al cliente, con el fin de aumentar la participación en el mercado para mejorar el rendimiento comercial de la empresa.</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+            case 2:// indicador de medicion
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Indicador de medición</strong> <i class="fa fa-info-circle"></i><br/> El indicador de medición te permite cuantificar y medir el avance de tu objetivo. <br/><br/> <strong>Ejemplo:</strong> Si tu objetivo es incrementar las ventas, el porcentaje de incremento vs el año anterior puede ser tu indicador (ej. incremetar un 5% las ventas que se generaron en 2023). Este número te muestra cuánto te acercas a tu meta; al monitorearlo constantemente, puedes ajustar tu planeación para lograr el cumplimiento de tu objetivo.</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+            case 3: // Actividades
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Actividades</strong> <i class="fa fa-info-circle"></i><br/> En este apartado deberás detallar de qué manera realizarás tus objetivos. Tener un plan te dará la claridad de los pasos a seguir durante el año.<br/><br/> <strong>Ejemplo:</strong> Si tu objetivo es incrementar las ventas, una actividad para lograrlo puede ser la "creación de una nueva estrategia de propuestas comerciales" o el "crecimiento de la cartera de clientes". ' +
+                    'Recuerda, entre más específica sea tu planeación, tendrás mayor control para alcanzar tu objetivo."</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+        }
+    }
+
+    function hideAlert() {
+        $("#divInfo").empty();
+        $("#divInfo").css("display", "none");
+    }
+</script>
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "en"
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        var data = $("#hdTipoObjetivos").val();
+        var dataArray = data.toString().split(",");
+        $("#IdTipoObjetivo").val(dataArray).trigger('change');
+    });
+
+</script>

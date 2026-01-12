@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{E8EDA08B-DDCA-42D2-AB47-F94DC2AC8369}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GrupoFormula.Polanco.Configuracion.DataAccess</RootNamespace>
+    <AssemblyName>GrupoFormula.Polanco.Configuracion.DataAccess</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=885c28607f98e604, processorArchitecture=MSIL">
+      <HintPath>..\packages\AWSSDK.Core.3.7.0.6\lib\net45\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetZip, Version=1.11.0.0, Culture=neutral, PublicKeyToken=6583c7c814667745, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetZip.1.11.0\lib\net20\DotNetZip.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Actividades\ActividadesDAL.cs" />
+    <Compile Include="Aliados\AliadosDAL.cs" />
+    <Compile Include="Catalogos\CatalogosDAL.cs" />
+    <Compile Include="Catalogos\ContenedoresDAL.cs" />
+    <Compile Include="Catalogos\RegionesDAL.cs" />
+    <Compile Include="Clientes\ClientesDAL.cs" />
+    <Compile Include="Componentes\ComponentesDAL.cs" />
+    <Compile Include="ComportamientoResEval.cs" />
+    <Compile Include="ConexionesBase.cs" />
+    <Compile Include="ConfiguracionEmisoras\EmisoraDAL.cs" />
+    <Compile Include="ConocimientosTecnicos_DNC.cs" />
+    <Compile Include="Contratos\ContratosDAL.cs" />
+    <Compile Include="Cortes\CortesDAL.cs" />
+    <Compile Include="Deposito\DepositoDAL.cs" />
+    <Compile Include="Ejecutivos\EjecutivosDAL.cs" />
+    <Compile Include="EvaluacionesPeriodo\EvaluacionesPeriodoDAL.cs" />
+    <Compile Include="HorariosReales\HorariosDAL.cs" />
+    <Compile Include="Industrias\IndustriasDAL.cs" />
+    <Compile Include="Intercambios\IntercambiosDAL.cs" />
+    <Compile Include="Objetivos\ObjetivosDAL.cs" />
+    <Compile Include="PermissionDAL.cs" />
+    <Compile Include="Productos\ProductosDAL.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Propiedades\PropiedadesDAL.cs" />
+    <Compile Include="Radio\RadioDAL.cs" />
+    <Compile Include="Reportes\ReportesDAL.cs" />
+    <Compile Include="Roles\RolesDAL.cs" />
+    <Compile Include="Seguridad\MenuDAL.cs" />
+    <Compile Include="Seguridad\UsuariosDAL.cs" />
+    <Compile Include="Testigos\TestigosDAL.cs" />
+    <Compile Include="TipoAliado\TipoAliadoDAL.cs" />
+    <Compile Include="TipoIntercambio\TipoIntercambioDAL.cs" />
+    <Compile Include="Transmision\TransmisionDAL.cs" />
+    <Compile Include="UnidadDeNegocio\UnidadDeNegocioDAL.cs" />
+    <Compile Include="ValidaClientes\ValidaClientesDAL.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GrupoFormula.Polanco.Configuracion.Entities\GrupoFormula.Polanco.Configuracion.Entities.csproj">
+      <Project>{17b89f45-ab38-4f8a-8609-8e39eb4e1aa0}</Project>
+      <Name>GrupoFormula.Polanco.Configuracion.Entities</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,119 @@
+﻿
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.PuestosJefe>
+@using GrupoFormula.Testigos.Helpers
+
+<style>
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+</style>
+<link href="~/Content/AlertaDNC.css" rel="stylesheet" />
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+</script>
+
+
+@{
+
+    var indi = "Id_Elemento" + 0;
+    var loaddatadis = "loadfile" + 0;
+    var varexpand = "expand";
+    var vardisplay = "style=display:none";
+
+    if (ViewBag.Entra == 1)
+    {
+        varexpand = "collapse";
+        vardisplay = "";
+    }
+
+
+    var groupval = (Model.Count() > 0) ? @Model.ElementAt(0).clave_puesto : "";
+
+
+
+    var valuePassedIn = this.ViewData.ContainsKey("GroupIDModel") ? this.ViewData["GroupIDModel"].ToString() : @groupval.ToString();
+
+    var charen = (ViewBag.EntraColap == 1) ? "1" : "0";
+    var varscrll = "scrll" + valuePassedIn;
+    indi = "Id_Elemento" + valuePassedIn;
+    loaddatadis = "loadfile" + valuePassedIn;
+    var row = 1;
+
+
+    <input type="hidden" name="hdNumDirec" id="hdNumDirec" value="@ViewBag.NumDirec " />
+
+    <div class="container" id="@indi">
+        <input type="hidden" name="@varscrll" id="@varscrll" value="@charen" />
+        <div class="row">
+            <div class="col-md-1">
+                <b>#</b>
+            </div>
+            <div class="col-md-3" style="text-align:center">
+                <b>Clave Puesto</b>
+            </div>
+            <div class="col-md-4" style="text-align:left">
+                <b> Puesto</b>
+            </div>
+            <div class="col-md-2" style="text-align:center">
+                <b>Revisión</b>
+            </div>
+        </div>
+
+
+
+        @foreach (var item in Model)
+        {
+            <div class="row">
+                <div class="col-md-1 zoom-80">
+                    <span> @row</span>
+                </div>
+                <div class="col-md-3 zoom-80" style="text-align:center">
+                    <span> @Html.DisplayFor(modelItem => item.clave_puesto)</span>
+                </div>
+                <div class="col-md-4 zoom-80" style="text-align:left">
+                    <span> @Html.DisplayFor(modelItem => item.puesto)</span>
+                </div>
+
+                <div class="col-md-2 zoom-80" style="text-align:center">
+                    @if (item.Conteo == 0)
+                    {
+                        <span>Sin necesidades cargadas</span>
+                    }
+                    else
+                    {
+                        if (item.Revision == 0)
+                        {
+
+
+                            <a onclick="VerDetallePuestos('@item.clave_puesto',@valuePassedIn);" data-toggle="tooltip" title="Pendiente de revisión">
+                                <img width="28" height="28" src="https://img.icons8.com/ios/50/FA5252/clock--v1.png" /><br />
+                                @*<div class="badge-without-number with-wave">!</div>*@
+
+                            </a>
+
+                            @*<img width="28" height="28" src="https://img.icons8.com/pulsar-line/48/checked.png" onclick="VerDetallePuestos('@item.clave_puesto',@valuePassedIn)" />
+                                <div class="badge-without-number with-wave">!</div>*@
+                        }
+                        else
+                        {
+                            <img width="28" height="28" src="https://img.icons8.com/pulsar-color/48/checked.png" onclick="VerDetallePuestos('@item.clave_puesto',@valuePassedIn)" />
+                        }
+                    }
+                </div>
+
+            </div>
+
+            row++;
+        }
+
+
+    </div>
+}
+

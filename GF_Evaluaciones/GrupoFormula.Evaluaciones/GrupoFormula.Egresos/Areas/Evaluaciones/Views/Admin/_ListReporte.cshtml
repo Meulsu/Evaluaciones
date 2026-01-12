@@ -1,0 +1,319 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.Reporte>
+
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<style>
+    .display-hide {
+        display: none !important;
+    }
+
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+</style>
+
+
+<div class="form-group" role="row" id="patientList">
+
+
+
+    <table class="table table-striped table-bordered table-hover dt-responsive" id="sample_3">
+        <thead>
+
+            @if (ViewBag.Tipo == 1)
+            {
+
+                <tr>
+                    <th style="text-align:center">NumEmpleado</th>
+                    <th>Nombre</th>
+                    <th>Objetivo</th>
+                    <th>Como</th>
+                    <th>Medición</th>
+                    <th style="text-align:center" width="20px">Peso(%)</th>
+                    <th style="text-align:center" width="20px">Calif.</th>
+                    <th style="text-align:center" width="20px">Calif <br /> Jefe.</th>
+                </tr>
+            }
+            @if (ViewBag.Tipo == 2)
+            {
+                <tr>
+                    <th>NumEmpleado</th>
+                    <th>Nombre</th>
+                    <th>FechaAlta</th>
+                    <th>Justificación</th>
+                    <th>Feedback</th>
+                    @*<th style="text-align:right" width="20px">Calif.</th>
+                        <th style="text-align:right" width="20px">Calif <br /> Jefe.</th>*@
+                </tr>
+            }
+            @if (ViewBag.Tipo == 3)
+            {
+        <tr>
+            <th>NumEmpleado</th>
+            <th>Nombre</th>
+            <th>Promedio Colab</th>
+            <th>Promedio Objetivo</th>
+            <th>Promedio Competencia</th>
+            <th>PromedioJefe</th>
+            <th>Rango</th>
+        </tr>
+            }
+        </thead>
+        <tbody>
+            @{
+
+                for (int i = 0; i < Model.Count(); i++)
+
+                {
+                    if (ViewBag.Tipo == 1)
+                    {
+
+                        <tr>
+                            <td style="text-align:center">
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).NumEmpleado)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Nombre)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Descripcion)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Como)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Medicion)
+                            </td>
+                            <td style="text-align:center">
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Peso)&nbsp;&nbsp;&nbsp;
+                            </td>
+                            <td style="text-align:center">
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).AutoEvaluacion)&nbsp;&nbsp;&nbsp;
+                            </td>
+                            <td style="text-align:center">
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Calificacion_Jefe)&nbsp;&nbsp;&nbsp;
+                            </td>
+                        </tr>
+                    }
+                    if (ViewBag.Tipo == 2)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).NumEmpleado)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Nombre)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).FechaAlta)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Justificacion)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Feedback)
+                            </td>
+                            @*<td>
+                                    @Html.DisplayFor(modelItem => @Model.ElementAt(i).CalificacionAct)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => @Model.ElementAt(i).Comentarios_JefeAct)
+                                </td>*@
+
+                        </tr>
+
+                    }
+                    if (ViewBag.Tipo == 3)
+                    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).NumEmpleado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Promedio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Promedio_objetivo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Promedio_competencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Promedio_jefe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => @Model.ElementAt(i).Rango)
+            </td>
+
+        </tr>
+                    }
+
+                }
+
+            }
+        </tbody>
+
+    </table>
+
+
+</div>
+
+<script type="text/javascript">
+
+    var TableDatatablesColreorder = function () {
+        var e = function () {
+            var e = $("#sample_3");
+            e.dataTable({
+                destroy: true,
+                language: {
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }, emptyTable: "No data available in table"
+                    , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                    , infoEmpty: "No entries found"
+                    , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                    , lengthMenu: "_MENU_ entries"
+                    , search: "Busqueda:"
+                    , zeroRecords: "No matching records found"
+                },
+                buttons: [
+                    { extend: "print", className: "btn dark btn-outline" }
+                    , { extend: "pdf", className: "btn green btn-outline" }
+                    , { extend: "csv", className: "btn purple btn-outline " }
+                ]
+                //, responsive: !0
+                , colReorder: {
+                    reorderCallback: function () { console.log("callback") }
+                }
+                , order: [[0, "asc"]]
+                , lengthMenu: [[5, 10, 15, 20, -1]
+                    , [5, 10, 15, 20, "All"]]
+                , pageLength: 10
+                , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+            })
+        },
+            o = function () {
+                var e = $("#sample_2");
+                e.dataTable({
+                    language: {
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }, emptyTable: "No data available in table"
+                        , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                        , infoEmpty: "No entries found"
+                        , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                        , lengthMenu: "_MENU_ entries"
+                        , search: "Busqueda:"
+                        , zeroRecords: "No matching records found"
+                    },
+                    buttons: [
+                        { extend: "print", className: "btn dark btn-outline" }
+                        , { extend: "pdf", className: "btn green btn-outline" }
+                        , { extend: "csv", className: "btn purple btn-outline " }
+                    ]
+                    , responsive: !0
+                    , colReorder: {
+                        reorderCallback: function () { console.log("callback") }
+                    }
+                    , order: [[0, "asc"]]
+                    , lengthMenu: [[5, 10, 15, 20, -1]
+                        , [5, 10, 15, 20, "All"]]
+                    , pageLength: 10
+                    , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+                })
+            }; return {
+                init: function () {
+                    jQuery().dataTable && (e(), o())
+                }
+            }
+    }();
+
+
+    jQuery(document).ready(function () {
+        TableDatatablesColreorder.init()
+    });
+
+</script>
+
+
+
+<script type="text/javascript">
+
+    var TableDatatablesColreorder = function () {
+        var e = function () {
+            var e = $("#sample_1");
+            e.dataTable({
+                destroy: true,
+                language: {
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }, emptyTable: "No data available in table"
+
+                },
+                buttons: [
+
+                ]
+                //, responsive: !0
+                , colReorder: {
+                    reorderCallback: function () { console.log("callback") }
+                }
+                , order: [[0, "asc"]]
+                , lengthMenu: [[5, 10, 15, 20, -1]
+                    , [5, 10, 15, 20, "All"]]
+                , pageLength: 10
+                , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+            })
+        },
+            o = function () {
+                var e = $("#sample_2");
+                e.dataTable({
+                    language: {
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }, emptyTable: "No data available in table"
+                        , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                        , infoEmpty: "No entries found"
+                        , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                        , lengthMenu: "_MENU_ entries"
+
+                    },
+                    buttons: [
+                        { extend: "print", className: "btn dark btn-outline" }
+                        , { extend: "pdf", className: "btn green btn-outline" }
+                        , { extend: "csv", className: "btn purple btn-outline " }
+                    ]
+                    , responsive: !0
+                    , colReorder: {
+                        reorderCallback: function () { console.log("callback") }
+                    }
+                    , order: [[0, "asc"]]
+                    , lengthMenu: [[5, 10, 15, 20, -1]
+                        , [5, 10, 15, 20, "All"]]
+                    , pageLength: 10
+                    , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+                })
+            }; return {
+                init: function () {
+                    jQuery().dataTable && (e(), o())
+                }
+            }
+    }();
+
+
+    jQuery(document).ready(function () {
+        TableDatatablesColreorder.init()
+    });
+
+</script>

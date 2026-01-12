@@ -1,0 +1,307 @@
+﻿
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/bootbox.min.js"></script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+
+<style>
+    .display-hide {
+        display: none !important;
+    }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 5px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_5 {
+        margin: 0px;
+        padding: 2px 0px 2px 0px;
+        clear: both;
+        border: none;
+    }
+</style>
+
+<div class="page-content">
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "ObtenerAdmin", "Admin")
+
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <span>Administración</span>
+            </li>
+        </ul>
+    </div>
+
+
+    <div class="portlet light bordered">
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-cog font-blue-dark"></i>
+                <span class="caption-subject font-blue-dark sbold uppercase">Administración</span>
+            </div>
+        </div>
+        <div class="portlet-body">
+            <div class="portlet-body form" id="Block">
+                <form action="#" class="form-horizontal form-bordered">
+                    <div class="form-horizontal">
+
+                        <div>
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        <strong>Evaluación:</strong><span id="spnEvaluacion" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("EvaluacionId", (IEnumerable<SelectListItem>)ViewBag.Evaluaciones, "Seleccionar...", new { id = "EvaluacionId", @class = "form-control autocomplete", onchange = "MostrarPeriodo(this.value)" })
+                                        <input id="txtEvaluacion" hidden type="text" name="txtEvaluacion" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        <strong>Periodo:</strong><span id="spnPeriodo" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("idPeriodo", Enumerable.Empty<SelectListItem>(), new { id = "idPeriodo", @class = "form-control", onchange = "MostrarEstatus(this.value)" })
+                                        <input id="txtPeriodo" hidden type="text" name="txtPeriodo" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        <strong>Tipo:</strong><span id="spnTipo" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        <select id="Tipo" name="Tipo" data-toggle="tooltip" data-placement="top" class="form-control" onchange="MostrarDiv(this.value)">
+                                            <option value="" selected>Seleccionar..</option>
+                                            <option value=1>General</option>
+                                            <option value=2>Personal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="dvcolab" class="display-hide">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">
+                                            <strong>Colaborador:</strong><span id="spnColab" style="color:red" class="display-hide">*</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            <input class="form-control" id="buscar" name="buscar" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        <strong>Estatus:</strong><span id="spnEstatus" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("EstatusId", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { id = "EstatusId", @class = "form-control" })
+                                        <input id="txtPeriodo" hidden type="text" name="txtPeriodo" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-offset-5 col-md-7">
+                                <a onclick='Guardar()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                                    <span class="ladda-label">
+                                       Guardar
+                                    </span>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div>
+    <script type="text/javascript">
+
+    function MostrarDiv(val) {
+         debugger;
+         if (val == "1") {
+             $('#dvcolab').addClass('display-hide');
+         }
+         else {
+             $('#dvcolab').removeClass('display-hide');
+         }
+     }
+
+        $("#buscar").autocomplete({
+        source: function (request, response) {
+            $.ajax({
+                url: '@Url.Action("BuscarColab","Admin")',
+                dataType: "json",
+                data: { search: $("#buscar").val() },
+                success: function (data) {
+                    response($.map(data, function (item) {
+                        return { label: item.Text, value: item.Value };
+                    }));
+                },
+                error: function (xhr, status, error) {
+                    alert("Error");
+                }
+            });
+        }
+     });
+
+     function MostrarPeriodo(val)
+    {
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaPeriodo", "Admin")",
+                dataType: 'json',
+                data: { EvaluacionId: val},
+                    success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var idPeriodo = $("#idPeriodo");
+                        idPeriodo.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            idPeriodo.append(p);
+                        });
+
+                        $(idPeriodo).prepend("<option class=text-capitalized value='0'> Objetivo </option>");
+                        $(idPeriodo).prepend("<option class=text-capitalized value=''> Seleccionar... </option>");
+                         document.getElementById("idPeriodo").value = ''
+
+
+
+                    });
+                   },
+                    failure: function (errMsg) {
+                        alert("No hay datos");
+                    }
+                });
+        }
+        function MostrarEstatus(val) {
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaEstatus", "Admin")",
+                dataType: 'json',
+                data: { Opcion: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var EstatusId = $("#EstatusId");
+                        EstatusId.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            EstatusId.append(p);
+                        });
+
+                        $(EstatusId).prepend("<option class=text-capitalized value=''> Seleccionar.. </option>");
+                        document.getElementById("EstatusId").value = ''
+
+                    });
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+
+        function Guardar() {
+
+            debugger;
+
+            var transicion = true;
+
+            if ($("#EvaluacionId").val() == '') {
+
+                toastr.warning('La Evaluación es Obligatoria.', "Aviso");
+
+                transicion = false;
+            }
+
+
+
+            if ($("#idPeriodo").val() == '' || $("#idPeriodo").val() == null) {
+
+                toastr.warning('El Periodo es Obligatorio.', "Aviso");
+
+                transicion = false;
+            }
+
+
+
+            if ($("#Tipo").val() == '' || $("#Tipo").val() == null) {
+
+                toastr.warning('El Tipo es Obligaratorio.', "Aviso");
+
+                transicion = false;
+            }
+
+            if ($("#EstatusId").val() == '') {
+
+                toastr.warning('El Estatus es Obligaratorio.', "Aviso");
+
+                transicion = false;
+            }
+
+
+            if (transicion) {
+                var NumEmpleadoV = 0;
+
+               var EvaluacionIdV = $("#EvaluacionId").val();
+               var idPeriodoV = $("#idPeriodo").val();
+               var TipoV = $("#Tipo").val();
+                if (TipoV == "2") {
+                     NumEmpleadoV = $("#buscar").val();
+                }
+                var EstatusV = $("#EstatusId").val();
+
+
+                $.ajax({
+                    type: "POST",
+                    cache: false,
+                    url: "@Url.Action("GuardarCambios", "Admin")",
+                    data: { EvaluacionId: EvaluacionIdV, PeriodoId: idPeriodoV, Tipo: TipoV, Estatus: EstatusV, NumEmpleado: NumEmpleadoV},
+                    success: function (data) {
+                        debugger;
+                        toastr.success(data.Result, "Aviso")
+                        location.reload();
+                       // SuccessMessage(data);
+
+                  },
+                    failure: function (errMsg) {
+                        alert("No hay datos");
+                    }
+
+                });
+            }
+
+        }
+    </script>
+</div>

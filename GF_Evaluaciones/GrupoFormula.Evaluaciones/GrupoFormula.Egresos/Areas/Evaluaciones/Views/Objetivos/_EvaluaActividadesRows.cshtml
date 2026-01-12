@@ -1,0 +1,176 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ActividadesUIModel>
+
+
+@{
+
+    var indi = "Id_Elemento" + 0;
+    var loaddatadis = "loadfile" + 0;
+    var varexpand = "expand";
+    var vardisplay = "style=display:none";
+
+    if (ViewBag.Entra == 1)
+    {
+        varexpand = "collapse";
+        vardisplay = "";
+    }
+
+
+    var groupval = (Model.Count() > 0) ? @Model.ElementAt(0).ObjetivoId : 0;
+    var Evaluacion_id = (Model.Count() > 0) ? @Model.ElementAt(0).EvaluacionId : 0;
+    var Numero_empleado = (Model.Count() > 0) ? @Model.ElementAt(0).NumeroEmpleado : 0;
+    var Actividad_Id = (Model.Count() > 0) ? @Model.ElementAt(0).ActividadId : 0;
+
+
+    var valuePassedIn = this.ViewData.ContainsKey("GroupIDModel") ? this.ViewData["GroupIDModel"].ToString() : @groupval.ToString();
+
+    var charen = (ViewBag.EntraColap == 1) ? "1" : "0";
+    var varscrll = "scrll" + valuePassedIn;
+    indi = "Id_Elemento" + valuePassedIn;
+    loaddatadis = "loadfile" + valuePassedIn;
+    <input type="hidden" id="hdIdElemento" name="hdIdElemento" value="@ViewBag.ObjetivoId" />
+    <input type="hidden" name="hdTipoRevision" id="hdTipoRevision" value="@ViewBag.IdTipoRevision" />
+
+    <div class="container" id="@indi">
+        <input type="hidden" name="@varscrll" id="@varscrll" value="@charen" />
+
+
+        <div class="row">
+
+            <div class="col-md-1">
+                <b>Acciones</b>
+            </div>
+            <div class="col-md-2">
+                <b>#</b>
+            </div>
+            <div class="col-md-3">
+                <b>Justificación</b>
+            </div>
+            <div class="col-md-2">
+                <b>Periodo</b>
+            </div>
+            @if (ViewBag.IdTipoRevision != 1) //Cuando tenga Calificacion
+            {
+                <div class="col-md-1">
+                    <b>AutoEval</b>
+                </div>
+
+                <div class="col-md-1">
+                    <b>Calif</b>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-4">
+                    <b>Comentarios Jefe</b>
+                </div>
+            }
+            @*<div class="col-md-2">
+                    <b>observ.</b>
+                </div>*@
+            @*<div class="col-md-1">
+                    <b>Calif.</b>
+                </div>*@
+            @*<div class="col-md-2">
+                    <b>Comentarios</b>
+                </div>*@
+        </div>
+        @*<div class="row" id="@loaddatadis">
+                <div class="col-md-12">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="30" height="30" />&nbsp;Loading...
+                </div>
+            </div>*@
+
+
+
+        @foreach (var item in Model)
+        {
+
+    <div class="row">
+
+        @if (item.Estatus == 4)
+        {
+        <div class="col-md-1">
+            &nbsp;&nbsp;
+            @Html.NoEncodeActionLink("<span class='icon-pencil'></span>", "_EditarActividadesCalifRows", "Objetivos", routeValues: new { Id_Actividad = item.ActividadId, Id_Elemento = groupval, EaluacionId = item.EvaluacionId, Estatus = item.Estatus, IdTipoRevision = ViewBag.IdTipoRevision }, htmlAttributes: new { data_modal = "", @Class = "modal-catpro isDisabled", data_toggle ="tooltip", title = "Editar"  })
+        </div>
+        }
+        else
+        {
+            <div class="col-md-1">
+                &nbsp;&nbsp;
+                @Html.NoEncodeActionLink("<span class='icon-pencil'></span>", "_EditarActividadesCalifRows", "Objetivos", routeValues: new { Id_Actividad = item.ActividadId, Id_Elemento = groupval, EaluacionId = item.EvaluacionId, Estatus = item.Estatus, IdTipoRevision = ViewBag.IdTipoRevision }, htmlAttributes: new { data_modal = "", @Class = "modal-catpro", data_toggle ="tooltip", title = "Editar"  })
+            </div>
+        }
+        <div class="col-md-2">
+            <span> @Html.DisplayFor(modelItem => item.RowNum)</span>
+        </div>
+        <div class="col-md-3">
+            <span> @Html.DisplayFor(modelItem => item.Descripcion)</span>
+        </div>
+        <div class="col-md-2">
+            <span> @Html.DisplayFor(modelItem => item.PeriodoDesc)</span>
+        </div>
+        @if (ViewBag.IdTipoRevision != 1) //Cuando tenga AutoEvaluacion
+        {
+            <div class="col-md-1">
+                <span> @Html.DisplayFor(modelItem => item.AutoEval)</span>
+            </div>
+
+            <div class="col-md-1">
+                <span> @Html.DisplayFor(modelItem => item.Calificacion)</span>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-4">
+                <span> @Html.DisplayFor(modelItem => item.Comentarios)</span>
+            </div>
+        }
+        @*<div class="col-md-2">
+            <span> @Html.DisplayFor(modelItem => item.Observaciones)</span>
+        </div>*@
+        @*<div class="col-md-1">
+            <span> @Html.DisplayFor(modelItem => item.Calificacion)</span>
+        </div>*@
+        @*<div class="col-md-2">
+            <span> @Html.DisplayFor(modelItem => item.Comentarios)</span>
+        </div>*@
+
+    </div>
+
+
+        }
+
+    </div>
+}
+
+
+
+<script>
+
+        function GuardarCambios(idCalificacion,idComentarios, ActividadId) {
+            var Calificacion = $("#" + idCalificacion + "").val();
+            var Comentarios = $("#" + idComentarios + "").val();
+            var Actividad = ActividadId;
+            var varObjetivoId = $("#hdObjetivo").val();
+            var varObjetivoText = $("#hdObjetivoText").val();
+            var varIdTipoRevision = $("#hdTipoRevision").val();
+
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("ModificaActividades", "Objetivos")?ActividadId=' + Actividad + ' &Calificacion=' + Calificacion + ' &Comentarios=' + Comentarios + '&ObjetivoDesc=' + varObjetivoText + '&ObjetivoId=' + varObjetivoId + '&TipoRevision=' + varIdTipoRevision,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                    SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+</script>

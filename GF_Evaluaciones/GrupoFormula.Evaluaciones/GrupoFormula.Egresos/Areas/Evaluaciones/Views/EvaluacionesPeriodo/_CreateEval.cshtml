@@ -1,0 +1,522 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionUIModel
+
+<script src="~/Scripts/bootbox.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+        $("#Submit").addClass('disabled', true);
+    });
+
+</script>
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+        toastr.success("Se inserto correctamente!!", "Aviso")
+        if (data.Result != "") {
+            $("#Submit").removeClass('disabled', true);
+            $("#hdEval").val(data.Result);
+        }
+        //$('#modal-container').modal('hide');
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+
+</script>
+
+<script type="text/javascript">
+
+    $('#Submit').click(function () {
+        var EvaluacionIdP = $("#hdEval").val();
+        var Tipo = $("#TipoId").val();
+        var path = '@Url.Action("_ObtenerTodosColaboradores", "EvaluacionesPeriodo")?EvaluacionId=' + EvaluacionIdP + '&Tipo=' + Tipo
+        $(this).attr("href", path);
+    });
+
+
+</script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div id="modal-container" class="modal fade"
+     tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodal1">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+
+    </div>
+</div>
+@*<div id="stack2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" style="width:65% !important;">
+        <div class="modal-content" id="Contentmodalprog">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+        </div>
+    </div>
+</div>*@
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Agregar Evaluaciones </h4>
+</div>
+
+
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @*<input type="hidden" name="hdEvaluacion" id="hdEvaluacion" value="@ViewBag.EvaluacionId " />
+            <input type="hidden" name="hdNumEmpleado" id="hdNumEmpleado" value="@ViewBag.NumEmpleado " />
+            <input type="hidden" name="hdSumaPeso" id="hdPeso" value="@ViewBag.SumPeso " />*@
+        <input type="hidden" name="hdEval"  id="hdEval" />
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Tipo <span id="spnTipo" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("TipoId", (IEnumerable<SelectListItem>)ViewBag.Tipos, "Seleccionar...", new { id = "TipoId", @class = "form-control", onchange = "MostrarEvaluadores();" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Tipo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Descripción <span id="spnDescripcion" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <input type="text" name="txtDescripcion" id="txtDescripcion" class="form-control " style="width:100%" value="" />
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Descripcion, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Min. Objetivos <span id="spnMinObj" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <input type="text" name="txtMinObj" id="txtMinObj" class="form-control input-number" style="width:100%" value="" />
+                    </div>
+                    @Html.ValidationMessageFor(model => model.MinObjetivos, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Max. Objetivos <span id="spnMaxObj" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <input type="text" name="txtMaxObj" id="txtMaxObj" class="form-control input-number" style="width:100%" value="" />
+                    </div>
+                    @Html.ValidationMessageFor(model => model.MaxObjetivos, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Temporalidad <span id="spnTemp" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("ClaveTemporalidad", (IEnumerable<SelectListItem>)ViewBag.Temporalidad, "Seleccionar...", new { id = "ClaveTemporalidad", @class = "form-control", onchange = "MostrarFecha();" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Temporal, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="divFechas" style="display:none;">
+                    <label class="control-label col-md-4">
+                        Fecha <span id="spnFecha" style="color:red" class="display-hide">*</span>
+                    </label>
+                    @*<label class="control-label col-md-4">
+                    Fecha
+                </label>*@
+                    <div class="col-md-8">
+                        <div class="input-group input-daterange">
+                            <span class="input-group-addon">de</span>
+                            <i class="fa"></i>
+
+                            <input type="text" class="form-control" id="FecIni" value="@ViewBag.fecha_inicialConsVig">
+                            <span class="input-group-addon"> a </span>
+                            <i class="fa"></i>
+
+                            <input type="text" class="form-control" id="FecFin" value="@ViewBag.fecha_finalConsVig">
+                        </div>
+                        <input id="txtMensajeFecha" hidden type="text" name="txtMensajeFecha" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="divEval1">
+                    <label class="control-label col-md-4">
+                        Evaluador 1 <span id="spnEvaluador1" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("EvaluadorID_1", (IEnumerable<SelectListItem>)ViewBag.Evaluadores, "Seleccionar...", new { id = "EvaluadorID_1", @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Evaluador1, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="divEval2">
+                    <label class="control-label col-md-4">
+                        Evaluador 2 <span id="spnEvaluador2" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("EvaluadorID_2", (IEnumerable<SelectListItem>)ViewBag.Evaluadores, "Seleccionar...", new { id = "EvaluadorID_2", @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Evaluador2, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="divRH">
+                    <label class="control-label col-md-4">
+                        Recursos Humanos <span id="spnRH" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("RH", (IEnumerable<SelectListItem>)ViewBag.Evaluadores, "Seleccionar...", new { id = "RH", @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.RecursosHumanos, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6" id="TipoRevision">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Tipo Revisión <span id="spnTemp" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("TipoRevision", (IEnumerable<SelectListItem>)ViewBag.TipoRev, "Seleccionar...", new { id = "IdTipo", @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(model => model.TipoRevision, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group" id="divActividades">
+                    <label class="control-label col-md-4">
+                        Justificación <span id="spnActividades" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="mt-checkbox-inline col-md-8">
+                        &nbsp;&nbsp;&nbsp;
+                        <label class="mt-checkbox mt-checkbox-outline">
+                            @Html.CheckBox("checkActividades", new { value = false, htmlAttributes = new { id = "checkActividades", @class = "mt-checkbox mt-checkbox-outline" } })
+                            <span></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Cerrar</button>
+            <a onclick='Guardar()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                <span class="ladda-label">
+                    <i></i>&nbsp;&nbsp;Guardar
+                </span>
+
+            </a>
+            &nbsp;&nbsp;
+            <div class="btn-group">
+                @*@Html.NoEncodeActionLink("Agregar Colaboradores <i class='fa fa-plus'></i>", "Agregar Colaboradores", "_ObtenerTodosColaboradores", "EvaluacionesPeriodo", htmlAttributes: new { id = "Submit", @class = "btn green modal-catpro" })*@
+                @Html.NoEncodeActionLink("Agregar Colaboradores <i class='fa fa-plus'></i>", "Agregar Colaboradores", "_ObtenerTodosColaboradores", "EvaluacionesPeriodo", htmlAttributes: new { id = "Submit", @class = "btn btn-primary modal-catpro" })
+            </div>&nbsp;&nbsp;&nbsp;
+            @*<a onclick='Limpiar_Filtros()' class="btn blue" data-style="zoom-in" data-loading>
+            <span class="ladda-label">
+                <i></i>&nbsp;&nbsp;Limpiar Filtros
+            </span>
+        </a>*@
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "en"
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+</script>
+
+
+<script type="text/javascript">
+
+    $('.input-number').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+</script>
+
+
+<script type="text/javascript">
+
+      $('#checkActividades').click(function () {
+        if ($('#checkActividades[type=checkbox]').is(':checked') == true) {
+            $('#TipoRevision').removeClass('display-hide');
+          
+
+        }
+        else {
+
+            $('#TipoRevision').addClass('display-hide');
+             $('#IdTipo').val("");
+            
+        }
+     });
+
+    function MostrarFecha() {
+
+        var valClave = $("#ClaveTemporalidad").val();
+
+        if (valClave == "6") {
+            $("#divFechas").show();
+        }
+        else {
+            $("#divFechas").hide();
+        }
+    }
+
+    function MostrarEvaluadores() {
+
+        var valTipo = $("#TipoId").val();
+
+        if (valTipo == "2") {//Medicion
+            $("#divEval1").show();
+            $("#divEval2").show();
+            $("#divRH").show();
+            $("#divActividades").hide();
+
+        }
+        else {
+            $("#divEval1").hide();
+            $("#divEval2").hide();
+            $("#divRH").hide();
+            $("#divActividades").show();
+        }
+    }
+
+    function Guardar() {
+
+
+        if ($("#TipoId").val() == '') {
+
+            $("#spnTipo").removeClass('display-hide');
+            $("#TipoId").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnTipo").addClass('display-hide');
+
+            if ($("#TipoId").val() == "2") {//Medicion
+
+                if ($("#EvaluadorID_1").val() == '') {
+
+                    $("#spnEvaluador1").removeClass('display-hide');
+                    $("#EvaluadorID_1").css("border", "1px solid red");
+                    transicion = false;
+                }
+                else {
+                    $("#spnEvaluador1").addClass('display-hide');
+                }
+
+                if ($("#EvaluadorID_2").val() == '') {
+
+                    $("#spnEvaluador2").removeClass('display-hide');
+                    $("#EvaluadorID_2").css("border", "1px solid red");
+                    transicion = false;
+                }
+                else {
+                    $("#spnEvaluador2").addClass('display-hide');
+                }
+
+                if ($("#RH").val() == '') {
+
+                    $("#spnRH").removeClass('display-hide');
+                    $("#RH").css("border", "1px solid red");
+                    transicion = false;
+                }
+                else {
+                    $("#spnRH").addClass('display-hide');
+                }
+            }
+        }
+
+        if ($("#txtDescripcion").val() == '') {
+
+            $("#spnDescripcion").removeClass('display-hide');
+            $("#txtDescripcion").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnDescripcion").addClass('display-hide');
+
+        }
+
+        if ($("#txtMinObj").val() == '') {
+
+            $("#spnMinObj").removeClass('display-hide');
+            $("#txtMinObj").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnMinObj").addClass('display-hide');
+
+        }
+
+
+        if ($("#txtMaxObj").val() == '') {
+
+            $("#spnMaxObj").removeClass('display-hide');
+            $("#txtMaxObj").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnMaxObj").addClass('display-hide');
+        }
+
+        if ($("#ClaveTemporalidad").val() == '') {
+
+            $("#spnTemp").removeClass('display-hide');
+            $("#ClaveTemporalidad").css("border", "1px solid red");
+
+            transicion = false;
+        }
+        else {
+            $("#spnTemp").addClass('display-hide');
+
+            if ($("#ClaveTemporalidad").val() == "6") {//Evento Unico
+
+                if ($("#FecIni").val() == '' || $("#FecFin").val() == '') {
+
+                    $("#spnFecha").removeClass('display-hide');
+                    $("#FecIni").css("border", "1px solid red");
+                    $("#FecFin").css("border", "1px solid red");
+
+                    transicion = false;
+                }
+                else {
+                    $("#spnFecha").addClass('display-hide');
+                }
+            }
+        }
+
+
+        var Descripcion = $("#txtDescripcion").val();
+        var FechaInicio = $("#FecIni").val();
+        var FechaFin = $("#FecFin").val();
+        var MinObjetivo = $("#txtMinObj").val();
+        var MaxObjetivo = $("#txtMaxObj").val();
+        var Tipo = $("#TipoId").val();
+        var ClavePeriodo = $("#ClaveTemporalidad").val();
+        var Eval1 = $("#EvaluadorID_1").val();
+        var Eval2 = $("#EvaluadorID_2").val();
+        var RH = $("#RH").val();
+        var Actividades = "0";
+        var IdTipoRev = "";
+
+        if ($('#checkActividades').prop('checked') == true) {
+            Actividades = "1";
+
+        }
+        else {
+            Actividades = "0";
+
+        }
+
+        if ($("#IdTipo").val() != "") {
+            IdTipoRev = $("#IdTipo").val();
+        }
+
+        if (ClavePeriodo != "6") {//Evento Unico
+            var d = new Date();
+            FechaInicio = d.getFullYear() + "-01-01";
+            FechaFin = d.getFullYear() + "-12-31";
+        }
+
+        if ($("#EvaluadorID_2").val() == '') {
+            Eval1 = "0";
+        }
+        if ($("#EvaluadorID_2").val() == '') {
+            Eval2 = "0";
+        }
+        if ($("#EvaluadorID_2").val() == '') {
+            RH = "0";
+        }
+
+
+          $.ajax({
+              type: "POST",
+              url: '@Url.Action("AgregarEvaluaciones", "EvaluacionesPeriodo")?Accion=1&EvaluacionId=0&Descripcion=' + Descripcion + ' &FechaInicio=' + FechaInicio + ' &FechaFin=' + FechaFin
+                  + '&MinObjetivo=' + MinObjetivo + ' &MaxObjetivo=' + MaxObjetivo + ' &Tipo=' + Tipo + ' &ClavePeriodo=' + ClavePeriodo + ' &Eval1=' + Eval1
+                  + '&Eval2=' + Eval2 + '&RH=' + RH + '&Actividades=' + Actividades +'&IdTipoRev=' + IdTipoRev ,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                    SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+    }
+
+</script>

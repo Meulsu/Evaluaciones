@@ -1,0 +1,157 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Testigos.Areas.Testigos.Models.CortesUIModel>
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+
+<div id="modal-container" class="modal fade"
+     tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodal1">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+
+    </div>
+</div>
+<div id="stack2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" style="width:65% !important;">
+        <div class="modal-content" id="Contentmodalprog">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+        </div>
+    </div>
+</div>
+<div id="modal-one" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document" style="width:65% !important">
+        <div class="modal-content" id="Contentmodalg">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+    </div>
+</div>
+
+<div id="modal-two" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodalgpr2">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+    </div>
+</div>
+
+
+<div class="form-group" role="row" id="patientList">
+    <input type="hidden" id="hdIdBussUnit" name="hdIdBussUnit" value="@ViewBag.idUnidad" />
+    <input type="hidden" id="hdIdRadio" name="hdIdRadio" value="@ViewBag.idEmisora" />
+
+    <div class="table-toolbar">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="btn-group">
+                    @Html.NoEncodeActionLink("Agregar Cortes <i class='fa fa-plus'></i>", "Agregar Cortes", "_CreateCortes", "Cortes", routeValues: new { id_unidad = ViewBag.idUnidad, id_emisora = ViewBag.idEmisora }, htmlAttributes: new { @class = "btn green modal-catpro" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <table class="table table-striped table-bordered table-hover" id="sample_1">
+        <thead>
+
+            <tr>
+                <th>Emisora</th>
+                <th>Audio</th>
+                <th>Unidad Negocio</th>
+                <th>Descripción</th>
+                <th>Estatus</th>
+                <th>Fecha</th>
+                <th>Hora Inicial</th>
+                <th>Hora Final</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                @Html.HiddenFor(model => item.IdCortes)
+
+                //var hora = item.Tx_Time;
+                var Fecha = item.From_Date.ToString("dd/MM/yyyy") == "01/01/1900" ? "" : item.From_Date.ToString("dd/MM/yyyy");
+                var Horario_inicial = item.Horario_inicial;
+                var Horario_final = item.Horario_final;
+                var Nombrechivo = item.NombreArchivo;
+                var Directorio = item.Directorio;
+                var rutafisica = item.DirectorioFisico + "\\" + item.NombreArchivo;
+                var ruta = item.Directorio + "" + item.NombreArchivo;
+
+
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreEmpresa)
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            @*<a href="@Url.Action("VerFiles", "Testigos", new { Archivo = ruta})"> <span class='fa fa-download' data-toggle="tooltip"></span></a>
+                                @Html.ActionLink(" ", "_Audio", "Testigos", routeValues: new { Archivo = ruta, Nombre = NombreArchivo }, htmlAttributes: new { @Areas = "Inventario", @class = "modal-image  glyphicon glyphicon-volume-up" })*@
+                            @*<a href="@Url.Action("VerFiles", "ConfiguracionEmisora", new { Archivo = ruta })"> <span class='glyphicon glyphicon-volume-up' data-toggle="tooltip" title=@item.Id_Spot></span></a>*@
+                            <div class="col-md-12">
+                                @if (ruta != "")
+                                {
+                                    <input type="hidden" name="hdAudio" id="hdAudio" value="@rutafisica" />
+                                    <h5>@Nombrechivo</h5>
+
+                                    <audio controls
+                                           data-info-album-art="https://farm9.staticflickr.com/8642/16106988340_058071cdbe_z.jpg"
+                                           data-info-album-title="8874"
+                                           data-info-artist="Grupo Formula"
+                                           data-info-title="Version Multimiedia"
+                                           data-info-label="Independent"
+                                           data-info-year="2005"
+                                           data-info-att="Music: Iain Houston and Felix Gibbons."
+                                           data-info-att-link="https://github.com/iainhouston">
+                                        @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.ogg" type="audio/ogg" />*@
+                                        @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3" type="audio/mpeg" />*@
+                                        @*<a href="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3">BeBopAliens</a>*@
+
+                                        <source src=@ruta type="audio/mpeg" />
+                                        <a href=@ruta>BeBopAliens</a>
+
+                                        An html5-capable browser is required to play this audio.
+                                    </audio>
+
+                                }
+                                else
+                                {
+                                    @ruta
+                                }
+
+                            </div>
+                        </div>
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreUnidad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.Estatus)</td>
+                    <td>
+                        @Fecha
+                    </td>
+                    <td>
+                        @Horario_inicial
+                    </td>
+                    <td>
+                        @Horario_final
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

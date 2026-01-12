@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:58426/Configuracion.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" />
+  <xs:element name="ObtieneDatosMenu">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idioma" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idUsuario" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idApp" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ObtieneDatosMenuResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="ObtieneDatosMenuResult" nillable="true" type="q1:ArrayOfGrupoMenu" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosObtieneDatos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="filtros" nillable="true" type="q2:FiltrosUsuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosObtieneDatosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="SeguridadUsuariosObtieneDatosResult" nillable="true" type="q3:Usuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuarioAgrega">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="usuario" nillable="true" type="q4:Usuario" />
+        <xs:element minOccurs="0" name="opcion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuarioAgregaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SeguridadUsuarioAgregaResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosElimina">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="usuario" nillable="true" type="q5:Usuario" />
+        <xs:element minOccurs="0" name="opcion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosEliminaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SeguridadUsuariosEliminaResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosEdita">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="usuario" nillable="true" type="q6:Usuario" />
+        <xs:element minOccurs="0" name="opcion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadUsuariosEditaResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SeguridadUsuariosEditaResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadRolesObtieneDatos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="filtros" nillable="true" type="q7:FiltrosRoles" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadRolesObtieneDatosResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="SeguridadRolesObtieneDatosResult" nillable="true" type="q8:ArrayOfRolesPermisosUsuario" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadRolesMaximoPaginasObtiene">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/GrupoFormula.Polanco.Configuracion.Entities" minOccurs="0" name="filtros" nillable="true" type="q9:FiltrosRoles" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SeguridadRolesMaximoPaginasObtieneResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SeguridadRolesMaximoPaginasObtieneResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

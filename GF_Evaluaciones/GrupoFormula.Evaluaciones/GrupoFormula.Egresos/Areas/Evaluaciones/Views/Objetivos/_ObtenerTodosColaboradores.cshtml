@@ -1,0 +1,205 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Colaboradores </h4>
+</div>
+
+
+@using (Html.BeginForm())
+{
+
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <input type="hidden" id="hdEvalid" name="hdEvalid" value="@ViewBag.EvaluacionId" />
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Area <span id="spnArea" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("Id_Area", (IEnumerable<SelectListItem>)ViewBag.Areas, "Seleccionar...", new { id = "Id_Area", @class = "form-control", onchange = "LlenarDepto(this.value)" })
+                        <input id="txtArea" hidden type="text" name="txtArea" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Departamento <span id="spnDepto" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("Id_Depto", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { id = "Id_Depto", @class = "form-control" })
+                        @*@Html.DropDownList("Id_Depto", (IEnumerable<SelectListItem>)ViewBag.Depto, "Seleccionar...", new { id = "Id_Depto", @class = "form-control" })*@
+                        <input id="txtDepto" hidden type="text" name="txtDepto" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="button" class="btn green" data-dismiss="modal">Cancelar</button>
+            <a onclick='Buscar()' class="btn green" data-style="zoom-in" data-loading>
+                <span class="ladda-label">
+                    <i></i>&nbsp;&nbsp;Buscar
+                </span>
+
+            </a>
+
+        </div>
+    </div>
+    <div class="portlet-body" id="replacetarget">
+
+    </div>
+
+}
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+            var Id_AreaP = $("#Id_Area").val();
+            var Id_DeptoP = $("#Id_Depto").val();
+            var EvalIdP = $("#hdEvalid").val();
+
+            //$("#loader").show();
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_LisTodosColab", "Objetivos")",
+                contentType: "html",
+                data: { idArea: Id_AreaP, idDepto: Id_DeptoP, EvaluacionId: EvalIdP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                    /*$("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    $("#loader").hide();
+                    alert("No hay datos");
+                }
+
+            });
+    });
+
+</script>
+
+<script type="text/javascript">
+
+    function LlenarDepto(val) {
+
+        var loading = "../../../Content/Otros/img/SpinnerRadioFormula.gif";
+        $("#Block").block({
+            overlayCSS: { backgroundColor: '#FFFFFF' },
+            message: "<img id='theImg' src='" + loading + "' width='50px' height='63px' />",
+            css: {
+                width: '350px',
+                top: '10px',
+                left: '',
+                right: '10px',
+                border: 'none',
+                padding: '5px',
+                backgroundColor: '#FFFFFF',
+                '-webkit-border-radius': '10px',
+                '-moz-border-radius': '10px',
+                opacity: .6,
+                color: '#fff'
+            }
+        });
+
+           $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaDepto", "Objetivos")",
+                dataType: 'json',
+                //jsonpCallback: 'callback',
+                data: { AreaId: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var Depto = $("#Id_Depto");
+                        Depto.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            Depto.append(p);
+                        });
+                        $("#Block").unblock();
+                        $('#fullCall').hide();
+                        //$(Eval1).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                        //document.getElementById("iEval1").value = '0'
+
+                    });
+                },
+                error: function (result) {
+                    alert(result);
+                }
+            });
+    }
+</script>
+
+<script type="text/javascript">
+
+    function Buscar() {
+
+
+            var Id_AreaP = $("#Id_Area").val();
+            var Id_DeptoP = $("#Id_Depto").val();
+            var EvalIdP = $("#hdEvalid").val();
+
+           /* $("#loader").show();*/
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_LisTodosColab", "Objetivos")",
+                contentType: "html",
+                data: { idArea: Id_AreaP, idDepto: Id_DeptoP, EvaluacionId: EvalIdP },
+                beforeSend: function () {
+                    showLoader();
+                };
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    $("#loader").hide();
+                    alert("No hay datos");
+                }
+
+            });
+    }
+
+</script>
+

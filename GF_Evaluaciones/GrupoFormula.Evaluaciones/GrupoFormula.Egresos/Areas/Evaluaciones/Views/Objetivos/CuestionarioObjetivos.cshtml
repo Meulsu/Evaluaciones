@@ -1,0 +1,464 @@
+﻿
+
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ComportamientoEvaluacion>
+
+<style>
+    .notice_2 {
+        position: relative;
+        top: 80%;
+        width: 90%;
+        height: 200px;
+        border-radius: 15px;
+        background: #fff;
+        margin: auto;
+        z-index: 1;
+        margin-top: -100px;
+    }
+
+    .col-md-1 {
+        width: 8.33333% !important;
+    }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+</style>
+<html>
+<body>
+
+
+    @using (Html.BeginForm())
+    {
+
+        <input type="hidden" name="hdEvualacionId" id="hdEvualacionId" value="@ViewBag.EvaluacioId " />
+        <input type="hidden" name="hdNumEmpleadoJefe" id="hdNumEmpleadoJefe" value="@ViewBag.NumJefe" />
+        <input type="hidden" name="hdNumEmpleado" id="hdNumEmpleado" value="@ViewBag.Numempleado" />
+        <input type="hidden" name="hdNombreCorto" id="hdNombreCorto" value="@ViewBag.NombreCorto" />
+        <input type="hidden" name="hdNombreJefe" id="hdNombreJefe" value="@ViewBag.NombreJefe" />
+        <input type="hidden" name="hdPromedio" id="hdPromedio" value="@ViewBag.Promedio" />
+        <input type="hidden" name="hdPromediofinal" id="hdPromediofinal" />
+        <input type="hidden" name="hdPromedioCom" id="hdPromedioCom" />
+        <input type="hidden" name="hdRango" id="hdRango" />
+        <input type="hidden" id="hdRespuestaArray" name="hdRespuestaArray" />
+
+        <div class="modal-body">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="min-height: 450px !important">
+                    <div class="row" style="margin-top:1rem;">
+                        <div class="col-md-12 text-center" style="font-size: 2rem; color: #3DC480; font-weight: 900;">
+                            <strong>
+                                ¡Ya casi terminas! <i class="fa fa-flag-checkered"></i><br />Ahora continúa con la Evaluación por Competencias.
+                            </strong>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-9">
+                            <label style="text-align:left;font-style:italic;">
+                                <strong>Instrucciones: Selecciona la opción que defina el comportamiento a evaluar.</strong>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="https://s3.amazonaws.com/pmonstreet.com/CH/ABC_Fo%CC%81rmula.pdf" target="_blank" data_toggle="tooltip" style="font-size:1.5rem;" title="Conoce que significa A,B, C"><i class="fa fa-download"></i> Manual de evaluación</a>
+                            <label id="lblresultado"></label>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-md-offset-8 col-md-1">
+                            <img src="~/Images/25Calif.png" width="45" height="40" align="middle">
+                        </div>
+                        <div class="col-md-1">
+                            <img src="~/Images/50Calif.png" width="45" height="40" style="text-align:center">
+                        </div>
+                        <div class="col-md-1">
+                            <img src="~/Images/75Calif.png" width="45" height="40" align="middle">
+                        </div>
+                        <div class="col-md-1">
+                            <img src="~/Images/100Calif.png" width="45" height="40" align="middle">
+                        </div>
+                    </div>
+                    @{
+                        var idPregunta = 1;
+                        for (int i = 0; i < Model.Count(); i++)
+
+                        {
+                            var id = i;
+
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label class="control-label" style="text-align:left">
+                                        @idPregunta.- @Model.ElementAt(i).DescripcionComportamiento<span id="spnResp1" style="color:red">*</span>
+                                    </label>
+                                </div>
+
+                                <div class="col-md-1 text-right">
+                                    <div class="radio">
+                                        <input class="radio-inline" type="radio" name="inlineRadio-@id" id="inlineRadio-@id" value=25 data_toggle="tooltip" , title="25" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1 text-right">
+                                    <div class="radio">
+                                        <input class="radio-inline" type="radio" name="inlineRadio-@id" id="inlineRadio-@id" value=50 data_toggle="tooltip" , title="50" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1 text-right">
+                                    <div class="radio">
+                                        <input class="radio-inline" type="radio" name="inlineRadio-@id" id="inlineRadio-@id" value=75 data_toggle="tooltip" , title="75" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-1 text-right">
+                                    <div class="radio">
+                                        <input class="radio-inline" type="radio" name="inlineRadio-@id" id="inlineRadio-@id" value=100 data_toggle="tooltip" , title="100" />
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+
+                            idPregunta++;
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="col-md-12">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                <a onclick='Guardar()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                    Terminar evaluación
+                </a>
+            </div>
+        </div>
+        <div id="dvMsg" class="modal" style="background-color:transparent; z-index:0;">
+            <div style="width:60%; height:35%; margin: 100px auto; background-color:white; border: 1px solid blue">
+                <div style="text-align:center"><h3 style="color:black; top:10px">Criterios para la evaluación de desempeño</h3></div>
+                <hr class="linea_punteada">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                    <label id="lblmensaje">Estimado Colaborador, con base en nuestra metodología 20/70/10 y para una Evaluación de Desempeño más objetiva, se le recomienda distribuir los rangos de calificaciones de la siguiente manera:</label>
+                    <div id="divTableRango"></div>
+                </div>
+                <div style="text-align:center">
+                    <button type="button" class="btn btn-primary" value="" onclick="closeMsg();">Cerrar</button>
+                </div>
+            </div>
+        </div>
+        <div id="dvMsgMensajeRangoCues" class="modal" style="background-color:transparent">
+            <div style="background-color:white; border: 1px solid blue" class="notice_2">
+                <div style="text-align:center"><h3 style="color:black; top:10px">Resultado de la calificación</h3></div>
+                <hr class="linea_punteada">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                    <label id="lblmensajeRangoCues"></label>
+                </div>
+                <div style="text-align:center">
+                    <button type="button" class="btn btn-primary" value="" onclick="FinalizarEvalFinal();">Aceptar</button>
+                    <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango();">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="dvMsgRangoCuestionario" name="dvMsgRangoCuestionario" class="modal" style="background-color:transparent">
+            <div style="background-color:white; border: 1px solid blue" class="notice_2">
+                <div style="text-align:center"><h3 style="color:black; top:10px">Resultado Calificación</h3></div>
+                <hr class="linea_punteada">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                    <label id="lblmensajeRangoCuestionario"></label>
+                </div>
+                <div style="text-align:center">
+                    <button type="button" class="btn btn-primary" value="" onclick="AgregarRango();">Continuar</button>
+                    <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango2();">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="dvMsgAlert" class="modal" style="background-color:transparent; z-index:0;">
+            <div style="width:50%; height:50%; margin: 100px auto; background-color:white; border: 1px solid blue">
+                <div style="text-align:center"><h3 style="color:black; top:10px">Mensaje Evaluación</h3></div>
+                <hr class="linea_punteada">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                    <label id="lblmensajeAlert">
+                        La Evaluación por competencias te permitirá evaluar de forma más objetiva las actividades operativas calificando acciones,actitudes y
+                        comportamientos para el logro de resultados.
+                    </label>
+                </div>
+                <div style="text-align:center">
+                    <button type="button" class="btn btn-primary" value="" onclick="closeMsgAlert();">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+
+    }
+</body>
+
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+        //toggle_visibility('dvMsgAlert');
+
+    });
+
+
+    function Guardar() {
+
+        var transicion = true;
+
+        var EvaluacionId = $("#hdEvaluacionId").val();
+        var NumJefe = $("#hdNumEmpleadoJefe").val();
+        var Numempleado = $("#hdNumEmpleado").val();
+        var NombreCorto = $("#hdNombreCorto").val();
+        var PromedioAnterior = $("#hdPromedio").val();
+        var Idcomportamiento = 5;
+        var Respuesta_Array = [];
+        var Respuesta_1 = "";
+
+        var NombreJefe = $("#hdNombreJefe").val();
+        var Rango = "";
+        var CantidadArray = $("#hdArrayCantidad").val();
+
+        var valor = @Model.Count();
+        var valorinicio = 1;
+        var valorRes;
+        var valorFinal = 0;
+        var PromedioComp = 0;
+        var PromedioFinal = 0;
+
+
+        for (var i = 0; i <= valor - 1; i++) {
+
+
+            if ($('input:radio[name=inlineRadio-' + i + ']:checked').is(":checked")) {
+
+                valorRes = $('input:radio[name=inlineRadio-' + i + ']:checked').val();
+                Respuesta_Array.push(valorRes);
+                valorFinal = (parseInt(valorRes) + valorFinal);
+            }
+            else {
+                toastr.warning('La Pregunta ' + valorinicio + ' es obligatoria .', "Aviso");
+                transicion = false;
+                return false;
+            }
+
+            valorinicio++;
+
+        }
+
+
+        $("#hdRespuestaArray").val(Respuesta_Array);
+
+        PromedioComp = parseFloat((valorFinal / valor).toFixed(2)) * .30;
+        $("#hdPromedioCom").val(PromedioComp);
+
+        PromedioFinal = PromedioComp + parseFloat(PromedioAnterior);
+
+
+          //preguntar cuantos A b y c tiene si no mando mensaje alerta y no dejo que guarde
+
+         if (Math.round(PromedioFinal) >= 95 && Math.round(PromedioFinal) <= 100) {
+             Rango = "A";
+             $("#hdRango").val(Rango);
+            var Valor = ObtenerNumeroRango(Rango, EvaluacionId,NumJefe);
+
+            if (parseInt(CantidadArray[0]) < Valor + 1)
+            {
+                $('#lblmensajeRangoCuestionario').html(NombreJefe +" se te informa que "+ NombreCorto +" ya no puede registrarse con en el rango "+ Rango +" ya que se superó el número permitido.Deseas Continuar?");
+                toggle_visibility('dvMsgRangoCuestionario');
+                result = false;
+                $("#hdPromediofinal").val(PromedioFinal);
+                //$('html, body').animate({ scrollTop: $("#dvMsgRangoCuestionario").offset().top }, 2000);
+                return result;
+            }
+
+        }
+         if (Math.round(PromedioFinal) >= 75 && Math.round(PromedioFinal) <= 94) {
+             Rango = "B";
+             $("#hdRango").val(Rango);
+             var Valor = ObtenerNumeroRango(Rango, EvaluacionId, NumJefe);
+            if (parseInt(CantidadArray[1]) < Valor + 1)
+            {
+                $('#lblmensajeRangoCuestionario').html(NombreJefe +" se te informa que el colaborador "+ NombreCorto +" ya no puede registrarse con en el rango "+ Rango +" ya que se superó el número permitido.Deseas Continuar?");
+                toggle_visibility('dvMsgRangoCuestionario');
+                result = false;
+                $("#hdPromediofinal").val(PromedioFinal);
+                //$('html, body').animate({ scrollTop: $("#dvMsgRangoCuestionario").offset().top }, 2000);
+                return result;
+            }
+        }
+
+         if (Math.round(PromedioFinal) >= 0 && Math.round(PromedioFinal) <= 74) {
+             Rango = "C";
+            $("#hdRango").val(Rango);
+             var Valor = ObtenerNumeroRango(Rango, EvaluacionId, NumJefe);
+            if (parseInt(CantidadArray[2]) < Valor + 1)
+            {
+                $('#lblmensajeRangoCuestionario').html(NombreJefe +" se te informa que el colaborador "+ NombreCorto +" ya no puede registrarse con en el rango "+ Rango +" ya que se superó el número permitido.Deseas Continuar?");
+                toggle_visibility('dvMsgRangoCuestionario');
+                result = false;
+                $("#hdPromediofinal").val(PromedioFinal);
+                //$('html, body').animate({ scrollTop: $("#dvMsgRangoCuestionario").offset().top }, 2000);
+                return result;
+            }
+        }
+
+         $.ajax({
+                type: 'POST',
+            url: "@Url.Action("AddUpdCalificacionRango", "Objetivos")",
+             data: { EvaluacionId: EvaluacionId, NumJefe: NumJefe, Numempleado: Numempleado, Promedio: PromedioFinal, PromedioComp: PromedioComp, Rango: Rango, PromedioObj: PromedioAnterior, Idcomportamiento: Idcomportamiento, Respuesta_Array: Respuesta_Array, Respuesta_1: Respuesta_1 },
+             success: function (response) {
+                 $("#hdCalJefe").val(PromedioFinal);
+                 $('#lblmensajeRangoCues').html(NombreJefe + " se te informa que el colaborador " + NombreCorto + " quedará registrado con el promedio: " + PromedioFinal +" y con un rango tipo: "+ Rango +"");
+                 toggle_visibility('dvMsgMensajeRangoCues');
+                 result = true;
+                 //$('html, body').animate({ scrollTop: $("#dvMsgRangoCuestionario").offset().top }, 2000);
+                 return result;
+
+             },
+            error: function (result) {
+                    alert('Ocurrio un Error');
+                }
+         });
+
+    }
+
+       function FinalizarEvalFinal() {
+
+        var ActionP = 2;
+        var ComentariosGeneralesP = $("#txtCometariosGenerales").val();
+        var NumeroEmpleadoP = $("#hdNumEmpleado").val();
+        var EvaluacionIdP = $("#hdEvualacionId").val();
+        var NumEmpleadoJefeP = $("#hdNumEmpleadoJefe").val();
+        var Compensacion = $("#Compensacion").val();
+        var CalJefeP = $("#hdCalJefe").val();
+        var IdPeriodoP = $("#hdIdPeriodo").val();
+        var bonoP = (CalJefeP / 100) * Compensacion;
+
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("UpdColaboradores", "Objetivos")",
+            data: { NumEmpleado: NumeroEmpleadoP, NumEmpleadoJefe: NumEmpleadoJefeP, EvaluacionId: EvaluacionIdP, ComentariosGenerales: ComentariosGeneralesP, Action: ActionP, CalJefe: CalJefeP, idPeriodo: IdPeriodoP, Bono: bonoP },
+            success: function (data) {
+               /* SuccessMessage(data);*/
+                Swal.fire({
+                    title: data.Result,
+                    icon: "info",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        location.reload();
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+        });
+
+    }
+    function SuccessMessage(data) {
+
+        var idgroup = '#Id_Elemento' + data.Id_Elemento;
+        UpdateProjectDiv(data.view, data.Id_Elemento);
+        var idloadfile = '#loadfile' + data.Id_Elemento;
+        $(idloadfile).css({ "display": "none" });
+
+        if (data.Bloqueo == 1) {
+
+            $('#btnEvaluar').addClass("disabled", true);
+
+        }
+        if (data.EstatusFinal == 4) {
+
+            $("#btnEvaluar").removeClass('disabled', false);
+
+
+            if (data.Action == 2) //Viene de Calificacion Final y se cambio el icono del Boton
+            {
+                $('#Dib_icon').removeClass("glyphicon glyphicon-check").addClass("fa fa-eye");
+                document.getElementById('Titulo').innerHTML = 'Ver';
+                location.reload();
+            }
+
+        }
+        if (data.EstatusFinal == 11) {
+            if (data.Action == 3) //Viene de Peridoo Final y se cambio el icono del Boton
+            {
+
+                $("#Feedback").removeClass('disabled', false);
+            }
+        }
+
+
+
+
+        toastr.success(data.Result, "Aviso");
+
+
+        $('#modal-container').modal('hide');
+
+
+    }
+
+    function AgregarRango() {
+
+        toggle_visibility('dvMsgRangoCuestionario');
+        var PromedioObj = $("#hdPromedio").val();
+        var Promediofinal = $("#hdPromediofinal").val();
+        var EvaluacionId = $("#hdEvaluacionId").val();
+        var NumJefe = $("#hdNumEmpleadoJefe").val();
+        var Numempleado = $("#hdNumEmpleado").val();
+        var NombreCorto = $("#hdNombreCorto").val();
+        var NombreJefe = $("#hdNombreJefe").val();
+        var Rango = $("#hdRango").val();
+        var Respuesta_Array = [];
+        var Respuesta_1 = $("#hdRespuestaArray").val();
+        var PromedioComp = $("#hdPromedioCom").val();
+
+         $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddUpdCalificacionRango", "Objetivos")",
+             data: { EvaluacionId: EvaluacionId, NumJefe: NumJefe, Numempleado: Numempleado, Promedio: Promediofinal, PromedioComp: PromedioComp, Rango: Rango, PromedioObj: PromedioObj, Idcomportamiento: 5, Respuesta_Array: Respuesta_Array, Respuesta_1: Respuesta_1 },
+             success: function (response) {
+
+                 $('#lblmensajeRangoCues').html("Estimado "+ NombreJefe +" se le informa que el colaborador "+ NombreCorto +" quedará registrado con un rango tipo:"+ Rango +"");
+                 toggle_visibility('dvMsgMensajeRangoCues');
+                 result = true;
+                 return result;
+
+             },
+            error: function (result) {
+                    alert('Ocurrio un Error');
+                }
+         });
+
+    }
+
+    function closeMsgRango() {
+
+        toggle_visibility('dvMsgMensajeRangoCues');
+
+    };
+    function closeMsgRango2() {
+        toggle_visibility('dvMsgRangoCuestionario');
+    }
+
+    function closeMsgAlert() {
+        toggle_visibility('dvMsgAlert');
+    }
+
+</script>

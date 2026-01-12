@@ -1,0 +1,208 @@
+﻿@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.SubObjetivosPeriodoUIModel>
+@using GrupoFormula.Testigos.Helpers
+
+<style>
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+</style>
+
+<script type="text/javascript">
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+</script>
+
+
+@{
+
+    var indi = "Id_Elemento" + 0;
+    var loaddatadis = "loadfile" + 0;
+    var varexpand = "expand";
+    var vardisplay = "style=display:none";
+
+    if (ViewBag.Entra == 1)
+    {
+        varexpand = "collapse";
+        vardisplay = "";
+    }
+
+
+    var groupval = (Model.Count() > 0) ? @Model.ElementAt(0).NumEmpleado : 0;
+    var Evaluacion_id = (Model.Count() > 0) ? @Model.ElementAt(0).IdEvaluacion : 0;
+    var Numero_empleado = (Model.Count() > 0) ? @Model.ElementAt(0).NumEmpleado : 0;
+    var PeriodoId = (Model.Count() > 0) ? @Model.ElementAt(0).idperiodo : 0;
+
+
+
+    var valuePassedIn = this.ViewData.ContainsKey("GroupIDModel") ? this.ViewData["GroupIDModel"].ToString() : @groupval.ToString();
+
+    var charen = (ViewBag.EntraColap == 1) ? "1" : "0";
+    var varscrll = "scrll" + valuePassedIn;
+    indi = "Id_Elemento" + valuePassedIn;
+    loaddatadis = "loadfile" + valuePassedIn;
+
+
+    <input type="hidden" name="EvaluacionId" value="@ViewBag.EvaluacionId" />
+
+
+    <div class="container" id="@indi">
+        <input type="hidden" name="@varscrll" id="@varscrll" value="@charen" />
+        <div class="row">
+            <div class="col-md-1">
+                <b>#</b>
+            </div>
+            <div class="col-md-2" style="text-align:left">
+                <b>Periodo</b>
+            </div>
+            @if (ViewBag.IdTipoRevision != 1) //sera para calificar el periodo
+            {
+                <div class="col-md-2" style="text-align:center">
+                    <b>Calif Periodo</b>
+                </div>
+            }
+            @*else //solo retroalimentacion
+                {
+                    <div class="col-md-2" style="text-align:right">
+                        <b>Comentarios</b>
+                    </div>
+
+                }*@
+            @if (ViewBag.Compesacion != 0)
+            {
+                <div class="col-md-2" style="text-align:center">
+                    <b> Compensación</b>
+                </div>
+                <div class="col-md-2" style="text-align:center">
+                    <b>Bono</b>
+                </div>
+
+            }
+            @if (ViewBag.IdTipoRevision != 1)
+            {
+                <div class="col-md-2">
+                    <b>Evaluar</b>
+                </div>
+            }
+            else
+            {
+                <div class="col-md-2">
+                    <b>Feedback</b>
+                </div>
+            }
+        </div>
+        @*<div class="row" id="@loaddatadis">
+                <div class="col-md-12">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="30" height="30" />&nbsp;Loading...
+                </div>
+            </div>*@
+        @foreach (var item in Model)
+        {
+
+    <div class="row">
+        <div class="col-md-1">
+            <span> @Html.DisplayFor(modelItem => item.RowNum)</span>
+        </div>
+        <div class="col-md-2" style="text-align:left">
+            <span> @Html.DisplayFor(modelItem => item.vDescripcion)</span>
+        </div>
+        @if (item.IdTipoRevision != 1)
+        {
+            <div class="col-md-2" style="text-align:center">
+                <span> @Html.DisplayFor(modelItem => item.CalfPeriodo)</span>
+            </div>
+        }
+        @*else
+        {
+            <div class="col-md-2" style="text-align:right">
+                <span> @Html.DisplayFor(modelItem => item.ComentPeriodo)</span>
+            </div>
+        }*@
+        @if (item.Compensacion != 0)
+        {
+            <div class="col-md-2" style="text-align:center">
+                <span> @Html.DisplayFor(modelItem => item.Compensacion)</span>
+            </div>
+            <div class="col-md-2" style="text-align:center">
+                <span> @Html.DisplayFor(modelItem => item.Bono)</span>
+            </div>
+        }
+        @if (item.Estatus == 10 || item.Estatus == 9) // se bloquea si esta abierto y cerrado en periodo
+        {
+            if (item.IdTipoRevision != 1)
+            {
+                <div class="col-md-2">
+                    @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Evaluar", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link disabled", data_toggle = "tooltip", title = "Evaluar", style = "background: grey;" })
+                </div>
+            }
+            else
+            {
+                <div class="col-md-2">
+                    @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i>Feedback", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link disabled", data_toggle = "tooltip", title = "Feedback", style = "background: grey;" })
+                </div>
+            }
+
+        }
+        @if (item.Estatus == 11 || item.Estatus == 4) // Se abre siiii ya esta como  pendiente justificado o bien calificado por jefe peticion de CH para que lo vea el jefe cuando termine de finalizar periodo
+        {
+            if (item.IdTipoRevision != 1)
+            {
+                if (item.Estatus == 4)
+                {
+                    <div class="col-md-2">
+                        @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Evaluar", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link disabled", data_toggle = "tooltip", title = "Evaluar" })
+                    </div>
+                }
+                else
+                {
+                    if (ViewBag.TipoEval == "COMPETENCIAS") //abrimos pantalla para trimestral con competencias 
+                    {
+                        <div class="col-md-2">
+                            @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Evaluar", "_ObtenerColaboradoresCompetencias_tri", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link", data_toggle = "tooltip", title = "Evaluar" })
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-2">
+                            @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Evaluar", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link", data_toggle = "tooltip", title = "Evaluar" })
+                        </div>
+                    }
+                }
+            }
+            else
+            {
+                if (ViewBag.EstatusObj != 4)
+                {
+
+                    @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Feedback", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link", data_toggle = "tooltip", title = "Feedback" })
+                }
+                else
+                {
+                    @Html.NoEncodeActionLink("<i class='glyphicon glyphicon-check'></i> Feedback", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn btn-primary modal-link disabled", data_toggle = "tooltip", title = "Feedback" })
+
+                }
+
+            }
+
+        }
+        @*@if (item.Estatus == 4) // se mostrara
+        {
+
+            <div class="col-md-2">
+                @Html.NoEncodeActionLink("Ver <i class='fa fa-eye'></i>", "_ObtenerColaboradores", "Objetivos", routeValues: new { Tipo = item.Tipo, EvaluacionId = item.IdEvaluacion, NumEmpleado = item.NumEmpleado, IdPeriodo = item.idperiodo, ValBandera = 1, PromedioComp = 0 }, htmlAttributes: new { @class = "btn blue modal-link", data_toggle = "tooltip", title = "Evaluar" })
+            </div>
+
+        }*@
+
+    </div>
+
+
+        }
+
+
+    </div>
+}

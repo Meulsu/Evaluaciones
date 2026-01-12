@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<div class="page-content">
+
+
+
+
+    <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-full">
+            <div class="modal-content">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="portlet light portlet-fit portlet-form bordered">
+
+        <div class="portlet-title">
+            <div class="caption">
+                @*<i class="icon-cloud-upload  font-blue-dark"></i>*@
+                <span class="caption-subject font-blue-dark sbold uppercase">PAGINA INICIAL</span>
+            </div>
+
+        </div>
+        <div class="portlet-body">
+            <center>
+                @Html.Raw(TempData["Error"])
+            </center>
+        </div>
+    </div>
+</div>
+
+
+

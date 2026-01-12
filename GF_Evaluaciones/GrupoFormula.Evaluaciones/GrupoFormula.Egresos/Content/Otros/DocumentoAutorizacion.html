@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+<!--<script type="text/javascript" src="./javascript.js"></script>-->
+
+<html>
+
+<body style="width: 650px;margin: 10px 40px;">
+    <div id="Body"></div>
+
+ 
+
+    
+    
+
+</body>
+</html>
+
+<!--<script language="javascript">setTimeout("self.close();", 7000)</script>-->
+
+<script language=javascript>
+    function closer() {
+       
+        var ventana = window.self;
+        ventana.opener = window.self;
+        ventana.close();
+    }
+</script>
+
+<script type="text/javascript">
+   // var path = "http://localhost:54419/";
+      var path = "http://pac2.grupoformula.com.mx/";
+    
+    $(document).ready(function () {
+
+        //debugger;
+
+        // var rutaUrl = '<%= ConfigurationManager.AppSettings["EventoAutorizador"].ToString() %>';
+        // var rutaUrl = ViewBag.RutaAutorizador;
+        // alert(rutaUrl); 
+		//alert($('#urlObjeto').val());
+
+        var i = obtenerParametroPorNombre('i');
+        var t = obtenerParametroPorNombre('t');
+        var ac = obtenerParametroPorNombre('ac');
+        var v = obtenerParametroPorNombre('v');
+       
+		
+        var paramAutorizacion = new Object();
+        paramAutorizacion.i = i;
+        paramAutorizacion.t = t;
+        paramAutorizacion.ac = ac;
+        paramAutorizacion.v = v;
+      
+
+        if (ac == 1) {
+            $.ajax({
+                url: path+"Compras/EnvioCorreo/Autorizar",
+				type: 'POST',
+                data: parametrosAutorizacion = paramAutorizacion,
+				async: true,
+                success: function (data)
+                {
+                   
+                    validandoDoc = JSON.parse(data);
+					//(debugger;
+					//alert('exito');
+                  
+                    if (validandoDoc[0].Cuenta == 1) {
+                        $('#Body').html(validandoDoc[0].Body);
+
+                        //   window.location.href = path + 'Content/Otros/Aceptado/index.html'
+                    }
+                    else {
+
+                        window.location.href = path ;
+                    }
+					
+				},
+				error: function (data)
+				{
+					
+					//alert('error');
+					cerrarWindow();
+
+                    //$("#lblMensaje").val(data);
+				}
+            });
+			
+			
+        }
+        else if (ac == 2) {
+            $.ajax({
+                url: path +"Compras/EnvioCorreo/RechazarFactura",
+                type: 'POST',
+                data: parametrosAutorizacion = paramAutorizacion,
+                async: true,
+                success: function (data) {
+                    
+                    //alert('exito');
+                    validandoDoc = JSON.parse(data);
+
+                    $('#Body').html(validandoDoc[0].Body);
+                  //  window.location.href = path + 'Content/Otros/Rechazado/index.html'
+                },
+                error: function (data) {
+                  
+                    //alert('error');
+                    cerrarWindow();
+
+                    //$("#lblMensaje").val(data);
+                }
+            });
+
+            
+        }
+
+
+        //var proveedor = $("#hdnProveedor").val();
+        //var monto = $("#hdnMonto").val();
+        //var fecha = $("#hdnFecha").val();
+        //var uuid = $("#hdnUUID").val();
+        //var factura = $("#hdnIdFactura").val();
+        //var documento = $("#hdnDocumento").val();
+
+        //window.close();
+        //setTimeout("self.close();", 1000);
+    });
+
+    function obtenerParametroPorNombre(name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            resultado = regex.exec(url);
+        if (!resultado) return null;
+        if (!resultado[2]) return '';
+        return decodeURIComponent(resultado[2].replace(/\+/g, " "));
+    }
+
+    function cerrarWindow() {
+        window.open('', '_parent', '');
+        window.close();
+    }
+	
+    //$(window).bind('beforeunload', function () {
+    //    debugger;
+    //    return false;
+    //});
+
+
+   
+
+    function Salir() {
+        var x = confirm('Está seguro de querer salir?:');
+        if (x) window.close();
+    }
+</script>
+
+<!--<script language="javascript">
+</script>-->

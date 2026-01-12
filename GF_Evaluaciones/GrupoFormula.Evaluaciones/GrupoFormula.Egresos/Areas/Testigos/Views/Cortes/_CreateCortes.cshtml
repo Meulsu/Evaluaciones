@@ -1,0 +1,336 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Testigos.Areas.Testigos.Models.CortesUIModel
+
+<link href="~/Content/Polanco/Pages/Plugins/bootstrap-datetimepicker/css/daterangepicker.min.css" rel="stylesheet" />
+<link href="~/Content/Polanco/Global/Plugins/bootstrap-colorpicker/css/colorpicker.css" rel="stylesheet" />
+<link href="~/Content/Polanco/Global/Plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css" rel="stylesheet" />
+<link href="~/Content/Polanco/Global/Plugins/bootstrap-markdown/css/bootstrap-markdown.min.css" rel="stylesheet" />
+<link href="~/Content/Polanco/Global/Plugins/jquery-minicolors/jquery.minicolors.css" rel="stylesheet" />
+
+<link href="~/Content/Polanco/Global/Plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" />
+<link href="~/Scripts/Polanco/Global/Plugins/bootstrap-timepicker/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+<link href="~/Content/Polanco/Pages/Plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.css" rel="stylesheet" />
+<link href="~/Scripts/Polanco/Global/Plugins/clockface/css/clockface.css" rel="stylesheet" />
+
+@*<script src="~/Content/Polanco/Global/Plugins/moment.min.js"></script>*@
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+
+
+        UpdateProjectDiv(data.view);
+        alert("Se agregó correctamente");
+        $('#stack2').modal('hide');
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+
+</script>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Cortes </h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    <input type="hidden" id="hdIdBussUnit" name="hdIdBussUnit" value="@ViewBag.idUnidad" />
+    <input type="hidden" id="hdIdRadio" name="hdIdRadio" value="@ViewBag.idEmisora" />
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        @*<div id="alertErrores" class="alert alert-danger display-hide">
+            <button class="close" data-close="alert"></button><input id="txtMensajeError" type="text" name="txtMensajeError" class="alert-danger" style="border:hidden; width:97%" />.
+        </div>*@
+        <div id="alertDatosValidos" class="alert alert-success display-hide">
+            <button class="close" data-close="alert"></button><input id="txtMensajeExito" type="text" name="txtMensajeExito" class="alert-success" style="border:hidden; width:97%" />.
+        </div>
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-2">
+                        Descripción <span id="spndescripcion" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { id = "Texto", @class = "form-control", autofocus = "autofocus" } })
+                        <input id="txtMensajeDescripcion" hidden type="text" name="txtMensajeDescripcion" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="row">
+                    <label class="control-label col-md-4">
+                        Hora Inicio <span id="spnHorainicio" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <div class="input-group input-group-sm">
+                            <input id="HoraInicio" type="text" value="@ViewBag.StartTime" class="form-control timepicker timepicker-default" />
+                            <span class="input-group-btn">
+                                <button id="btnHoraInicio" class="btn default" type="button">
+                                    <i class="fa fa-clock-o"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Hora Fin <span id="spnHorarioFin" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <div id="divHoraInicio" class="input-group input-group-sm">
+                            <input id="HoraFin" value="@ViewBag.EndTime" type="text" class="form-control timepicker-default" />
+                            <span class="input-group-btn">
+                                <button id="btnHoraFin" class="btn default" type="button">
+                                    <i class="fa fa-clock-o"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Fecha <span id="spnFecha" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <div class="input-group input-daterange">
+                            <i class="fa"></i>
+                            <input type="text" class="form-control" id="FecIni" value="@ViewBag.FecIni">
+                            <span class="input-group-btn">
+                                <button id="btnHoraFin" class="btn default" type="button">
+                                    <i class="fa fa-calendar"></i>
+                                </button>
+                            </span>
+                        </div>
+                        <input id="txtMensajeHora" hidden type="text" name="txtMensajeHora" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="button" class="btn green" data-dismiss="modal">Cancelar</button>
+            <a onclick='Guardar()' class="btn green" data-style="zoom-in" data-loading>
+                <span class="ladda-label">
+                    <i></i>&nbsp;&nbsp;Guardar
+                </span>
+
+            </a>
+            &nbsp;&nbsp;
+            @*<a onclick='Limpiar_Filtros()' class="btn blue" data-style="zoom-in" data-loading>
+                    <span class="ladda-label">
+                        <i></i>&nbsp;&nbsp;Limpiar Filtros
+                    </span>
+                </a>*@
+        </div>
+    </div>
+}
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "en"
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+</script>
+
+<script type="text/javascript">
+
+    function Guardar() {
+
+        var transicion = true;
+
+        if ($("#Texto").val() == '') {
+            $("#txtMensajeDescripcion").val('Escriba una descripción.');
+            $('#txtMensajeDescripcion').show(500);
+            $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+            ModoErrorSucess("Descripcion", true);
+
+            transicion = false;
+        }
+        else {
+
+            ModoErrorSucess("Descripcion", false);
+        }
+
+        //if ($("#HoraInicio").val() == '') {
+        //    $("#txtMensajeError").val('Selecciona un valor.');
+        //    $('#alertErrores').show(500);
+        //    $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+        //    ModoErrorSucess("HoraInicio", true);
+
+        //    transicion = false;
+        //}
+        //else {
+
+        //    ModoErrorSucess("HoraInicio", false);
+        //}
+
+        //if ($("#HoraFin").val() == '') {
+        //    $("#txtMensajeError").val('Selecciona un valor.');
+        //    $('#alertErrores').show(500);
+        //    $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+        //    ModoErrorSucess("HoraFin", true);
+
+        //    transicion = false;
+        //}
+        //else {
+
+        //    ModoErrorSucess("HoraFin", false);
+        //}
+
+        if ($("#FecIni").val() == '') {
+            $("#txtMensajeHora").val('Seleccione una fecha.');
+            $('#txtMensajeHora').show(500);
+            $('html, body, .modbal').animate({ scrollTop: 0 }, 500);
+            ModoErrorSucess("Fecha", true);
+
+            transicion = false;
+        }
+        else {
+
+            ModoErrorSucess("Fecha", false);
+        }
+
+    if (transicion == true) {
+
+
+        var Id_RadioP = $("#hdIdRadio").val();
+        var Id_UnidadP = $("#hdIdBussUnit").val();
+        var DescripcionP = $("#Texto").val();
+        var FechainiP = $("#FecIni").val();
+        var HoraIniP = $("#HoraInicio").val();
+        var HoraFinP = $("#HoraFin").val();
+
+             $.ajax({
+                type: "POST",
+                 url: '@Url.Action("AgregarCortes", "Cortes")?Id_Unidad=' + Id_UnidadP + ' &IdRadio=' + Id_RadioP + '&Descripcion=' + DescripcionP + '&Fecha=' + FechainiP + '&HoraIni=' + HoraIniP + '&HoraFin=' + HoraFinP,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                    SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+    }
+    function ModoErrorSucess(grupo, conError) {
+        switch (grupo) {
+            case "Descripcion":
+                if (conError == true) {
+                    $("#spndescripcion").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spndescripcion").addClass('display-hide');
+                    $('#txtMensajeDescripcion').hide(500);
+                }
+                break;
+
+            //case "HoraInicio":
+            //    if (conError == true) {
+            //        $("#spnHorainicio").removeClass('display-hide');
+
+            //    }
+            //    else {
+            //        $("#spnHorainicio").addClass('display-hide');
+            //        $('#alertErrores').hide(500);
+            //    }
+            //    break;
+
+            //case "HoraFin":
+            //    if (conError == true) {
+            //        $("#spnHorarioFin").removeClass('display-hide');
+
+            //    }
+            //    else {
+            //        $("#spnHorarioFin").addClass('display-hide');
+            //        $('#alertErrores').hide(500);
+            //    }
+            //    break;
+
+            case "Fecha":
+                if (conError == true) {
+                    $("#spnFecha").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spnFecha").addClass('display-hide');
+                    $('#txtMensajeHora').hide(500);
+                }
+                break;
+        }
+    }
+    function Limpiar_Filtros() {
+        document.getElementById("Texto").value = "";
+    }
+</script>
+
+
+
+@*<script src="~/Scripts/Polanco/Global/Plugins/bootstrap-daterangepicker/daterangepicker.min.js"></script>*@
+
+<script src="~/Content/Polanco/Global/Plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.js"></script>
+<script src="~/Content/Polanco/Global/Plugins/jquery-minicolors/jquery.minicolors.min.js"></script>
+<script src="~/assets/global/plugins/jquery-validation/js/jquery.validate.min.js"></script>
+
+
+<script src="~/Content/Polanco/Global/Plugins/bootstrap-daterangepicker/daterangepicker.min.js"></script>
+<script src="~/Content/Polanco/Global/Plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+<script src="~/Scripts/Polanco/Global/Plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js"></script>
+<script src="~/Content/Polanco/Pages/Plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js"></script>
+<script src="~/Scripts/Polanco/Global/Plugins/clockface/js/clockface.js"></script>
+
+<script src="~/assets/pages/scripts/components-color-pickers.min.js"></script>
+
+<script src="~/Scripts/Polanco/pages/scripts/components-date-time-pickers.min.js"></script>
+<script src="~/Scripts/Polanco/pages/scripts/table-datatablesSub-custom.min.js"></script>
+
+<script src="~/Scripts/Polanco/pages/scripts/form-validationprogrms.min.js"></script>

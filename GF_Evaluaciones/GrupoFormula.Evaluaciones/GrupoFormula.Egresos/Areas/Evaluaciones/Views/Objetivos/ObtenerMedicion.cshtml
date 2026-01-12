@@ -1,0 +1,479 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model  GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionDetalleUIModel
+
+@{
+    ViewBag.Title = "ObtenerMedicion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="page-content">
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "ObtenerMedicion", "Objetivos")
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <span>Medición</span>
+            </li>
+        </ul>
+        <div class="page-toolbar">
+
+        </div>
+
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" style="width:85% !important">
+                <div id="Contentmodal1" class="modal-content">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="stack2" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" style="width:75% !important">
+                <div class="modal-content" id="Contentmodalprog">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-two" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content" id="Contentmodalgpr2">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="50" height="50" />&nbsp;Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet light bordered">
+
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-pencil-square-o font-blue-dark"></i>
+                <span class="caption-subject font-blue-dark sbold uppercase">Medición</span>
+            </div>
+        </div>
+
+        <div class="modal container bs-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <!-- /.modal-content --><div class="modal-content" id='myModalContent'></div>
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+
+        <div class="portlet-body">
+
+            <div class="portlet box green">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>Filtros
+                    </div>
+                    <div class="tools">
+                        <a href="javascript:;" class="collapse"> </a>
+                    </div>
+                </div>
+                <div class="portlet-body form" id="Block">
+                    <!-- BEGIN FORM-->
+
+                    <form action="#" class="form-horizontal form-bordered">
+                        <input type="hidden" name="hdMostrar" id="hdMostrar" value="@ViewBag.Mostrar" />
+                        <div class="form-horizontal">
+                            @Html.AntiForgeryToken()
+
+                            @*<div id="alertErrores" class="alert alert-danger display-hide">
+                                    <button class="close" data-close="alert"></button><input id="txtMensajeError" type="text" name="txtMensajeError" class="alert-danger" style="border:hidden; width:97%" />.
+                                </div>*@
+                            <div id="alertDatosValidos" class="alert alert-success display-hide">
+                                <button class="close" data-close="alert"></button><input id="txtMensajeExito" type="text" name="txtMensajeExito" class="alert-success" style="border:hidden; width:97%" />.
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="ibox float-e-margins">
+                                        <div id="inner" class="ibox-content">
+
+                                            <div id="fullCall"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NumeroEmpleado, "Numero Empleado", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.EditorFor(model => model.NumeroEmpleado, new { htmlAttributes = new { @class = "form-control" } })
+                                        <input id="txtNumeroEmpleado" hidden type="text" name="txtNumeroEmpelado" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NombreEmpleado, "Nombre", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.EditorFor(model => model.NombreEmpleado, new { htmlAttributes = new { @class = "form-control" } })
+                                        <input id="txtNombre" hidden type="text" name="txtNombre" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Evaluación <span id="spnEvaluacion" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Evaluacion", (IEnumerable<SelectListItem>)ViewBag.Evaluaciones, "Seleccionar...", new { id = "EvaluacionId", @class = "form-control", onchange = "LlenarEvaluador1(this.value);LlenarEvaluador2(this.value)" })
+                                        <input id="txtEvaluacion" hidden type="text" name="txtEvaluacion" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Evaluador 1 <span id="spnEval1" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("iEval1", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { id = "iEval1", @class = "form-control" })
+                                        <input id="txtEval1" hidden type="text" name="txtEval1" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Evaluador 2 <span id="spnEval2" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("iEval2", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { id = "iEval2", @class = "form-control" })
+                                        <input id="txtEval2" hidden type="text" name="txtEval2" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-offset-5 col-md-6">
+                                    <a onclick='BuscaAJAX()' class="btn blue-chambray mt-ladda-btn ladda-button btn-circle" data-style="zoom-in" data-loading>
+                                        <span class="ladda-label">
+                                            <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar
+                                        </span>
+                                        <span class="ladda-spinner"></span>
+                                        <div class="ladda-progress" style="width: 0px;"></div>
+                                    </a>
+
+                                </div>
+
+                                @*<div class="col-md-offset-5 col-md-6">
+
+                                        <input class="btn green alignright" onclick='BuscaAJAX()' value="Buscar" />&nbsp;&nbsp;
+                                        <input class="btn blue alignright" onclick="Limpiar_Filtros()" value="Limpiar Filtros" />
+
+                                    </div>*@
+
+                                @*@Html.NoEncodeActionLink("Agregar Objetivos <i class='fa fa-plus'></i>", "Agregar Objetivos", "_Create", "Objetivos", htmlAttributes: new { @class = "btn green modal-link", @id = "Submit" })*@
+
+                                @*@if (Model.Boton == "1")
+                                    {
+
+                                        <a onclick='BuscaAJAX()' class="btn green" data-style="zoom-in" data-loading>
+                                            <span class="ladda-label">
+                                                <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar Objetivos
+                                            </span>
+                                        </a>
+
+                                        <a onclick='Calificar()' class="btn green" data-style="zoom-in" data-loading>
+                                            <span class="ladda-label">
+                                                <i class="icon-magnifier"></i>&nbsp;&nbsp;Calificar Colaboradores
+                                            </span>
+                                        </a>
+                                    }*@
+                                @*@if (Model.Boton == "2")
+                                    {
+
+                                        <a onclick='BuscaAJAX()' class="btn green" data-style="zoom-in" data-loading>
+                                            <span class="ladda-label">
+                                                <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar Objetivos
+                                            </span>
+                                        </a>
+
+                                    }*@
+
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- END FORM-->
+                </div>
+            </div>
+
+            <div id="loader" class=" aletr" style="display:none">
+                <img src="~/Images/Polanco/ajax-loader.gif" class="inner" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+
+            <div id="inner" class="ibox-content">
+
+                <div id="fullCalModal"></div>
+
+            </div>
+
+
+            <script type="text/javascript">
+
+                $('body').on('click', '.modal-catpro', function (e) {
+                    e.preventDefault();
+                    $(this).attr('data-target', '#stack2');
+                    $(this).attr('data-toggle', 'modal');
+                });
+
+
+                $('#stack2').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalprog").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+                $('#CancelModalCatalog').on('click', function () {
+
+                    return false;
+                });
+
+
+                $('body').on('click', '.modal-link', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-container');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-container').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-container').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodal1").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+                $('#CancelModal').on('click', function () {
+
+                    return false;
+                });
+                $('body').on('click', '.modal-image', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-two');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-two').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-two').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalgpr2").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+            </script>
+
+        </div>
+
+    </div>
+    @*<div class="table-toolbar">
+            <div class="row">
+                <div class="col-md-6 left">
+                    <div class="btn-group">
+                        @Html.NoEncodeActionLink("Capturar Objetivos <i class='fa fa-plus'></i>", "Capturar Objetivos", "_Create", "Objetivos", routeValues: new { EvaluacionId = Model.EvaluacionId, NumEmpleado = Model.NumeroEmpleado }, htmlAttributes: new { id="btnAgregar", @class = "btn green modal-link" })
+                    </div>&nbsp;&nbsp;&nbsp;
+                    <div class="btn-group">
+                        <button type="button" class="btn green" id="Finalizar">Finalizar <i class='glyphicon glyphicon-ok'></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </div>*@
+
+    <div class="portlet-body" id="replacetarget">
+
+    </div>
+
+</div>
+<script type="text/javascript">
+
+    function LlenarEvaluador1(val) {
+
+        var loading = "../../../Content/Otros/img/SpinnerRadioFormula.gif";
+        $("#Block").block({
+            overlayCSS: { backgroundColor: '#FFFFFF' },
+            message: "<img id='theImg' src='" + loading + "' width='50px' height='63px' />",
+            css: {
+                width: '350px',
+                top: '10px',
+                left: '',
+                right: '10px',
+                border: 'none',
+                padding: '5px',
+                backgroundColor: '#FFFFFF',
+                '-webkit-border-radius': '10px',
+                '-moz-border-radius': '10px',
+                opacity: .6,
+                color: '#fff'
+            }
+        });
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaEvaluador1", "Objetivos")",
+                dataType: 'json',
+                //jsonpCallback: 'callback',
+                data: { EvaluacionId: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var Eval1 = $("#iEval1");
+                        Eval1.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            Eval1.append(p);
+                        });
+                        $("#Block").unblock();
+                        $('#fullCall').hide();
+                        //$(Eval1).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                        //document.getElementById("iEval1").value = '0'
+
+                    });
+                },
+                error: function (result) {
+                    alert(result);
+                }
+            });
+    }
+
+    function LlenarEvaluador2(val) {
+        var loading = "../../../Content/Otros/img/SpinnerRadioFormula.gif";
+        $("#Block").block({
+            overlayCSS: { backgroundColor: '#FFFFFF' },
+            message: "<img id='theImg' src='" + loading + "' width='50px' height='63px' />",
+            css: {
+                width: '350px',
+                top: '10px',
+                left: '',
+                right: '10px',
+                border: 'none',
+                padding: '5px',
+                backgroundColor: '#FFFFFF',
+                '-webkit-border-radius': '10px',
+                '-moz-border-radius': '10px',
+                opacity: .6,
+                color: '#fff'
+            }
+        });
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaEvaluador2", "Objetivos")",
+                dataType: 'json',
+                //jsonpCallback: 'callback',
+                data: { EvaluacionId: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var Eval2 = $("#iEval2");
+                        Eval2.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            Eval2.append(p);
+                        });
+                        $("#Block").unblock();
+                        $('#fullCall').hide();
+                        //$(Eval2).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                        //document.getElementById("iEval1").value = '0'
+
+                    });
+                },
+                error: function (result) {
+                    alert(result);
+                }
+            });
+    }
+
+</script>
+
+
+<script type="text/javascript">
+    function BuscaAJAX() {
+
+        var transicion = true;
+        if ($("#EvaluacionId").val() == '') {
+            toastr.warning("Seleccione un Tipo de Evaluación", "Aviso");
+            transicion = false;
+        }
+
+        //if ($("#Eval2").val() == '') {
+
+        //    if ($("#Eval1").val() == '') {
+        //        toastr.warning("Seleccione un Evaluador", "Aviso");
+        //        transicion = false;
+        //    }
+
+        //}
+
+        if (transicion == true) {
+
+            //var NumEmpleadoP;
+            //var Eval1P = $("#Eval1").val();
+            //var Eval2P = $("#Eval2").val();
+
+            var EvaluacionIdP = $("#EvaluacionId").val();
+
+            //if (Eval1P != "") {
+            //    NumEmpleadoP = Eval1P;
+            //}
+            //if (Eval2P != "") {
+            //    NumEmpleadoP = Eval2P;
+            //}
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_ListMedicion", "Objetivos")",
+                contentType: "html",
+                data: { EvaluacionId: EvaluacionIdP},
+                success: function (data) {
+
+                    $('#replacetarget').html(data);
+                },
+                failure: function (errMsg) {
+                    alert("No hay datos");
+                }
+            });
+        }
+    }
+</script>
+
+
+

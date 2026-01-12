@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="fdbb5557-115d-4351-a012-6f5fdf5c84c1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:58426/Configuracion.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Configuracion.disco" MetadataType="Disco" ID="f3c1c11d-8511-4cef-a18c-72bf88070439" SourceId="1" SourceUrl="http://localhost:58426/Configuracion.svc?disco" />
+    <MetadataFile FileName="Configuracion.wsdl" MetadataType="Wsdl" ID="c105682d-1e93-49d8-87aa-90a0e10599aa" SourceId="1" SourceUrl="http://localhost:58426/Configuracion.svc?wsdl" />
+    <MetadataFile FileName="Configuracion.xsd" MetadataType="Schema" ID="32630e77-09a9-469b-8c97-8973869bdbbd" SourceId="1" SourceUrl="http://localhost:58426/Configuracion.svc?xsd=xsd0" />
+    <MetadataFile FileName="Configuracion1.xsd" MetadataType="Schema" ID="c61bb3a6-446b-4a39-997f-ce969f877226" SourceId="1" SourceUrl="http://localhost:58426/Configuracion.svc?xsd=xsd2" />
+    <MetadataFile FileName="Configuracion2.xsd" MetadataType="Schema" ID="8a1b2d16-a298-4eb3-9977-38485308163f" SourceId="1" SourceUrl="http://localhost:58426/Configuracion.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

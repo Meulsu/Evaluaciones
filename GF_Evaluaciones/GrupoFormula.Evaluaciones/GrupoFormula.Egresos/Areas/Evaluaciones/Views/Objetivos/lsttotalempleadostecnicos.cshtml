@@ -1,0 +1,121 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ListotalEmpleadoConcTecnico>
+
+
+<input type="hidden" id="hdNumEmpleado" name="hdNumEmpleado" value="@ViewBag.NumJefe" />
+<input type="hidden" id="hdClavePuesto" name="hdClavePuesto" value="@ViewBag.ClavePuesto" />
+
+
+<table id="tabla_conoctecnicos" class="table table-bordered">
+
+    <thead class="" style="background-color: #f0f0f0;">
+        <tr>
+            <th scope="col">Competencias</th>
+            <th scope="col">Habilidad</th>
+            <th scope="col">Nivel de criticidad</th>
+            <th scope="col">Puesto afectado</th>
+            <th scope="col" class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td class="zoom-80">@item.Competencia.ToUpper()</td>
+                    <td class="zoom-80">@item.Habilidad.ToUpper()</td>
+                    <td class="zoom-80">@item.NivelUrgencia.ToUpper()</td>
+                    <td class="zoom-80">@item.Puestos.ToUpper()</td>
+                    <td class="text-center">
+                        @if (@item.Autorizado == 0)
+                        {
+                            <img width="28" height="28" src="https://img.icons8.com/pulsar-line/48/checked.png" onclick="VerDetallePuestos('@item.IdConocimientos', '@item.ClavePuesto', '@item.Puestos');" />
+                        }
+                        else if (item.Autorizado == 1)
+                        {
+                            <img width="28" height="28" src="https://img.icons8.com/pulsar-color/48/checked.png" />
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8"><center>No hay información para cargar</center></td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
+<br />
+<div id="modal-container_Detalle" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg">
+        <div id="divDetallePuesto" class="modal-content">
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+        $('#tabla_conoctecnicos').DataTable({
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json',
+            },
+        });
+
+    });
+
+    function VerDetallePuestos(IdConocmientoTecnico,ClavePuesto,Puesto) {
+
+        $.ajax({
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            url: "@Url.Action("VerDetallePuestos", "Objetivos")",
+            data: { IdConocmientoTecnico: IdConocmientoTecnico, ClavePuesto: ClavePuesto, Puesto: Puesto},
+        success: function (data) {
+            $('#divDetallePuesto').html(data);
+            $('#modal-container_Detalle').modal('show');
+        },
+        failure: function (response) {
+            console.log("error");
+        }
+    });
+    }
+
+    function FncBorrarInfo_a(IdConocmientoTecnico, NumEmpleadoAlta) {
+        var ClavePuestovar = $("#hdClavePuesto").val();
+        var NumEmpleadovar = $("#hdNumEmpleado").val();
+        alert('entro');
+        Swal.fire({
+            title: '¿Deseas borrar el conocimiento técnico?',
+            showCancelButton: true,
+            confirmButtonText: 'Aceptar',
+            cancelButtonText: 'Cancelar',
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    type: 'GET',
+                    contentType: 'application/json; charset=utf-8',
+                    url: "@Url.Action("DeleteConocimientoTecnico", "Objetivos")",
+                    data: { IdConocmientoTecnico: IdConocmientoTecnico, NumEmpleadoAlta: NumEmpleadoAlta },
+                    success: function () {
+                        ListaTabla_a(1, ClavePuestovar, NumEmpleadovar);
+                    },
+                    failure: function (response) {
+                        console.log("error");
+                    }
+                });
+            }
+        });
+    }
+
+   
+
+</script>

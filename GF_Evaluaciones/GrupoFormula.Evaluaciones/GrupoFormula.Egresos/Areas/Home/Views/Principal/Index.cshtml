@@ -1,0 +1,170 @@
+﻿@using System.Web.Optimization
+@using GrupoFormula.Polanco.CultureResources
+@{ var grid = new WebGrid(Model, canPage: false, selectionFieldName: "selectedRow", ajaxUpdateContainerId: "gridContent", canSort: false); }
+
+@{string NombreAutenticado = ((GrupoFormula.Testigos.Areas.Testigos.Models.UsuarioRolesFiltros)(@ViewData["DatosUsuario"])).Nombre;}
+
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // var idioma = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.ToLowerInvariant();
+}
+
+<div class="page-content responsive">
+    <input type="hidden" name="hdUsuario" id="hdUsuario" value="@ViewBag.Usuario" />
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            @*<li>
+                    <a href="index">@Recursos.Inicio</a>
+                    <i class="fa fa-circle"></i>
+                </li>*@
+            <li>
+                <span>@Recursos.Principal</span>
+            </li>
+        </ul>
+        <div class="page-toolbar">
+            @*<div id="dashboard-report-range" class="pull-right tooltips btn btn-sm" data-container="body" data-placement="bottom" data-original-title="Change dashboard date range">
+                    <i class="icon-calendar"></i>&nbsp;
+                    <span class="thin uppercase hidden-xs"></span>&nbsp;
+                    <i class="fa fa-angle-down"></i>
+                </div>*@
+        </div>
+    </div>
+
+    @*<h1 class="page-title">
+            @Recursos.PaginaPrincipal
+            <small> @Recursos.PaginaPredeterminada </small>
+            @*<small>Pagina Predeterminada</small>
+        </h1>*@
+    <br /><br />
+
+
+    <div class="container">
+        @*<p>
+                <img src="http://172.16.0.70/PortalCompras/Content/Otros/img/LogoPac2Azul.png" />
+            </p>*@
+
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    @*<div  id="static2" class="modal fade"   tabindex="-1" data-backdrop="static" data-keyboard="false" data-attention-animation="false">
+                <div class="modal-dialog modal-lg"  >
+                    <div class="modal-content" id="Contentmodalco"  >
+                      <div class="modal-header" style="padding: 9px 15px;
+                                    border-bottom: 1px solid #eee;
+                                    background-color:steelblue;
+                                    color:white;
+                                    -webkit-border-top-left-radius: 3px;
+                                    -webkit-border-top-right-radius: 3px;
+                                    -moz-border-radius-topleft: 3px;
+                                    -moz-border-radius-topright: 3px;
+                                    border-top-left-radius: 3px;
+                                    border-top-right-radius: 3px;">
+                          <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+                          <h4 class="modal-title">Documentos Pendientes por Finalizar   </h4>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="scroller" style="height:500px" data-always-visible="1" data-rail-visible1="1">
+                                @grid.GetHtml(tableStyle: "table table-striped table-bordered table-hover dataTables-Partidas",
+                htmlAttributes: new { id = "ListaIncidencias" },
+
+                columns: grid.Columns(
+
+                    grid.Column("Autor", "Autor"),
+                    grid.Column("TIPO", "TIPO"),
+                    grid.Column("FOLIO", "FOLIO"),
+                    grid.Column("FECHA", "FECHA"),
+                     grid.Column("CardName", "PROVEEDOR")
+        )
+
+        )
+
+                            </div>
+
+                            </div>
+                        <div class="modal-footer">
+
+                            <button type="button" data-dismiss="modal" class="btn green">Continuar</button>
+                        </div>
+                    </div>
+                    </div>
+                </div>*@
+
+
+</div>
+
+@if (Model.Count > 0)
+{
+
+}
+
+
+
+<style>
+    p img {
+        margin-left: -50px;
+        max-width: 80%;
+        margin: auto;
+        display: block;
+        margin-top: 100px;
+    }
+</style>
+
+<script type="text/javascript">
+    a = 0; App.getViewPort().width < App.getResponsiveBreakpoint("md") ? $(".page-header").hasClass("page-header-fixed-mobile") && (a = $(".page-header").outerHeight(!0)) : $("body").hasClass("page-header-menu-fixed") ? a = $(".page-header-menu").outerHeight(!0) : $("body").hasClass("page-header-top-fixed") ? a = $(".page-header-top").outerHeight(!0) : $(".page-header").hasClass("navbar-fixed-top") ? a = $(".page-header").outerHeight(!0) : $("body").hasClass("page-header-fixed") && (a = 64);
+
+
+    var table = $('#ListaIncidencias').dataTable({
+        language: {
+            aria: {
+                sortAscending: ": activate to sort column ascending",
+                sortDescending: ": activate to sort column descending"
+            }, emptyTable: "No data available in table"
+            , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+            , infoEmpty: "No entries found"
+            , infoFiltered: "(filtered1 from _MAX_ total entries)"
+            , lengthMenu: "_MENU_ entries"
+            , search: "Busqueda:"
+            , zeroRecords: "No matching records found"
+        }, fixedHeader: { header: !0, headerOffset: a },
+        buttons: [
+            { extend: "copy", className: "btn dark btn-outline" }
+            //    , { extend: "pdf", className: "btn green btn-outline" }
+            , { extend: "excel", className: "btn dark btn-outline", title: 'ExcelAnticipo' }
+        ]
+        ///   , responsive: !0
+        , colReorder: {
+            reorderCallback: function () { console.log("callback") }
+        }
+        , order: [[0, "asc"]]
+        , lengthMenu: [[5, 10, 15, 20, -1]
+            , [5, 10, 15, 20, "All"]]
+        , pageLength: 5
+        , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+    });
+</script>
+<script>
+    $(document).ready(function () {
+
+        if ($("#hdUsuario").val() == 490 || $("#hdUsuario").val() == 1191)//Sera Camila y Guillermo
+        {
+            window.location.href = '@Url.Action("Index", "Objetivos",new { Area = "Evaluaciones" })?Boton=' + 2;
+        }
+        else {
+            window.location.href = '@Url.Action("Index", "Objetivos",new { Area = "Evaluaciones" })?Boton=' + 1;
+        }
+
+    });
+
+</script>

@@ -1,0 +1,319 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model  GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionUIModel
+@{
+    ViewBag.Title = "IndexEvaluacionesPeriodo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="page-content">
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "IndexEvaluacionesPeriodo", "EvaluacionesPeriodo")
+
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <span>Evaluaciones</span>
+            </li>
+        </ul>
+        <div class="page-toolbar">
+
+        </div>
+
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" style="width:85% !important">
+                <div id="Contentmodal1" class="modal-content">
+                    <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="stack2" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" style="width:80% !important">
+                <div class="modal-content" id="Contentmodalprog">
+                    <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-two" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content" id="Contentmodalgpr2">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="85" height="85" />&nbsp;Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet light bordered">
+
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="fa fa-pencil-square-o font-blue-dark"></i>
+                <span class="caption-subject font-blue-dark sbold uppercase">Evaluaciones Periodo</span>
+            </div>
+        </div>
+
+        <div class="modal container bs-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <!-- /.modal-content --><div class="modal-content" id='myModalContent'></div>
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+
+        <div class="portlet-body">
+
+            <div class="portlet box"style="background:#337ab7">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>Filtros
+                    </div>
+                    <div class="tools">
+                        <a href="javascript:;" class="collapse"> </a>
+                    </div>
+                </div>
+                <div class="portlet-body form" id="Block">
+                    <!-- BEGIN FORM-->
+
+                    <form action="#" class="form-horizontal form-bordered">
+                        <input type="hidden" name="hdMostrar" id="hdMostrar" value="" />
+                        <div class="form-horizontal">
+
+                            <div id="alertDatosValidos" class="alert alert-success display-hide">
+                                <button class="close" data-close="alert"></button><input id="txtMensajeExito" type="text" name="txtMensajeExito" class="alert-success" style="border:hidden; width:97%" />.
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="ibox float-e-margins">
+                                        <div id="inner" class="ibox-content">
+
+                                            <div id="fullCall"></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Descripcion, "Descripción", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.EditorFor(model => model.Descripcion, new { htmlAttributes = new { id = "Descripcion", @class = "form-control" } })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">
+                                        Tipo <span id="spnEvaluacion" style="color:red" class="display-hide">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("TipoId", (IEnumerable<SelectListItem>)ViewBag.Tipos, "Seleccionar...", new { id = "TipoId", @class = "form-control" })
+                                        <input id="txtTipo" hidden type="text" name="txtTipo" class="alert-danger" style="border:hidden; width:97%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        @*<div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-offset-4 col-md-8">
+                                    <div class="col-md-offset-5 col-md-6">
+                                        <a onclick='CargaEvaluaciones()' class="btn blue-chambray mt-ladda-btn ladda-button btn-circle" data-style="zoom-in" data-loading>
+                                            <span class="ladda-label">
+                                                <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar
+                                            </span>
+                                            <span class="ladda-spinner"></span>
+                                            <div class="ladda-progress" style="width: 0px;"></div>
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-offset-5 col-md-7">
+                                    <a onclick='CargaEvaluaciones()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                                        <span class="ladda-label">
+                                            <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar
+                                        </span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+
+
+                    <!-- END FORM-->
+                </div>
+            </div>
+
+            @*<div id="loader" class=" aletr" style="display:none">
+                <img src="~/Images/Polanco/ajax-loader.gif" class="inner" width="70" height="70" />&nbsp;Cargando información...
+            </div>*@
+
+            <div id="inner" class="ibox-content">
+
+                <div id="fullCalModal"></div>
+
+            </div>
+
+            <script type="text/javascript">
+
+                $('body').on('click', '.modal-catpro', function (e) {
+                    e.preventDefault();
+                    $(this).attr('data-target', '#stack2');
+                    $(this).attr('data-toggle', 'modal');
+                });
+
+
+                $('#stack2').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalprog").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+                $('#CancelModalCatalog').on('click', function () {
+
+                    return false;
+                });
+
+
+                $('body').on('click', '.modal-link', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-container');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-container').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-container').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodal1").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+                    $(this).removeData('bs.modal');
+
+                });
+                $('#CancelModal').on('click', function () {
+
+                    return false;
+                });
+                $('body').on('click', '.modal-image', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-two');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-two').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-two').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalgpr2").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+            </script>
+
+        </div>
+
+    </div>
+
+    <div class="portlet-body" id="replacetarget">
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        //$("#Submit").addClass('disabled', true);
+
+    }
+    );
+
+    function Desbloquear() {
+        $("#Submit").removeClass('disabled', false);
+    }
+
+    $('#Submit').click(function () {
+        var NumEmpleadoP = $("#NumeroEmpleado").val();
+        var EvaluacionIdP = $("#EvaluacionId").val();
+
+        var path = '@Url.Action("_Create", "Objetivos")'
+        $(this).attr("href", path);
+    });
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+    });
+
+    function CargaEvaluaciones() {
+
+        var valDescripcion = $("#Descripcion").val() ;
+        var valTipo = "0";
+
+        if ($("#TipoId").val() == '') {
+            valTipo = '0';
+        }
+        else {
+            valTipo = $("#TipoId").val();
+        }
+
+
+         $.ajax({
+            type: "GET",
+            url: "@Url.Action("_ListEvaluaciones", "EvaluacionesPeriodo")",
+             contentType: "html",
+             data: { strDescripcion: valDescripcion , iTipo: valTipo },
+            success: function (data) {
+                $('#replacetarget').html(data);
+                $("#loader").hide();
+                //$('#fullCalModal').hide();
+            },
+            failure: function (errMsg) {
+                // $('#fullCalModal').hide();
+                $("#loader").hide();
+                alert("No hay datos");
+            }
+
+        });
+    }
+
+
+</script>
+
+

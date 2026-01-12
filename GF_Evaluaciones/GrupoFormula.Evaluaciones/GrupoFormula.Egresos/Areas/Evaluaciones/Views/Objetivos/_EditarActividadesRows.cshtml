@@ -1,0 +1,221 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.SubActividadesUIModel>
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<style>
+    .display-hide {
+        display: none !important;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+        var vPeriodo = '@ViewBag.Periodo';
+        $("#IdPeriodo").val(vPeriodo);
+
+        var vAutoEval = '@ViewBag.AutoEval';
+        $("#AutoEval").val(vAutoEval);
+
+        var vCalif = '@ViewBag.Calificacion';
+        $("#Calificacion").val(vCalif);
+
+
+    });
+
+</script>
+<script>
+
+    function UpdateProjectDiv(data, Id_Elemento) {
+
+        var idgroup = '#Id_Elemento' + [Id_Elemento];
+        var idloadfile = '#loadfile' + [Id_Elemento];
+        populateDivmssindustries($(idgroup), data, idgroup);
+        $("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+    }
+
+    function populateDivmssindustries(div, data, idgroup) {
+
+        div.replaceWith(data);
+        $("span.dtr-data").find(idgroup).replaceWith(data);
+
+    }
+
+    function SuccessMessage(data) {
+
+        if (data.error == 1) {
+
+            $('#Dib_icon').removeClass("fa fa-info-circle tooltips").addClass("fa fa-warning tooltips");
+            $('#alertamss').removeClass("form-group").addClass("form-group has-error");
+            // $('#result').show();
+        }
+
+        if (data.error1 == 1) {
+            $('#Dib_iconIng').removeClass("fa fa-info-circle tooltips").addClass("fa fa-warning tooltips");
+            $('#alertamssIng').removeClass("form-group").addClass("form-group has-error");
+
+        }
+
+        if (data.error == 0 && data.error1 == 0) {
+
+            UpdateProjectDiv(data.view, data.Id_Elemento);
+            var idloadfile = '#loadfile' + data.Id_Elemento;
+            $(idloadfile).css({ "display": "none" });
+            $('#modal-container').modal('hide');
+            toastr.success("Se Actualizó Correctamente!!", "Guardado Exitosamente");
+
+
+        }
+
+        //$('#stack2').modal('hide');
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+    }
+
+</script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel">Editar Justificación</h4>
+</div>
+
+@using (Ajax.BeginForm("ActualizaActividades", "Objetivos", new AjaxOptions
+{
+    HttpMethod = "Post",
+    OnSuccess = "SuccessMessage",
+    OnFailure = "FailMessage",
+}))
+
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id_Elemento" id="Id_Elemento" value="@ViewBag.ObjetivoId " />
+        <input type="hidden" name="GrupoId" id="GrupoId" value="@ViewBag.GrupoId " />
+        <input type="hidden" name="EvaluacionId" id="EvaluacionId" value="@ViewBag.EvaluacionId " />
+        <input type="hidden" name="NumEmpleado" id="NumEmpleado" value="@ViewBag.NumEmpleado" />
+        <input type="hidden" name="ActividadesId" id="ActividadesId" value="@ViewBag.ActividadId" />
+
+
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @{
+
+
+                var idgroup = "#Id_Elemento" + @ViewBag.Id_Elemento;
+
+
+            }
+
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.FirstOrDefault().listTooltip.ElementAt(7).Descripcion" /> Justificación <span id="spnActividad" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <textarea rows="2" cols="40" id="Descripcion" name="Descripcion" class="form-control">@Model.ElementAt(0).Descripcion</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 display-hide">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Comentarios <span id="spnComentarios" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <textarea rows="2" cols="40" id="Comentarios" name="Comentarios" class="form-control">@Model.ElementAt(0).Observaciones</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Periodo <span id="spnPeriodo" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("idPeriodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, "Seleccionar...", new { id = "IdPeriodo", @class = "form-control" })
+
+                        <input id="txtPeriodo" hidden type="text" name="txtPeriodo" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+            @if (ViewBag.IdTipoRevision != 1)//Cuando tenga AutoEvaluacion y Calificacion
+            {
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            AutoEval <span id="spnAutoEval" style="color:red">*</span>
+                        </label>
+                        @*<label class="control-label col-md-2">
+                        @Html.LabelFor(model => @Model.ElementAt(0).AutoEval, "AutoEval")<span id="spnAutoEval" style="color:red">*</span>
+                    </label>*@
+                        <div class="col-md-8">
+                            @Html.DropDownList("AutoEval", new SelectList(ViewBag.UAutoEval, "Value", "Text"), new { id = "AutoEval", @class = "form-control" })
+                            <input id="txtAutoEval" hidden type="text" name="txtAutoEval" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Calificación <span id="spnCalifi" style="color:red" class="display-hide">*</span>
+                        </label>
+                        @*<label class="control-label col-md-2">
+                        @Html.LabelFor(model => @Model.ElementAt(0).Calificacion, "Calificaciòn")
+                    </label>*@
+                        <div class="col-md-8">
+                            @Html.DropDownList("Calificacion", new SelectList(ViewBag.UCalif, "Value", "Text"), new { id = "Calificacion", @class = "form-control", @disabled = "disabled" })
+                            <input id="txtCalif" hidden type="text" name="txtCalif" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+
+            }
+                @*<div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-2">
+                        Periodo <span id="spnPeriodo" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-10">
+                        <div class="input-group select2-bootstrap-append">
+
+                            @Html.DropDownList("IdPeriodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, new { id = "idPeriodo", @class = "form-control select2 css-select", @multiple = "multiple" })
+
+                            <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" data-select2-open="multiappend">
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+            </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="submit" id="approve-btn" class="btn blue-chambray mt-ladda-btn ladda-button btn-circle" onclick="AjaxIni($('span.dtr-data').find('@idgroup'))">&nbsp;&nbsp;Agregar</button>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="btn blue-chambray mt-ladda-btn ladda-button btn-circle" data-style="zoom-in" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+}
+
+
+
+
+
+
+

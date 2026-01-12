@@ -1,0 +1,353 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ConocimientosTecnicos_DNC>
+
+<style>
+    .panel-group .panel {
+        border-radius: 0;
+        box-shadow: none;
+        border-color: #EEEEEE;
+    }
+
+    .panel-default > .panel-heading {
+        padding: 0;
+        border-radius: 0;
+        color: #212121;
+        background-color: #FAFAFA;
+        border-color: #EEEEEE;
+    }
+
+    .panel-title {
+        font-size: 14px;
+    }
+
+        .panel-title > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    .more-less {
+        float: right;
+        color: #212121;
+    }
+
+    .panel-default > .panel-heading + .panel-collapse > .panel-body {
+        border-top-color: #EEEEEE;
+    }
+
+    /* ----- v CAN BE DELETED v ----- */
+
+    .demo {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .hr-fieldset {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        border: 0;
+        border-top: 2px solid #eee;
+        width: 100%;
+    }
+
+
+</style>
+
+<div>
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+       
+    </div>
+
+
+    <div class="modal-body">
+
+        <input type="hidden" id="hdNumEmpleadoAlta" name="hdNumEmpleadoAlta" value="@ViewBag.NoEmpleado" />
+        <input type="hidden" name="hdNumJefe" id="hdNumJefe" value="@ViewBag.NumJefe" />
+        <input type="hidden" id="hdClavePuesto" name="hdClavePuesto" value="@ViewBag.ClavePuesto" />
+        <input type="hidden" id="hdConteoPuesto" name="hdConteoPuesto" value="@ViewBag.Conteo" />
+        @if (ViewBag.Conteo > 1)
+        {
+            <div class="col-lg-offset-10">
+                <button id="btnAgregar_a" class="button" onclick="AprobarTodo();"
+                        style="background-color: #234B7A !important; margin: auto;">
+                    Aprobar Todo
+                </button>
+            </div>
+        }
+
+
+        @if (Model.Count() > 0)
+        {
+            for (int i = 0; i < Model.Count(); i++)
+            {
+
+                var id = i;
+                <panel>
+                    <div id="dvdInfo_a" class="col-md-12" style="padding: 1px;">
+                        <p style="color: #BABABA; font-size: 13px; margin-top: 0%;">
+                            <strong>RESPONSABLE:@Model.ElementAt(i).NombreResponsable.ToUpper()</strong><br />
+                            <strong>PUESTO:@Model.ElementAt(i).Puesto.ToUpper()</strong>
+                        </p>
+
+                        <input type="hidden" name="hdIdConoc" id="hdIdCono" value="@Model.ElementAt(i).IdConocmientoTecnico" />
+                        <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                            <label for="competenciaInput" class="control-label" style="color: #BABABA;  margin-top: 0%;">Área técnica:</label>
+                            @Html.DropDownList("IdCompetenciaTecnica", (IEnumerable<SelectListItem>)ViewBag.CompetenciaTecnica, "Seleccionar..", new { id = "IdCompetenciaTecnica", @class = "form-control", onchange = "MostrarHabilidad(this.value)" })
+                        </div>
+
+                        <div class="col-lg-3 col-md-3 zoom-80" id="habilidad">
+                            <label for="inputHabilidad" class="control-label"
+                                   style="color: #BABABA; margin-top: 0%;">Conocimiento:</label>
+                            @Html.DropDownList("IdHabildiad", Enumerable.Empty<SelectListItem>(), new { id = "IdHabildiad", @class = "form-control", onchange = "MostrarOtroHabilidad(this.value)" })
+
+                        </div>
+                        <div class="col-lg-6 col-md-3 zoom-80 display-hide" id="habilidadEspecificacionContainer">
+                            <label for="habilidadEspecificacionInput" class="control-label" style="color: #BABABA; font-size: 15px; margin-top: 0%;">Si en la lista no encontraste el conocimiento técnico requerido, escribe en el campo para agregar:</label>
+                            <textarea type="text" class="form-control" id="habilidadEspecificacionInput" rows="1" cols="10"></textarea>
+
+                        </div>
+                        <div class="col-lg-3 col-md-3 zoom-80">
+                            <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio actual:</label>
+                            @Html.DropDownList("IdNivelActual", (IEnumerable<SelectListItem>)ViewBag.NivelDominioActual, "Seleccionar..", new { id = string.Format("IdNivelActual{0}", id), @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 zoom-80">
+                            <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de dominio deseado:</label>
+                            @Html.DropDownList("IdNivelEsperado", (IEnumerable<SelectListItem>)ViewBag.NivelDominioEsperado, "Seleccionar..", new { id = string.Format("IdNivelEsperado{0}", id), @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 zoom-80">
+                            <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de importancia:</label>
+                            @Html.DropDownList("IdNivelImportancia", (IEnumerable<SelectListItem>)ViewBag.NivelImportancia, "Seleccionar..", new { id = string.Format("IdNivelImportancia{0}", id), @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 zoom-80">
+                            <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Nivel de urgencia:</label>
+                            @Html.DropDownList("IdNivelUrgencia", (IEnumerable<SelectListItem>)ViewBag.NivelUrgencia, "Seleccionar..", new { id = string.Format("IdNivelUrgencia{0}", id), @class = "form-control" })
+                        </div>
+                        <div class="col-lg-12 col-md-3 zoom-80">
+                            <label for="herramientasInput" class="control-label" style="color: #BABABA; margin-top: 0%;">Comentarios adicionales:</label>
+                            <textarea type="text" class="form-control" id="DetallesAdic-@i" placeholder="Ejemplo: Requiere una actualización de la última versión del software." disabled></textarea>
+                        </div>
+                        <div class="col-lg-12 col-md-12 zoom-80">
+                            <hr class="espaciador_10" />
+                            <div class="col-md-10">
+                                <button id="Aprobar" class="button" onclick="Aprobar(@Model.ElementAt(i).IdConocmientoTecnico);"
+                                        style="background-color: #234B7A !important; margin: auto;">
+                                    Autorizar
+                                </button>
+                                <button id="Rechazar" class="button" onclick="Rechazar(@Model.ElementAt(i).IdConocmientoTecnico);"
+                                        style="background-color: #234B7A !important; margin: auto;">
+                                    Rechazar
+                                </button>
+                                <button id="Editar" class="button" onclick="Editar(@Model.ElementAt(i).IdConocmientoTecnico,id);"
+                                        style="background-color: #234B7A !important; margin: auto;">
+                                    Editar
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                </panel>
+                <hr class="espaciador_10" />
+                <hr class="hr-fieldset">
+            }
+        }
+
+
+
+    </div>
+
+    <div class="modal-footer">
+        @*<button type="button" class="btn btn-success" onclick="Aceptar();">Aceptar</button>*@
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        debugger;
+        $('[data-toggle="tooltip"]').tooltip();
+
+        var jsonObj = @Html.Raw(Json.Encode(ViewBag.ListaPuesto));
+        for (var i = 0; i < jsonObj.length; i++) {
+
+            $("#IdNivelActual" + i + "").val(jsonObj[i].IdNivelDominioEsperado);
+            $("#IdNivelEsperado"+ i +"").val(jsonObj[i].IdNivelDominioEsperado);
+            $("#IdNivelImportancia" + i + "").val(jsonObj[i].IdNivelImportancia);
+            $("#IdNivelUrgencia" + i + "").val(jsonObj[i].IdNivelUrgencia);
+            $("#DetallesAdic-" + i + "").val(jsonObj[i].DetallesAdic);
+
+        }
+
+    });
+
+    function Aprobar(IdConocmientoTecnico)
+    {
+
+        var IdConocimientoTecnicovar = IdConocmientoTecnico;
+        var IdNivelActualvar = 0;
+        var IdNivelEsperadovar = 0;
+        var IdNivelImportanciavar = 0;
+        var IdNivelUrgenciavar = 0;
+        var Action = 1;
+        var ConteoPuesto = $("#hdConteoPuesto").val();
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+              data: {
+                  Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar
+            },
+            //beforeSend: function () {
+            //    showLoader();
+            //},
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (ConteoPuesto == 1) {
+
+                            SuccessMessage(data);
+                            $('#modal-container_Detalle').modal('hide');
+
+                        }
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+     function Rechazar(IdConocmientoTecnico)
+    {
+
+        var IdConocimientoTecnicovar = IdConocmientoTecnico;
+         var IdNivelActualvar = 0;
+         var IdNivelEsperadovar = 0;
+         var IdNivelImportanciavar = 0;
+         var IdNivelUrgenciavar = 0;
+         var Action = 2;
+         var ConteoPuesto = $("#hdConteoPuesto").val();
+
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+            data: {
+                Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar
+            },
+            //beforeSend: function () {
+            //    showLoader();
+            //},
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        if (ConteoPuesto == 1) {
+                            $('#modal-container_Detalle').modal('hide');
+                        }
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+     function Editar(IdConocmientoTecnico,contador)
+    {
+
+         var IdConocimientoTecnicovar = IdConocmientoTecnico;
+         var IdNivelActualvar = $("#IdNivelActual" + contador + "").val();
+         var IdNivelEsperadovar = $("#IdNivelEsperado" + i + "").val();
+         var IdNivelImportanciavar = $("#IdNivelImportancia" + i + "").val();
+         var IdNivelUrgenciavar = $("#IdNivelUrgencia" + i + "").val();
+         var Action = 3;
+         var ConteoPuesto = $("#hdConteoPuesto").val();
+       
+          $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AutRecConocTec", "Objetivos")",
+            data: {
+                Action: Action, IdConocmientoTecnico: IdConocimientoTecnicovar, IdNivelDominioActual: IdNivelActualvar, IdNivelDominioEsperado: IdNivelEsperadovar, IdNivelImportancia: IdNivelImportanciavar, IdNivelUrgencia: IdNivelUrgenciavar
+            },
+            //beforeSend: function () {
+            //    showLoader();
+            //},
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                        if (ConteoPuesto == 1) {
+                            $('#modal-container_Detalle').modal('hide');
+                        }
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+
+    }
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#divTablaConocTecTotal"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+      
+
+    }
+
+</script>

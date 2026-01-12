@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+@using System.Web.Optimization
+@using GrupoFormula.Polanco.Utilities
+@using GrupoFormula.Polanco.CultureResources
+
+@{
+    var idioma = System.Threading.Thread.CurrentThread.CurrentUICulture.Name.ToLowerInvariant();
+}
+
+@helper selected(string c, string idioma)
+{
+if (c == idioma)
+{
+        @:checked="checked"
+    }
+}
+
+@if (Session["Usuario"] == null)
+{
+    <script> window.location.href='@Url.Action("Index", "Login", new { Area = "" } )'; </script>
+}
+
+<html lang="@IdiomaHelper.ObtieneIdiomaActual()" dir="@(IdiomaHelper.EsDerechaAIzquierda() ? "rtl" : "ltr" )">
+<head>
+    @*<meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">*@
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Preview page of Metronic Admin Theme #1 for statistics, charts, recent events and reports" name="description" />
+    <meta content="" name="author" />
+
+    <title>Grupo Formula | Proyecto "Polanco"</title>
+
+    @Styles.Render("~/Idioma/css-css" + (IdiomaHelper.EsDerechaAIzquierda() ? "-rtl-css" : ""))
+
+    @Scripts.Render("~/bundles/Polanco/default-js")
+    @Scripts.Render("~/Scripts/Polanco/Global-js")
+    @Scripts.Render("~/Scripts/Polanco/Layout-js")
+
+    @Styles.Render("~/Content/Polanco/GlobalMandatory-css")
+    @Styles.Render("~/Content/Polanco/PageLevel-css")
+    @Styles.Render("~/Content/Polanco/ThemeGlobal-css")
+    @Styles.Render("~/Content/Polanco/ThemeLayout-css")
+
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+    <div class="page-wrapper">
+        <div class="page-container">
+            <div class="page-content-wrapper">
+                @RenderBody() <!--ANL-->
+            </div>
+        </div>
+        <div class="page-footer">
+            <div class="scroll-to-top">
+                <i class="icon-arrow-up"></i>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

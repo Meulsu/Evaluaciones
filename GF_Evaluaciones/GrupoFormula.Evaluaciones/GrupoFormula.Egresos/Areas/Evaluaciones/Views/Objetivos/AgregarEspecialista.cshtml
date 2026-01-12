@@ -1,0 +1,370 @@
+﻿
+
+<style>
+    .panel-group .panel {
+        border-radius: 0;
+        box-shadow: none;
+        border-color: #EEEEEE;
+    }
+
+    .panel-default > .panel-heading {
+        padding: 0;
+        border-radius: 0;
+        color: #212121;
+        background-color: #FAFAFA;
+        border-color: #EEEEEE;
+    }
+
+    .panel-title {
+        font-size: 14px;
+    }
+
+        .panel-title > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    .more-less {
+        float: right;
+        color: #212121;
+    }
+
+    .panel-default > .panel-heading + .panel-collapse > .panel-body {
+        border-top-color: #EEEEEE;
+    }
+
+    /* ----- v CAN BE DELETED v ----- */
+
+    .demo {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    .display-hide {
+        display: none !important;
+    }
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+</style>
+
+<script src="~/assets/pages/scripts/components-select2.min.js"></script>
+
+<div>
+    <input type="hidden" id="hdNumEmpleadoAlta" name="hdNumEmpleadoAlta" value="@ViewBag.NoEmpleadoAlta" />
+    <input type="hidden" id="hdEstatusDNC" name="hdEstatusDNC" value="@ViewBag.EstatusDNC" />
+    <input type="hidden" id="hdTipoDNC" name="hdTipoDNC" value="@ViewBag.TipoDNC" />
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <p>
+            <strong>
+                ¿Hay alguien en tu equipo con habilidades técnicas o conocimientos especializados para que pueda convertirse en instructor interno de Grupo Fórmula?.
+            </strong>
+        </p>
+        <p>
+            <strong>
+                Por favor, selecciona el nombre del colaborador haciendo clic en el combo y escribe la especialidad en la que es experto.
+            </strong>
+        </p>
+    </div>
+
+    <div class="modal-body">
+
+        <div class="col-lg-6 col-md-4 zoom-80">
+            <label for="inputState" class="control-label" style="color: #BABABA;">¿Tienes instructores que cuenten con habilidades?</label><span style="color:red">*</span>
+            <div class="radio">
+                <label style="margin-right: 40px;">
+                    <input type="radio" id="optradiosi" name="optradiosi" value="1" onclick="MostrardvdEsp()" ;>Si
+                </label>
+                <label>
+                    <input type="radio" id="optradiono" name="optradiono" value="0" onclick="GuardarSinEsp()">No
+                </label>
+            </div>
+        </div>
+
+        <div id="dvdEspe" class="col-md-12 display-hide" style="padding: 0px;">
+            <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                <label class="control-label" style="color: #BABABA; margin-top: 0%;">Especialista</label>
+                @*@Html.DropDownList("Empleado", (IEnumerable<SelectListItem>)ViewBag.Especialista, new { id = "Empleado", @class = "form-control select2 css-select", @multiple = "multiple" })*@
+                @Html.DropDownList("Empleado", (IEnumerable<SelectListItem>)ViewBag.Especialista, "Seleccionar..", new { id = "Empleado", @class = "form-control" })
+
+            </div>
+
+            <div class="col-lg-6 col-md-3 zoom-80" id="competencia">
+                <label class="control-label" style="color: #BABABA; margin-top: 0%;">¿En qué es experto?</label>
+                <input type="text" class="form-control" id="Descripcion" />
+            </div>
+
+
+            <div class="col-lg-12 col-md-12 zoom-80">
+                <hr class="espaciador_10" />
+                <div class="col-md-10">
+                    <button id="btnAgregar_a" class="button" onclick="GuardarEspecialista();"
+                            style="background-color: #234B7A !important; margin: auto;">
+                        Agregar
+                    </button>
+                </div>
+
+            </div>
+
+
+            <hr class="espaciador_20" />
+
+            <div id="divTabla_Especialista" style="border-radius: 4px !important;">
+
+            </div>
+
+        </div>
+
+        <hr class="espaciador_20" />
+
+        <table id="tabla_Esp_SinReg" class="table table-bordered display-hide" style="border-radius: 4px !important;">
+            <thead class="" style="background-color: #f0f0f0;">
+                <tr>
+                    <th scope="col">No. empleado</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Clave puesto</th>
+                    <th scope="col">Puesto</th>
+                    <th scope="col">Especialista en:</th>
+                    <th scope="col" style="width: 8%;text-align:center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td style="text-align:center" colspan="6">No estás reportando ningun instructor con habilidad.</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+    </div>
+    <hr class="espaciador_10" />
+    <div class="modal-footer">
+        @if (@ViewBag.EstatusDNC != 4)
+        {
+            <button type="button" class="btn btn-success" onclick="Terminar();">Terminar</button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-success" onclick="Aceptar();">Aceptar</button>
+
+        }
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+    </div>
+</div>
+
+
+<script>
+
+
+    function MostrardvdEsp() {
+        debugger;
+        $('#dvdEspe').removeClass('display-hide');
+        $('#optradiono').prop('checked', false);
+        ListaTabla_Especialista();
+    }
+
+    function LimpiarInfoEspecialista() {
+
+
+        //$("#Empleado").selectpicker('deselectAll');
+        $("#Empleado").val("");
+        $("#Descripcion").val("");
+    }
+    function Aceptar() {
+        $('#modal-container_Especialista').modal('hide');
+    }
+    function Terminar() {
+
+        var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var TipoDNCvar = $('#hdTipoDNC').val();
+          $.ajax({
+              type: 'GET',
+              contentType: 'application/json; charset=utf-8',
+              url: "@Url.Action("TerminarEspecialista", "Objetivos")",
+              data: { NumEmpleadoAlta: NumEmpleadoAltavar, TipoDNC: TipoDNCvar },
+              success: function (data) {
+                  debugger;
+                  Swal.fire({
+                      title: data.Result,
+                      icon: "success",
+                      showCancelButton: false,
+                      showConfirmButton: true
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          $('#modal-container_Especialista').modal('hide');
+
+                          $("#spfourth").addClass('border-finish');
+                          $("#spfive").addClass('border-finish');
+                          $("#first").hide();
+                          SeguimientoEstatusTerminar();
+
+                      }
+                  });
+                },
+                failure: function (response) {
+                    console.log("error");
+                }
+            });
+    }
+
+    function ListaTabla_Especialista() {
+        debugger;
+        var NumEmpleadovar = $("#hdNumEmpleadoAlta").val();
+        var TipoDNCvar = $('#hdTipoDNC').val();
+             $.ajax({
+            type: "GET",
+                 url: "@Url.Action("listtablaProgramacionFormacion", "Objetivos")",
+                 data: { NoEmpleadoAlta: NumEmpleadovar, TipoDNC: TipoDNCvar },
+                 success: function (content) {
+                     debugger;
+                     $('#divTabla_Especialista').html(content);
+
+            },
+            error: function (error) {
+                alert('Ocurrio un Error');
+            }
+        });
+
+    }
+
+    function GuardarEspecialista() {
+
+        debugger;
+        var IdProgramavar = 0;
+
+        var Descripcionvar = $("#Descripcion").val();
+        var NuEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var Empleadovar = $("#Empleado").val();
+        //var NombrePvar = $('#Empleado option:selected').toArray().map(item => item.text).join();
+        var NombrePvar = $("#Empleado option:selected").text();
+
+        if (Empleadovar == '' || Descripcionvar == '') {
+
+            var nombreCampo = "";
+
+
+            if (Empleadovar == '') { nombreCampo = " Falta llenar el campo: Especialista"; }
+            else if (Descripcionvar == '') { nombreCampo = "Falta llenar el campo:¿En qué es experto?"; }
+
+            Swal.fire({
+                title: "Validé que todos los campos  hayan sido llenados. ",
+                text: nombreCampo,
+                icon: "error",
+                showCancelButton: false,
+                confirmButtonText: "Ok"
+            }).then((result) => {
+            });
+
+            varnext = false;
+            return;
+        }
+
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("AddUpdateProgramaFormacion_DNC", "Objetivos")",
+            data: {
+                Action: 1, IdPrograma: IdProgramavar, Empleado: Empleadovar, NombreCompleto: NombrePvar, EspecialistaDetalle: Descripcionvar, NumEmpleadoAlta: NuEmpleadoAltavar
+
+            },
+            //beforeSend: function () {
+            //    showLoader();
+            //},
+            success: function (data) {
+                Swal.fire({
+                    title: data.Result,
+                    icon: "success",
+                    showCancelButton: false,
+                    showConfirmButton: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        LimpiarInfoEspecialista();
+                        ListaTabla_Especialista();
+
+                    }
+                });
+            },
+            error: function (result) {
+                alert('Ocurrio un Error');
+            }
+
+        });
+    }
+
+    function GuardarSinEsp() {
+
+        var IdProgramavar = 0;
+        var Descripcionvar = "";
+        var NuEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var Empleadovar = 0;
+        var NombrePvar = "";
+
+         Swal.fire({
+            icon: 'info',
+            title: '¿Estás seguro que no se cuenta con un instructor?',
+            showCancelButton: true,
+            confirmButtonText: 'OK',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("AddUpdateProgramaFormacion_DNC", "Objetivos")",
+                    data: {
+                        Action: 6, IdPrograma: IdProgramavar, Empleado: Empleadovar, NombreCompleto: NombrePvar, EspecialistaDetalle: Descripcionvar, NumEmpleadoAlta: NuEmpleadoAltavar
+
+                    },
+                    success: function (data) {
+                        Swal.fire({
+                            title: data.Result,
+                            icon: "success",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $("#tabla_Esp_SinReg").removeClass('display-hide');
+                                $("#dvdEspe").addClass('display-hide');
+                                $('#optradiosi').prop('checked', false);
+                            }
+
+                        });
+                    },
+                    error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+
+                });
+            }
+        });
+
+    }
+
+    function SeguimientoEstatusTerminar() {
+        var noEmpleadoVar = $("#hdNumEmpleadoAlta").val();
+           $.ajax({
+                type: 'POST',
+                url: "@Url.Action("AddUpdateSeguimientoSolDNC", "Objetivos")",
+                data: {
+                    NumEmpleadoAlta: noEmpleadoVar, EstatusVideo: 4
+                },
+
+                success: function (data) {
+                    if (data.success) {
+                        $('#modal-container_Especialista').modal('hide');
+                        location.reload();
+                    }
+
+                },
+                error: function (result) {
+                    alert('Ocurrio un Error');
+                }
+
+            });
+    }
+
+</script>

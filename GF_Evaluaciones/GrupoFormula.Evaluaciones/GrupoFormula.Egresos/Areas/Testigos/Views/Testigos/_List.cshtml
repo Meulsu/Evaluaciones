@@ -1,0 +1,470 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Testigos.Areas.Testigos.Models.TestigosUIModel>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<style>
+    .tooltip-inner {
+        max-width: 800px !important;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+<style>
+    .right1 {
+        text-align: right;
+    }
+
+    body {
+        padding: 1em;
+    }
+
+    input[type="checkbox"] {
+        -webkit-appearance: none; /* Hides the default checkbox style */
+        height: 1.5em;
+        width: 1.5em;
+        cursor: pointer;
+        position: relative;
+        -webkit-transition: .15s;
+        border-radius: 2em;
+        outline: 2px solid rgba(0,0,255,0.3);
+    }
+
+        input[type="checkbox"]:checked {
+            outline: 2px solid #A3BD31;
+        }
+
+            input[type="checkbox"]:before, input[type="checkbox"]:checked:before {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                line-height: 1.5em;
+                text-align: center;
+                color: #A3BD31;
+                /*  content: '✘';*/
+            }
+
+            input[type="checkbox"]:checked:before {
+                content: '✔';
+            }
+
+        input[type="checkbox"][disabled] {
+            background-color: rgba(211,211,211, .8);
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, .1)
+        }
+
+
+        input[type="checkbox"]:hover:before {
+            outline: 2px solid rgba(255,255,255,0.3);
+        }
+</style>
+
+<script>
+
+    $('#CheckAll').change(function () {
+
+
+        if ($(this).is(":checked")) {
+
+            $('.checkboxes').each(function (a) {
+                var sThisVal = ($(this).is(":Disabled") ? "1" : "0");
+                if (sThisVal == 0) {
+                    $(this).prop("checked", true);
+                }
+            })
+
+
+
+        } else {
+            $('.checkboxes').prop("checked", false);
+        }
+    });
+
+</script>
+
+
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+
+
+        UpdateProjectDiv(data.view);
+        alert('Se genero correctamente!!');
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+
+</script>
+
+<div id="modal-container" class="modal fade"
+     tabindex="-1">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" id="Contentmodal1">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+
+    </div>
+</div>
+
+<div id="stack2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" style="width:65% !important;">
+        <div class="modal-content" id="Contentmodalprog">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+        </div>
+    </div>
+</div>
+
+<div id="modal-two" class="modal fade" tabindex="-1">
+    <div class="modal-dialog" role="document" style="width:35% !important">
+        <div class="modal-content" id="Contentmodalgpr2">
+            <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+        </div>
+    </div>
+</div>
+<div class="col-md-3">
+    <button type="button" class="btn green" id="GenerarSpots">Generar</button> &nbsp;&nbsp;&nbsp;
+    <button type="button" class="btn green" id="DescargarSpots">Descargar Spots</button>
+</div>
+
+@*<div class="col-md-3">
+
+    </div>*@
+
+<div class="form-group" role="row" id="patientList">
+
+    <input type="hidden" id="hdIdBussUnit" name="hdIdBussUnit" value="@ViewBag.Id_BusinessUnit" />
+    <input type="hidden" id="hdIdRadio" name="hdIdRadio" value="@ViewBag.Id_Radio" />
+    <input type="hidden" id="hdIdOrder" name="hdIdOrder" value="@ViewBag.Id_Order" />
+    <input type="hidden" id="hdIdClient" name="hdIdClient" value="@ViewBag.Id_Client" />
+    <input type="hidden" id="hdIdContract" name="hdIdContract" value="@ViewBag.Id_Contract" />
+    <input type="hidden" id="hdFromDate" name="hdFromDate" value="@ViewBag.From_Date" />
+    <input type="hidden" id="hdToDate" name="hdToDate" value="@ViewBag.To_Date" />
+    <input type="hidden" id="hdEstatus" name="hdEstatus" value="@ViewBag.Estatus" />
+
+    <table class="table table-striped table-bordered table-hover table-header-fixed dataTable no-footer" id="sample_1">
+        <thead>
+
+            <tr>
+                @*<th width="2%" class="sorting_disabled" rowspan="1" colspan="1" aria-label="">
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            <input type="checkbox" class="group-checkable" data-set="#sample_3 .checkboxes">
+                            <span></span>
+                        </label>
+                    </th>*@
+
+
+                <th>
+                    @if (Model.Count() > 0)
+
+                    {
+
+                        <input type="checkbox" id='CheckAll' />
+
+                    }
+                </th>
+                <th>Emisora</th>
+                <th>Audio</th>
+                <th>Cliente</th>
+                <th>Orden</th>
+                <th>Ctto</th>
+                <th>Ctte Referencia</th>
+                <th>Fecha</th>
+                <th>Hora Pauta</th>
+                <th>Hora Real</th>
+                <th>Material</th>
+                <th>Producto</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                @Html.HiddenFor(model => item.Id_Spot)
+
+                //var hora = item.Tx_Time;
+                var fecha_ini = item.Tx_Date.ToString("dd/MM/yyyy") == "01/01/1900" ? "" : item.Tx_Date.ToString("dd/MM/yyyy");
+                var hora_real = item.Tx_Time.ToString("HH: mm : ss") == "01/01/1900" ? "" : item.Tx_Time.ToString("HH:mm:ss");
+                var hora_pauta = item.Time1.ToString("HH: mm : ss") == "01/01/1900" ? "" : item.Time1.ToString("HH:mm:ss");
+                var Nombrechivo = item.NombreArchivo;
+                var Directorio = item.Directorio;
+                var rutafisica = item.Directorio_Fisico + "\\" + item.NombreArchivo;
+                var ruta = item.Directorio + "" + item.NombreArchivo;
+
+
+                <tr>
+
+                    <td>
+
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+
+                            @if (item.Estatus == "P")
+                            {
+
+                                <input name="id_check" type="checkbox" class="checkboxes" disabled value=@item.Id_Spot>
+                                <span style="background-color:yellow" title="Pendiente">  </span>
+                            }
+
+                            @if (item.Estatus == "G")
+                            {
+                                <input name="id_check" type="checkbox" class="checkboxes" disabled value=@item.Id_Spot>
+                                <span style="background-color:orange" class="tooltip-wrapper disabled" title="Procesado">  </span>
+                            }
+                            @if (item.Estatus == "T")
+                            {
+                                <input name="id_check" type="checkbox" class="checkboxes" disabled value=@item.Id_Spot>
+                                <span style="background-color:green" class="tooltip-wrapper disabled" title="Terminado">  </span>
+                            }
+                            @if (item.Estatus == "")
+                            {
+                                <input name="id_check" type="checkbox" class="checkboxes" value=@item.Id_Spot>
+                                <span></span>
+                            }
+                        </label>
+                        <span data-toggle="tooltip" title=@item.Id_Spot></span>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Sigles)
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            @*<a href="@Url.Action("VerFiles", "Testigos", new { Archivo = ruta})"> <span class='fa fa-download' data-toggle="tooltip"></span></a>
+                                @Html.ActionLink(" ", "_Audio", "Testigos", routeValues: new { Archivo = ruta, Nombre = NombreArchivo }, htmlAttributes: new { @Areas = "Inventario", @class = "modal-image  glyphicon glyphicon-volume-up" })*@
+                            @*<a href="@Url.Action("VerFiles", "ConfiguracionEmisora", new { Archivo = ruta })"> <span class='glyphicon glyphicon-volume-up' data-toggle="tooltip" title=@item.Id_Spot></span></a>*@
+                            <div class="col-md-12">
+                                @if (ruta != "")
+                                {
+                                    <input type="hidden" name="hdAudio" id="hdAudio" value="@rutafisica" />
+                                    <h5>@Nombrechivo</h5>
+
+                                    <audio controls
+                                           data-info-album-art="https://farm9.staticflickr.com/8642/16106988340_058071cdbe_z.jpg"
+                                           data-info-album-title="8874"
+                                           data-info-artist="Grupo Formula"
+                                           data-info-title="Version Multimiedia"
+                                           data-info-label="Independent"
+                                           data-info-year="2005"
+                                           data-info-att="Music: Iain Houston and Felix Gibbons."
+                                           data-info-att-link="https://github.com/iainhouston">
+                                        @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.ogg" type="audio/ogg" />*@
+                                        @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3" type="audio/mpeg" />*@
+                                        @*<a href="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3">BeBopAliens</a>*@
+
+                                        <source src=@ruta type="audio/mpeg" />
+                                        <a href=@ruta>BeBopAliens</a>
+
+                                        An html5-capable browser is required to play this audio.
+                                    </audio>
+
+                                }
+                                else
+                                {
+                                    @ruta
+                                }
+
+                            </div>
+                        </div>
+
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Company)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id_Order)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id_Contract)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cte_Reference)
+                    </td>
+                    <td>
+                        @fecha_ini
+                    </td>
+                    <td>
+                        @hora_pauta
+                    </td>
+                    <td>
+                        @hora_real
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Material)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Product)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+
+<script type="text/javascript">
+
+</script>
+<style>
+    .tooltip-wrapper {
+        display: inline-block; /* display: block works as well */
+    }
+
+        .tooltip-wrapper input[disabled] {
+            /* don't let button block mouse events from reaching wrapper */
+            pointer-events: none;
+        }
+
+        .tooltip-wrapper.disabled {
+            /* OPTIONAL pointer-events setting above blocks cursor setting, so set it here */
+            cursor: not-allowed;
+        }
+</style>
+<script type="text/javascript">
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $("#replacetarget").on("click", "a[data-modal]", function (e) {
+            // hide dropdown if any (this is used wehen invoking modal from link in bootstrap dropdown )
+            //$(e.target).closest('.btn-group').children('.dropdown-toggle').dropdown('toggle');
+            AjaxIni($('#replacetarget'));
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true,
+                    enctype: "multipart/form-data"
+                }, 'show');
+                AjaxFinish();
+                bindForm(this);
+            });
+            return false;
+        });
+    });
+
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            if ($('.alert-danger', $('form', dialog)).is(":visible") != true) {
+                $.ajax({
+                    url: this.action,
+                    type: this.method,
+                    data: $(this).serialize(),
+                    enctype: "multipart/form-data",
+                    success: function (result) {
+                        if (result.success) {
+                            $('#myModal').modal('hide');
+                            $('#replacetarget').load(result.url);
+                        } else {
+                            $('#myModalContent').html(result);
+                            bindForm(dialog);
+                        }
+                    }
+                });
+            }
+            return false;
+        });
+    }
+</script>
+<script>
+
+    $('#GenerarSpots').on('click', function (e) {
+
+                var IDArray = [];
+                 $('#sample_1 input[name=id_check]').each(function () {
+                    if ($(this).is(':checked')) {
+                        IDArray.push($(this).val());
+                    }
+                });
+
+
+        if (IDArray.length <= 0) {
+            toastr.warning('Seleccione al menos un Spot.', 'Testigos');
+        }
+
+
+                var IdBussUnitP = $("#hdIdBussUnit").val();
+                var IdRadioP = $("#hdIdRadio").val();
+                var IdOrderP = $("#hdIdOrder").val();
+                var IdClientP = $("#hdIdClient").val();
+                var IdContractP = $("#hdIdContract").val();
+                var FromDateP = $("#hdFromDate").val();
+                var ToDateP = $("#hdToDate").val();
+
+            $.ajax({
+                    type: 'POST',
+                url: "@Url.Action("GuardaSpots", "Testigos", new { Area = "Testigos" })",
+                data: { Id_BusinessUnit: IdBussUnitP, Id_Radio: IdRadioP, Id_Contract: IdContractP, Id_Order: IdOrderP, Id_Client: IdClientP, From_Date: FromDateP, To_Date: ToDateP,Spots: IDArray },
+                success: function (response) {
+
+                        SuccessMessage(response);
+
+                    },
+                error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+
+            });
+
+</script>
+
+<script>
+
+    $('#DescargarSpots').on('click', function (e) {
+
+        var AudiosP = [];
+
+                $('#sample_1 input[name=hdAudio]').each(function () {
+                    AudiosP.push($(this).val());
+        });
+        
+
+            $.ajax({
+                    type: 'POST',
+                url: "@Url.Action("DescargarSpots", "Testigos", new { Area = "Testigos" })",
+                data: { Audios: AudiosP },
+                success: function (response) {
+
+                       // SuccessMessage(response);
+
+                    },
+                error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+
+            });
+
+</script>
+
+
+<script src="~/assets/global/plugins/jquery.blockui.min.js"></script>
+<script src="~/Content/Polanco/Global/Plugins/datatables/datatables.min.js"></script>
+@*<script src="~/Scripts/Polanco/Global/scripts/datatable.js"></script>*@
+@*<script src="~/assets/pages/scripts/table-datatables-buttons.min.js"></script>*@
+<script src="~/assets/pages/scripts/table-datatables-fixedheader.js"></script>
+@*<script src="~/Scripts/Polanco/pages/scripts/table-datatables-fixedheader.js"></script>*@

@@ -1,0 +1,109 @@
+﻿@using reCAPTCHA.MVC
+@{
+    Layout = "~/Views/Shared/_Main.cshtml";
+}
+
+<div class="content">
+
+    <!-- BEGIN LOGIN FORM -->
+    @*<form class="login-form" action="Index" method="post">*@
+    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="padding:0px 0px 0px 0px;" colspan="2">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border:solid 2px silver;padding:10px 10px 10px 10px;">
+                <table>
+                    <tr style="padding:10px 10px 10px 10px">
+                        <td class="headimage" colspan="2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width:30em; text-align:justify; padding-left:15px; padding-right:0" width="50%" class="mensajeAtencion">
+                            @*ATENCIÓN A USUARIOS:
+                                <br />
+                                Estamos trabajando para ofrecer un mejor servicio.
+                                <br />
+                                Para reportar problemas o irregularidades en el servicio, favor de llamar al 01 (81) 8647-7118 ext. 1001 a 1006, en el siguiente horario: lunes a viernes de 09:00 a 18:00 horas.*@
+
+                        </td>
+                        <td width="50%" align="center">
+                            <form class="login-form" method="post" id="signupform">
+                                <h4 class="form-title">Bienvenido,</h4>
+
+                                <div class="alert alert-danger display-hide" style="@TempData["estilo"]">
+                                    <button class="close" data-close="alert"></button>
+                                    @if (TempData["estilo"] != null)
+                                    {
+                                        <span>@TempData["error"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Favor de ingresar su Usuario y Contraseña.</span>
+                                    }
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    <!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+                                    <label class="control-label visible-ie8 visible-ie9">Usuario</label>
+                                    <div class="input-icon">
+                                        <i class="fa fa-user"></i>
+                                        <input class="form-control placeholder-no-fix input-number" type="text" autocomplete="off" placeholder="Ingresa número empleado" name="username" id="username" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label visible-ie8 visible-ie9">Contraseña</label>
+                                    <div class="input-icon">
+                                        <i class="fa fa-lock"></i>
+                                        <input class="form-control placeholder-no-fix input-number" type="password" autocomplete="off" placeholder="Ingresa número empleado y año nacimiento" name="password" id="password" />
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <label class="rememberme mt-checkbox mt-checkbox-outline">
+                                        <input type="checkbox" name="remember" value="1" /> Recordarme
+                                        <span></span>
+                                    </label>
+                                    <label  style="padding-left:0px!important">
+
+                                        @Html.Recaptcha()
+                                        @Html.ValidationMessage("ReCaptcha",
+                                                    new { @class = "text-danger" })
+                                        <span id="recaptchaMsg" class="text-danger"></span>
+                                    </label>
+                                    <button type="submit" class="btn btn-primary pull-right"> Login </button>
+                                    @*<input class="btn green pull-right" type=button onclick="pregunta()" value="Login">*@
+                                </div>
+
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+
+    <!-- END LOGIN FORM -->
+
+</div>
+
+
+
+<script>
+
+    $('.input-number').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+
+    var d = "page-sidebar-menu page-header-fixed";
+    sessionStorage.setItem("MyId", d);
+    var value = sessionStorage.getItem("MyId");
+
+
+
+</script>

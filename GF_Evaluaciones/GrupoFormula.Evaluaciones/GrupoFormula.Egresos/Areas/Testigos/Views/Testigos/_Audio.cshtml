@@ -1,0 +1,49 @@
+﻿@using GrupoFormula.Testigos.Helpers
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Audio </h4>
+</div>
+
+
+<div class="modal-body">
+    <div class="col-md-12">
+        @if (@ViewBag.Archivo != "")
+        {
+            <h4>@ViewBag.Nombre</h4>
+
+            <audio controls
+                   data-info-album-art="https://farm9.staticflickr.com/8642/16106988340_058071cdbe_z.jpg"
+                   data-info-album-title="8874"
+                   data-info-artist="Grupo Formula"
+                   data-info-title="Version Multimiedia"
+                   data-info-label="Independent"
+                   data-info-year="2005"
+                   data-info-att="Music: Iain Houston and Felix Gibbons."
+                   data-info-att-link="https://github.com/iainhouston">
+                @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.ogg" type="audio/ogg" />*@
+                @*<source src="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3" type="audio/mpeg" />*@
+                @*<a href="http://playerdemo.iainhouston.com/tests/BeBopAliens.mp3">BeBopAliens</a>*@
+
+                <source src=@ViewBag.Archivo type="audio/mpeg" />
+                <a href=@ViewBag.Archivo>BeBopAliens</a>
+
+                An html5-capable browser is required to play this audio.
+            </audio>
+                
+        }
+        else
+        {
+            @ViewBag.Archivo
+        }
+
+    </div>
+</div>
+
+<div class="modal-footer">
+    <div class="col-md-12">
+        <button type="button" class="btn green" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+

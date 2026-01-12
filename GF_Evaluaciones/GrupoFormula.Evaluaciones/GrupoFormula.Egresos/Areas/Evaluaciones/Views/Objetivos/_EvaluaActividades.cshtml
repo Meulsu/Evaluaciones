@@ -1,0 +1,178 @@
+﻿°@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ActividadesUIModel>
+
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+        toastr.success(data.Result, "Aviso");
+        if (data.Bandera == "2") {
+            $('#stack2').modal('hide');
+        }
+        else {
+            $('#modal-container').modal('hide');
+        }
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+</script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel">Evaluación de Actividades : @ViewBag.ObjetivoText </h4>
+</div>
+
+@using (Html.BeginForm())
+{
+  
+    <div class="modal-body">
+        <div class="table-toolbar">
+            <div class="row">
+                <div class="form-group">
+                    <input type="hidden" id="hdObjetivo" name="hdObjetivo" value="@ViewBag.ObjetivoId" />
+                    <input type="hidden" id="hdObjetivoText" name="hdObjetivo" value="@ViewBag.ObjetivoText" />
+                    <label class="control-label col-md-2">
+                        Periodo <span id="spnPeriodo" style="color:red" class="display-hide">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        @*@Html.DropDownList("idPeriodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, new { id = "idPeriodo", @class = "form-control select2 css-select", @multiple = "multiple" })*@
+
+                        @Html.DropDownList("Periodo", (IEnumerable<SelectListItem>)ViewBag.Periodos, "Seleccionar...", new { id = "Periodo", @class = "form-control", onchange = "CargaActividades(this.value)" })
+
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+
+            <div id="divTableEvaluar"></div>
+        </div>
+       
+    </div>
+    <div class="modal-footer">
+
+        <div class="col-md-12">
+            <button type="button"   class="btn green" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+}
+
+    <script>
+
+        function CargaActividades(val) {
+
+            var varObjetivoId = $("#hdObjetivo").val();
+
+            var vHtml = '<table class="table" id="tblActividades" > ';
+            vHtml += ' <thead >';
+            vHtml += '<tr> ';
+            vHtml += '<th>#</th> ';
+            vHtml += '<th>Actividad</th> ';
+            vHtml += '<th>Periodo</th> ';
+            vHtml += '<th>Comentarios Actividad</th> ';
+            vHtml += '<th>Calificacion</th> ';
+            vHtml += '<th>Comentarios</th> ';
+            vHtml += '</tr> ';
+            vHtml += '</thead > ';
+            vHtml += '<tbody> ';
+                
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetActividades", "Objetivos")?ObjetivoId=' + varObjetivoId + ' &PeriodoId=' + val ,
+                contentType: 'application/json; charset=utf-8',
+                data: {},
+                success: function (msg) {
+
+                    if (msg.Error != null) {
+                        vHtml += '<tr><td colspan= "6" align="center">Sin registros </td> </tr> ';
+                        vHtml += ' </tbody> ';
+                        vHtml += ' </table >';
+                        
+                        $('#divTableEvaluar').html(vHtml);
+                    }
+                    else {
+                        //alert(JSON.stringify(msg));
+                        $.each(msg, function (i, item) {
+                            vHtml += ' <tr > ';
+                            vHtml += ' <td >' + item.ActividadId + '</td> ';
+                            vHtml += ' <td >' + item.Descripcion + '</td> ';
+                            vHtml += ' <td >' + item.PeriodoDesc + '	</td> ';
+                            vHtml += ' <td >' + item.Observaciones + '	</td> ';
+                            vHtml += ' <td >  <input type="text" class="form-control" id="txtCalificacion' + item.ActividadId + '" style="width:150px" Value="' + item.Calificacion + '"></td> ';
+                            vHtml += ' <td >  <textarea class="form-control" rows="2" id="txtComentarios' + item.ActividadId + '">' + item.Comentarios + '</textarea> </td> ';
+                            vHtml += ' <td >  <button type="button" onclick="GuardarCambios(\'txtCalificacion' + item.ActividadId + '\', \'txtComentarios' + item.ActividadId + '\', \'' + item.ActividadId + '\')" class="btn green">Guardar</button> </td> ';
+                            vHtml += '   </tr>     ';
+                        }); //end each
+                        vHtml += ' </tbody> ';
+                        vHtml += ' </table >';
+
+                        //alert(vHtml);
+                        $('#divTableEvaluar').html(vHtml);
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    alert(jqXHR.responseJSON.Message);
+                }
+            });
+
+        }
+
+        function GuardarCambios(idCalificacion,idComentarios, ActividadId) {
+            var Calificacion = $("#" + idCalificacion + "").val();
+            var Comentarios = $("#" + idComentarios + "").val();
+            var Actividad = ActividadId;
+            var varObjetivoId = $("#hdObjetivo").val();
+            var varObjetivoText = $("#hdObjetivoText").val();
+            
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("ModificaActividades", "Objetivos")?ActividadId=' + Actividad + ' &Calificacion=' + Calificacion + ' &Comentarios=' + Comentarios + '&ObjetivoDesc=' + varObjetivoText + '&ObjetivoId=' + varObjetivoId,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                    SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+    </script>
+

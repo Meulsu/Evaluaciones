@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewBag.Title = "MostrarManual";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div class="page-content">
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "Index", "Objetivos")
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+
+                <span>Objetivos-SMART</span>
+
+            </li>
+        </ul>
+        <div class="page-toolbar">
+
+        </div>
+
+
+    </div>
+
+    <div class="portlet">
+        <div id="dialog" title="Dialog Title">
+            <iframe style="border:1px solid #666CCC" title="Objetivos Smart" src="@Url.Action("ByteConverter", "Objetivos")" frameborder="1" scrolling="auto" height="800" width="1000"></iframe>
+        </div>
+
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#dialog").dialog();
+    });
+</script>

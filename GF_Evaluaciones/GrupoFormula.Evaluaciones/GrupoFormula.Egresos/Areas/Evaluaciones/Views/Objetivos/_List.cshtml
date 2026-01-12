@@ -1,0 +1,1667 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ObjetivosUIModel>
+
+@{
+    int estatusEvaluacion = ViewBag.EstatusEvaluacion != null ? ViewBag.EstatusEvaluacion : 0;
+    int estatusAutorizado = ViewBag.Autorizado != null ? ViewBag.Autorizado : 0;
+
+    string estatusPeriodo = ViewBag.EstatusPeriodo != null ? ViewBag.EstatusPeriodo : "0";
+    int autoevaluacion = ViewBag.Autoevaluacion != null ? ViewBag.Autoevaluacion : 0;
+
+    decimal califJefe = ViewBag.CalJefe != null ? ViewBag.CalJefe : 0;
+}
+
+<style>
+    html, body {
+        height: 100%;
+    }
+
+    .display-hide {
+        display: none !important;
+    }
+
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+
+    .color {
+        background-color: grey;
+    }
+
+    .warning-text {
+        margin: 1rem 2rem 1rem 2rem;
+        border-radius: 0.37rem !important;
+        padding: 3px;
+    }
+
+        .warning-text p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+    /*-----------------------------------------------------------LINEA TIEMPO-------------------------------------------------------------*/
+
+    .text-center {
+        text-align: center;
+        color: #333;
+    }
+
+    .cont {
+        height: 100%;
+        left: calc(50% - 450px);
+        padding: 0;
+        margin: 15px auto;
+        position: absolute;
+    }
+
+    #nprogress-bar {
+        -webkit-appearance: none;
+        width: 930px;
+        color: #CCC;
+        height: 2px;
+        margin: 0 auto;
+    }
+
+    #first, #second, #third, #fourth, #five, #six, #seven, #eight {
+        margin: 0px;
+    }
+
+    #step span {
+        height: 60px;
+        width: 60px;
+        border-radius: 100% !important;
+        border: 3px solid #CCC;
+        background: #CCCCCC;
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        top: -15px;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    #step {
+        height: 3rem;
+        width: 100%;
+    }
+
+        #step span i {
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 4rem;
+            /*padding-left: 1rem1;*/
+        }
+
+        #step .first {
+            left: -23px;
+        }
+
+
+        #step .second {
+            left: 100px;
+        }
+
+        #step .third {
+            left: 160px;
+        }
+
+        #step .fourth {
+            left: 340px;
+        }
+
+        #step .five {
+            left: 480px;
+        }
+
+        #step .six {
+            left: 600px;
+        }
+
+        #step .seven {
+            left: 745px;
+        }
+
+        #step .eight {
+            left: 870px;
+        }
+
+    .detail {
+        position: relative;
+    }
+
+    #nprogress-bar::-webkit-progress-value { /* Changes line color */
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #nprogress-bar::-webkit-progress-bar { /* Changes background color */
+        background: #CCC;
+    }
+
+    #step .border-enabled {
+        border-color: #0077c2;
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #step .border-finish {
+        border-color: #0a5c0a;
+        background: #009000;
+        transition: all 0.4s ease-in-out;
+    }
+
+
+    /*
+
+    ------------------------------BAR---------------------------------*/
+    .progress {
+        border: 1px solid #B0B0B0;
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        height: 3rem;
+    }
+
+    .progress-2 {
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        border-left: solid #B0B0B0;
+        border-top: solid #B0B0B0;
+        border-right: solid #B0B0B0;
+        height: 3rem;
+    }
+
+    .bar {
+        width: 100%;
+        background: forestgreen;
+        box-shadow: inset 0px 12px 1.7px #FFFFFF33;
+        border-radius: 3px;
+        color: white;
+        text-align: center;
+        height: 3rem;
+    }
+
+        .bar.spanish {
+            background: dodgerblue;
+        }
+
+        .bar.italian {
+            background: indigo;
+        }
+
+        .bar.french {
+            background: darkblue;
+        }
+
+        .bar.croatian {
+            background: orange;
+        }
+
+        .bar.russian {
+            background: darkorange;
+        }
+
+        .bar.albanian {
+            background: tomato;
+        }
+
+    .buttmodal {
+        padding: 10px 28px;
+        font-size: 14px;
+        color: white;
+        border: none;
+        border-radius: 5px !important;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .espaciador_5 {
+        margin: 0px;
+        padding: 5px 0px 15px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .notice {
+        position: relative;
+        top: 50%;
+        width: 90%;
+        height: 200px;
+        border-radius: 15px;
+        background: #fff;
+        margin: auto;
+        z-index: 1;
+        margin-top: -100px;
+    }
+
+    .Dnc a:hover {
+        cursor: pointer;
+        color: white !important;
+    }
+</style>
+
+
+@*<div id="modal-container" class="modal fade"
+         tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" id="Contentmodal1">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+
+        </div>
+    </div>
+    <div id="stack2" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" style="width:80% !important;">
+            <div class="modal-content" id="Contentmodalprog">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+    </div>*@
+
+
+<div class="form-group" role="row" id="patientList">
+
+    <div class="row">
+        <div class="col-md-12">
+            @{
+                string estatusStyleRegistro = string.Empty;
+                string estatusStyleRevision = string.Empty;
+                string estatusStyleAutorizado = string.Empty;
+                string estatusStyleJustificaciones = string.Empty;
+                string estatusStyleRetroalimentacion = string.Empty;
+                string estatusStyleAutoevaluacion = string.Empty;
+                string estatusStyleCalificado = string.Empty;
+
+                //----------------------class descripciones ----------------------
+                string estatusClassRegistro = "hidden";
+                string estatusClassRevision = "hidden";
+                string estatusClassAutorizado = "hidden";
+                string estatusClassJustificaciones = "hidden";
+                string estatusClassRetroalimentacion = "hidden";
+                string estatusClassAutoevaluacion = "hidden";
+                string estatusClassCalificado = "hidden";
+
+                string porcetajeEvaluacion = string.Empty;
+                string porcetajeEvaluacionColor = string.Empty;
+
+                switch (estatusEvaluacion)
+                {
+                    case 1:
+                    case 2://sin objetivos-enregistro
+                        estatusStyleRegistro = "border-enabled";
+                        estatusClassRegistro = string.Empty;
+                        porcetajeEvaluacion = "(0% de avance)";
+                        porcetajeEvaluacionColor = "tomato";
+                        break;
+                    case 3: //Reivision
+
+                        if (estatusAutorizado == 1) // Paso a estatus autorizado por jefe
+                        {
+                            estatusStyleRegistro = "border-finish";
+                            estatusStyleRevision = "border-finish";
+                            estatusStyleAutorizado = "border-finish";
+                            estatusClassAutorizado = string.Empty;
+                            porcetajeEvaluacion = "(50% de avance)";
+                            porcetajeEvaluacionColor = "tomato";
+                        }
+                        else // se termino estatus de registro pero el jefe aun no revisa
+                        {
+                            estatusStyleRegistro = "border-finish";
+                            estatusStyleRevision = "border-enabled";
+                            estatusClassRevision = string.Empty;
+                            porcetajeEvaluacion = "(17% de avance)";
+                            porcetajeEvaluacionColor = "tomato";
+                        }
+                        break;
+                    case 9: //Justificaciones
+
+                        estatusStyleRegistro = "border-finish";
+                        estatusStyleRevision = "border-finish";
+                        estatusStyleAutorizado = "border-finish";
+                        estatusStyleJustificaciones = estatusPeriodo == "11" ? "border-finish" : "border-enabled";
+                        estatusClassJustificaciones = estatusPeriodo != "11" ? string.Empty : "hidden";
+
+
+                        //Retroalimentacion
+                        estatusStyleRetroalimentacion = estatusPeriodo == "11" ? "border-enabled" : string.Empty;
+                        estatusClassRetroalimentacion = estatusPeriodo == "11" ? string.Empty : "hidden";
+
+                        porcetajeEvaluacion = estatusPeriodo == "11" ? "(62.5% de avance)" : "(50% de avance)";
+                        porcetajeEvaluacionColor = estatusPeriodo == "11" ? "orange" : "tomato";
+                        break;
+                    case 11: //Retroalimentacion
+                        estatusStyleRegistro = "border-finish";
+                        estatusStyleRevision = "border-finish";
+                        estatusStyleAutorizado = "border-finish";
+                        estatusStyleJustificaciones = "border-finish";
+                        estatusStyleRetroalimentacion = "border-enabled";
+                        estatusClassRetroalimentacion = string.Empty;
+                        break;
+                    case 10: //Autoevaluacion desactivada (Periodo cerrado en espera de habilitar autoevaluación)
+                        estatusStyleRegistro = "border-finish";
+                        estatusStyleRevision = "border-finish";
+                        estatusStyleAutorizado = "border-finish";
+                        estatusStyleJustificaciones = "border-finish";
+                        estatusStyleRetroalimentacion = "border-finish";
+                        //estatusStyleAutoevaluacion = "border-finish";
+                        estatusClassAutoevaluacion = string.Empty;
+
+                        porcetajeEvaluacion = "(75% de avance)";
+                        porcetajeEvaluacionColor = "orange";
+                        break;
+                    case 12: //Autoevaluacion
+                        estatusStyleRegistro = "border-finish";
+                        estatusStyleRevision = "border-finish";
+                        estatusStyleAutorizado = "border-finish";
+                        estatusStyleJustificaciones = "border-finish";
+                        estatusStyleRetroalimentacion = "border-finish";
+                        estatusStyleAutoevaluacion = autoevaluacion == 1 ? "border-finish" : "border-enabled";
+                        estatusClassAutoevaluacion = autoevaluacion == 1 ? "hidden" : string.Empty;
+                        estatusClassCalificado = autoevaluacion == 1 ? string.Empty : "hidden";
+
+                        porcetajeEvaluacion = autoevaluacion == 1 ? "(87.5% de avance)" : "(75% de avance)";
+                        porcetajeEvaluacionColor = autoevaluacion == 1 ? "indigo" : "orange";
+                        break;
+                    case 4: //Calificado
+                        estatusStyleRegistro = "border-finish";
+                        estatusStyleRevision = "border-finish";
+                        estatusStyleAutorizado = "border-finish";
+                        estatusStyleJustificaciones = "border-finish";
+                        estatusStyleRetroalimentacion = "border-finish";
+                        estatusStyleAutoevaluacion = "border-finish";
+                        estatusStyleCalificado = "border-finish";
+                        estatusClassCalificado = string.Empty;
+                        porcetajeEvaluacion = "(100% de avance)";
+                        porcetajeEvaluacionColor = "indigo";
+                        break;
+
+                }
+            }
+            <div class="row text-center" style=" line-height: .5rem; padding-bottom: 1.8rem">
+                <h3 class="text-center"> MI PROCESO DE EVALUACIÓN</h3>
+                <br />
+                <span class="text-center" style="font-weight: 700; font-size: 2.5rem; color: @porcetajeEvaluacionColor; ">@porcetajeEvaluacion</span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="progress" data-toggle="popover" data-placement="top" title="Periodo de carga de objetivos" data-content="Representa el 50% del proceso de evaluación">
+                        <div class="bar albanian">
+                            Carga de objetivos <i class="fa fa-info-circle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="col-md-3">
+                    <div class="progress" data-toggle="popover" data-placement="top" title="Periodo de Feedback" data-content="Representa el 25% del proceso de evaluación">
+                        <div class="bar croatian">
+                            Feedback <i class="fa fa-info-circle"></i>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-3" data-toggle="popover" data-placement="top" title="Periodo de Evaluación" data-content="Representa el 25% del proceso de evaluación">
+                    <div class="progress">
+                        <div class="bar italian">
+                            Evaluación <i class="fa fa-info-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-bottom:1rem;">
+                <div class="col-md-6">
+                    <div class="progress-2">
+
+                    </div>
+
+                </div>
+                <div class="col-md-3">
+                    <div class="progress-2">
+
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="progress-2">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="cont">
+                        <progress id="nprogress-bar" value="0" max="100"></progress>
+                        <div id="step">
+                            <span class="first @estatusStyleRegistro" data-toggle="tooltip" title="Registro de objetivos"><i class="fa fa-pencil-square-o"></i><br /></span>
+                            <span class="third @estatusStyleRevision" data-toggle="tooltip" title="En revisión por tu líder"><i class="fa fa-thumbs-up"></i><br /></span>
+                            <span class="fourth @estatusStyleAutorizado" data-toggle="tooltip" title="Autorizados por tu líder"><i class="fa fa-check"></i><br /></span>
+                            <span class="five @estatusStyleJustificaciones" data-toggle="tooltip" title="Periodo abierto a justificaciones"><i class="fa fa-unlock"></i><br /></span>
+                            <span class="six @estatusStyleRetroalimentacion" data-toggle="tooltip" title="Retroalimentación"><i class="fa fa-refresh"></i><br /></span>
+                            <span class="seven @estatusStyleAutoevaluacion" data-toggle="tooltip" title="Autoevaluación"><i class="fa fa-male"></i><br /></span>
+                            <span class="eight @estatusStyleCalificado" data-toggle="tooltip" title="Calificado por tu líder"><i class="fa fa-flag-checkered"></i></span>
+
+                        </div>
+                        <div class="row">
+                            <div id="first" @estatusClassRegistro>
+                                <strong style="color: #00549d;">Registro de objetivos</strong>
+                                <p style="font-style:italic;padding-right:20px;">Iniciamos; registra los objetivos con los que estarás trabajando en el año.</p>
+                            </div>
+                            <div id="third" @estatusClassRevision>
+                                <strong style="color: #00549d;"> En revisión por tu líder</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Tu líder está revisando tus objetivos.</p>
+                            </div>
+                            <div id="fourth" @estatusClassAutorizado>
+                                <strong style="color: #00549d;">Autorizados por tu líder</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Tus objetivos han sido autorizados.</p>
+                            </div>
+                            <div id="five" @estatusClassJustificaciones>
+                                <strong style="color: #00549d;">Periodo abierto a justificaciones</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Justifica el estatus de cada objetivo con avances y pendientes por hacer.</p>
+                            </div>
+                            <div id="six" @estatusClassRetroalimentacion>
+                                <strong style="color: #00549d;">Retroalimentación</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Acércate con tu líder para programar sesión de fedback y revisar el estatus de cada objetivo</p>
+                            </div>
+                            <div id="seven" @estatusClassAutoevaluacion>
+                                <strong style="color: #00549d;">Autoevaluación</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Estamos terminando; revisa el resultado de cada objetivo planteado, justifica el estatus y coloca tu autoevaluación en cada uno.</p>
+                            </div>
+                            <div id="eight" @estatusClassCalificado>
+                                <strong style="color: #00549d;">Calificado por tu líder</strong>
+                                <p style="font-style: italic; padding-right: 20px;">Tu líder ha evaluado tus objetivos. Reúnete con él para tu retroalimentación anual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row" style="margin-top:26%">
+            @*<div class="modal container bs-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg">*@
+            <!-- /.modal-content --><div class="modal-content" style="border: 1px solid #fff; -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0); box-shadow: 0 3px 9px rgba(0, 0, 0, 0);" id='myModalContent'></div>
+            <!--</div>-->
+            <!-- /.modal-dialog -->
+            <!--</div>-->
+
+            <div class="portlet-body">
+
+
+                <div id="inner" class="ibox-content">
+
+                    <div id="fullCalModal"></div>
+
+                </div>
+                <script type="text/javascript">
+
+                    $('body').on('click', '.modal-catpro', function (e) {
+                        e.preventDefault();
+                        $(this).attr('data-target', '#stack2');
+                        $(this).attr('data-toggle', 'modal');
+                    });
+
+
+                    $('#stack2').on('hidden.bs.modal', function () {
+
+                        $("#Contentmodalprog").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+                        $(this).removeData('bs.modal');
+
+                    });
+
+                    $('#CancelModalCatalog').on('click', function () {
+
+                        return false;
+                    });
+
+                    $('body').on('click', '.modal-link', function (e) {
+
+                        e.preventDefault();
+                        $(this).attr('data-target', '#modal-container');
+                        $(this).attr('data-toggle', 'modal');
+                    });
+
+                    // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                    $('body').on('click', '.modal-close-btn', function () {
+
+                        $('#modal-container').modal('hide');
+
+
+                    });
+                    //clear modal cache, so that new content can be loaded
+                    $('#modal-container').on('hidden.bs.modal', function () {
+
+                        $("#Contentmodal1").html('<i class="fa fa-spinner fa-spin" style="font-size:40px">');
+
+                        $(this).removeData('bs.modal');
+
+                    });
+                    $('#CancelModal').on('click', function () {
+
+                        return false;
+                    });
+                    $('body').on('click', '.modal-image', function (e) {
+
+                        e.preventDefault();
+                        $(this).attr('data-target', '#modal-two');
+                        $(this).attr('data-toggle', 'modal');
+                    });
+                    // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                    $('body').on('click', '.modal-close-btn', function () {
+
+                        $('#modal-two').modal('hide');
+
+
+                    });
+                    //clear modal cache, so that new content can be loaded
+                    $('#modal-two').on('hidden.bs.modal', function () {
+
+                        $("#Contentmodalgpr2").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                        $(this).removeData('bs.modal');
+
+                    });
+
+                </script>
+
+
+            </div>
+        </div>
+
+    </div>
+
+    <input type="hidden" id="hdNumEmpleado" name="hdNumEmpleado" value="@ViewBag.NumeroEmpleado" />
+    <input type="hidden" id="hdSumaPeso" name="hdSumaPeso" value="@ViewBag.Suma" />
+    <input type="hidden" name="hdEvaluacionId" id="hdEvaluacionId" value="@ViewBag.EvaluacionId" />
+    <input type="hidden" name="hdActividades" id="hdActividades" value="@ViewBag.Actividades" />
+    <input type="hidden" name="hdAutoEvaluar" id="hdAutEvaluar" value="@ViewBag.AutoEva" />
+    <input type="hidden" name="hdEstatus" id="hdEstatus" value="@ViewBag.Estatus" />
+    <input type="hidden" name="hdMinObjetivos" id="hdMinObjetivos" value="@ViewBag.MinObjetivos" />
+    <input type="hidden" name="hdTotalObjetivos" id="hdTotalObjetivos" value="@ViewBag.NumObjetivosTotal " />
+    <input type="hidden" name="hdCompetencia" id="hdCompetencia" value="@ViewBag.Competencia" />
+    <input type="hidden" name="hdRow" id="hdRow" value="@ViewBag.Row" />
+    <input type="hidden" name="hdEstatusPeriodo" id="hdEstatusPeriodo" value="@ViewBag.EstatusPeriodo" />
+    <input type="hidden" name="hdEstatusEval" id="hdEstatusEval" value="@ViewBag.EstatusEvaluacion" />
+    <input type="hidden" name="hdTipoDNC" id="hdTipoDNC" value="@ViewBag.TipoDNC" />
+    <input type="hidden" name="hdIdComportamientoEval" id="hdIdComportamientoEval" value="@ViewBag.IdComportamientoEval" />
+    <input type="hidden" name="hdPromedioComp" id="hdPromedioComp" value="@ViewBag.PromedioComp" />
+
+
+    <div class="table-toolbar">
+        <div class="row">
+            <div class="m-grid-col-md-12 left">
+                @if (ViewBag.EstatusEvaluacion == 2)
+                {
+                    if (ViewBag.Comentarios != "")
+                    {
+                        <span class="glyphicon glyphicon-asterisk"></span> <label style="font-style: normal; font-size: small">Comentarios Jefe: @ViewBag.Comentarios</label>
+                    }
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="table-toolbar">
+        <div class="row">
+            <div class="col-md-12">
+                @{
+                    string styleHidden = ViewBag.Suma >= 100 && (estatusEvaluacion == 1 || estatusEvaluacion == 2) ? string.Empty : "hidden";
+
+                }
+                <div class="bg-warning warning-text" @styleHidden>
+                    @if (ViewBag.Suma >= 100)
+                    {
+                        <p class="text-center"><i class="fa fa-warning"></i> <br /> ¡Atención confimación importante!</p>
+                        <p class="text-center">
+                            <strong>Tus objetivos están listos para ser enviados a tu líder para su revisión.</strong> Recuerda que una vez que tu líder los haya liberado, no podrás realizar ajustes en los objetivos, por lo que te recomendamos revisarlos minuciosamente antes de enviarlos.
+                            ¡Gracias por tu participación y dedicación en este proceso!
+                        </p>
+                    }
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-8 left">
+                <div class="btn-group">
+                    @*@Html.NoEncodeActionLink("<i class='fa fa-plus'></i> Agregar Objetivo", "_Create", "Objetivos", routeValues: new { EvaluacionId = ViewBag.EvaluacionId, NumEmpleado = ViewBag.NumeroEmpleado, AutoEva = ViewBag.AutoEva, FechaIni = ViewBag.FechaIni, FechaFin = ViewBag.FechaFin }, htmlAttributes: new { id = "btnAgregar", @class = "btn btn-primary", data_toggle = "modal", data_target = "#myModal", title = "Agregar Objetivo" })*@
+                    <a onclick="AddObjetivos(@ViewBag.EvaluacionId,@ViewBag.NumeroEmpleado, @ViewBag.AutoEva,'@ViewBag.FechaIni','@ViewBag.FechaFin');" class="btn btn-primary" id="btnAgregar"><i class='fa fa-plus'></i> Agregar Objetivo</a>
+                </div>&nbsp;&nbsp;&nbsp;
+                <div class="btn-group">
+                    @{
+                        string classActivo = ViewBag.EstatusEvaluacion == 10 ? "disabled" : string.Empty;
+                    }
+                    <button type="button" class="btn btn-primary display-hide" id="Finalizar" @classActivo> <i class='glyphicon glyphicon-ok'></i> Enviar objetivos</button>
+                </div>
+                @if (ViewBag.Actividades == 1 && ViewBag.EstatusEvaluacion == 9) // Justificaciones y periodo Abierto
+                {
+
+                    string estatusJustificaciones = estatusPeriodo == "11" ? "disabled" : string.Empty;
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="FinalizarActividades" @estatusJustificaciones><i class='glyphicon glyphicon-ok'></i> Finalizar  Justificaciones</button>
+                    </div>
+                }
+                @if (ViewBag.EstatusEvaluacion == 12)// Para mandar correo de termino de Autoevalucion
+                {
+                    string disbled = autoevaluacion == 1 ? "disabled" : string.Empty;
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary" id="FinalizarAuto" @disbled><i class='glyphicon glyphicon-ok'></i> Finalizar  Autoevaluación</button>
+                    </div>
+                }
+                @if (ViewBag.TipoDNC == 1 && (ViewBag.EstatusEvaluacion == 9 || ViewBag.EstatusEvaluacion == 10)) // DNC
+                {
+                    <div class="btn-group Dnc">
+                        <a data-toggle="tooltip" title="Nueva funcionalidad" id="Alta" class="btn btn-primary" href="@Url.Action("AltaDNC","Objetivos", new {  Area = "Evaluaciones"})" style="background-color: #FCD36F !important; border-color: #FCD36F!important; margin: auto; ">
+                            Alta DNC <i class='icon-share-alt' data_toggle="tooltip" , title="Nueva funcionalidad"></i>
+                        </a>
+                    </div>
+                }
+                @if (ViewBag.TipoDNC == 2 && (ViewBag.EstatusEvaluacion == 9 || ViewBag.EstatusEvaluacion == 10)) // DNC
+                {
+                    <div class="btn-group Dnc">
+                        <a data-toggle="tooltip" title="Nueva funcionalidad" id="Alta" class="btn btn-primary" href="@Url.Action("AltaDNC","Objetivos", new {  Area = "Evaluaciones"})" style="background-color: #FCD36F !important; border-color: #FCD36F!important; margin: auto;">
+                            Alta DNC <i class='icon-share-alt'></i>
+                        </a>
+                    </div>
+                    <div class="btn-group Dnc">
+                        <a data-toggle="tooltip" title="Nueva funcionalidad" id="Alta" class="btn btn-primary" href="@Url.Action("AprobacionDirector_DNC","Objetivos", new {  Area = "Evaluaciones"})" style="background-color: #FCD36F !important; border-color: #FCD36F!important; margin: auto;">
+                            Aprobación DNC <i class='icon-share-alt' data_toggle="tooltip" , title="Nueva funcionalidad"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+    <table class="table table-striped table-bordered table-hover dt-responsive" style="width:100%!important" id="sample_1">
+        <thead>
+
+            <tr>
+                <th style="text-align:center" width="10px">&nbsp;&nbsp;&nbsp;&nbsp;#</th>
+                <th style="text-align:left" width="10px">Acciones</th>
+                <th style="text-align:left">Objetivo</th>
+                @*<th>Como</th>
+                    <th>Medición</th>*@
+                <th style="text-align:right" width="20px">Peso(%)</th>
+                @*@if (ViewBag.AutoEva == 1 && ViewBag.EstatusEvaluacion == 12 || ViewBag.EstatusEvaluacion == 4) // AutoEvaluacion y Abierto a Evaluacion
+                    {}*@
+                <th style="text-align:center" width="20px">Calif.<br />Autoeval.</th>
+
+                <th style="text-align:center" width="20px">Calif <br /> Jefe.</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @{
+
+                for (int i = 0; i < Model.Count(); i++)
+
+                {
+
+                    @Html.HiddenFor(model => @Model.ElementAt(i).ObjetivoId);
+                    var id_element = @Model.ElementAt(i).ObjetivoId;
+
+
+                    <tr id="displaycolapsextract">
+                        <td style="text-align:center" onclick="validateElement(@id_element)" title="Agregar Justificaciones">
+                            @Model.ElementAt(i).RowNum
+                        </td>
+                        @*<td onclick="validateElement(@idObjetivo)">
+                                item.ObjetivoId
+                            </td>*@
+
+                        @if (ViewBag.Actividades == 1 && ViewBag.EstatusEvaluacion == 9)
+                        {
+                            var varsubPropiedadesCont = Model.ElementAt(i).SubActividadesCont.AsEnumerable();
+
+                            <td style="text-align:left;">
+
+
+                                @if (varsubPropiedadesCont.Count() > 0)
+                                {
+                                    <div class="btn-group">
+                                        @Html.NoEncodeActionLink("<i class='fa fa-pencil'></i>", "_Edit", "Objetivos", routeValues: new { Bandera = 1, Estatus = @Model.ElementAt(i).Estatus, EvaluacionId = @Model.ElementAt(i).EvaluacionId, ObjetivoId = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, AutoEva = ViewBag.AutoEva, ValBandera = 0, ActividadId = varsubPropiedadesCont.ElementAt(0).ActividadId }, htmlAttributes: new { data_modal = "", @class = "modal-link", data_toggle = "tooltip", title = "Editar Justificaciones" })
+                                        @Html.NoEncodeActionLink("<i  class='fa fa-trash'></i>", "_BorrarActividadesRows", "Objetivos", routeValues: new { Id_Elemento = @Model.ElementAt(i).ObjetivoId, Actividad_id = varsubPropiedadesCont.ElementAt(0).ActividadId }, htmlAttributes: new { data_modal = "", @class = "modal-link", data_toggle = "tooltip", title = "Borrar Justificaciones" })
+                                        @*@Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "_BorrarActividadesRows", "Objetivos", routeValues: new { Id_Elemento = groupval, Actividad_id = item.ActividadId }, htmlAttributes: new { @Class = "modal-link", data_toggle = "tooltip", title = "Borrar" })*@
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="btn-group">
+                                        <a onclick="JustificacionObjetivos(@Model.ElementAt(i).Estatus,@Model.ElementAt(i).EvaluacionId,@Model.ElementAt(i).ObjetivoId, @Model.ElementAt(i).NumeroEmpleado, @ViewBag.AutoEva);" class="btn btn-link" data-toggle="tooltip" title="Capturar Justificación"><i class='fa fa-list-ol'></i></a>
+
+                                        @*@Html.NoEncodeActionLink("<i class='fa fa-list-ol'></i>", "_Edit", "Objetivos", routeValues: new { Bandera = 1, Estatus = @Model.ElementAt(i).Estatus, EvaluacionId = @Model.ElementAt(i).EvaluacionId, ObjetivoId = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, AutoEva = ViewBag.AutoEva, ValBandera = 0 }, htmlAttributes: new { data_modal = "", @class = "modal-link", data_toggle = "tooltip", title = "Capturar Justificaciones" })*@
+                                    </div>
+                                }
+
+                            </td>
+
+                        }
+                        else
+                        {
+                            <td>
+
+                                <div class="btn-group">
+                                    &nbsp;&nbsp;&nbsp;
+                                    @*estatus, evaluacionId, objetivoId, numEmpleado, autoEva*@
+                                    @if (ViewBag.EstatusEvaluacion == 10)
+                                    {
+                                        <a onclick="EditarObjetivos(@Model.ElementAt(i).Estatus,@Model.ElementAt(i).EvaluacionId,@Model.ElementAt(i).ObjetivoId, @Model.ElementAt(i).NumeroEmpleado, @ViewBag.AutoEva);" class="btn btn-link" id="btnAgregar" data-toggle="tooltip" title="Revisión Feedback"><i class='fa fa-eye'></i></a>
+
+                                    }
+                                    else
+                                    {
+                                        <a onclick="EditarObjetivos(@Model.ElementAt(i).Estatus,@Model.ElementAt(i).EvaluacionId,@Model.ElementAt(i).ObjetivoId, @Model.ElementAt(i).NumeroEmpleado, @ViewBag.AutoEva);" class="btn btn-link" id="btnAgregar" data-toggle="tooltip" title="Editar Objetivo"><i class='fa fa-pencil'></i></a>
+                                    }
+                                    @*@Html.NoEncodeActionLink("<i class='icon-pencil'></i>", "_Edit", "Objetivos", routeValues: new { Bandera = 1, Estatus = @Model.ElementAt(i).Estatus, EvaluacionId = @Model.ElementAt(i).EvaluacionId, ObjetivoId = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, AutoEva = ViewBag.AutoEva, ValBandera = 0 }, htmlAttributes: new { data_modal = "", @class = "modal-link", data_toggle = "tooltip", title = "Editar" })*@
+                                    &nbsp;&nbsp;&nbsp;
+                                    @if (ViewBag.EstatusEvaluacion == 12 || ViewBag.EstatusEvaluacion == 10) // solo viene a Autoevaluarse o Periodo Cerrado Feedback***
+                                    {
+                                        @Html.NoEncodeActionLink("<i class='fa fa-trash'></i>", "_Delete", "Objetivos", routeValues: new { Bandera = 1, Estatus = @Model.ElementAt(i).Estatus, EvaluacionId = @Model.ElementAt(i).EvaluacionId, ObjetivoId = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, AutoEva = ViewBag.AutoEva }, htmlAttributes: new { data_modal = "", @class = "modal-link isDisabled", data_toggle = "tooltip", title = "Eliminar Objetivo" })
+                                    }
+                                    else
+                                    {
+                                        @Html.NoEncodeActionLink("<i class='fa fa-trash'></i>", "_Delete", "Objetivos", routeValues: new { Bandera = 1, Estatus = @Model.ElementAt(i).Estatus, EvaluacionId = @Model.ElementAt(i).EvaluacionId, ObjetivoId = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado, AutoEva = ViewBag.AutoEva }, htmlAttributes: new { data_modal = "", @class = "modal-link", data_toggle = "tooltip", title = "Eliminar Objetivo" })
+                                    }
+                                   
+                                </div>
+                            </td>
+                        }
+                        <td> @Model.ElementAt(i).Descripcion </td>
+
+                        @*<td>
+                                @Model.ElementAt(i).Como
+                            </td>
+                            <td>
+                                @Model.ElementAt(i).Medicion
+                            </td>*@
+                        <td style="text-align:center">
+                            @Model.ElementAt(i).Peso &nbsp;&nbsp;&nbsp;
+                        </td>
+
+                        @if (Model.ElementAt(i).iClavePeriodo == 3 || Model.ElementAt(i).iClavePeriodo == 8) //momentaneo
+                        {
+                            <td style="text-align:center">
+                                @Model.ElementAt(i).CalificacionPropia
+                            </td>
+
+                        }
+                        else
+                        {
+                            if (ViewBag.AutoEva == 1 && ViewBag.EstatusEvaluacion == 12 || ViewBag.EstatusEvaluacion == 4)
+                            {
+                                <td style="text-align:center">
+                                    @Model.ElementAt(i).CalificacionPropia
+                                </td>
+                            }
+                            else
+                            {
+                                <td>0</td>
+                            }
+
+                        }
+
+
+                        <td style="text-align:center">
+                            @Model.ElementAt(i).CalificacionJefe &nbsp;&nbsp;&nbsp;
+                        </td>
+                        @*<td>
+                                @Model.ElementAt(i).Comentarios
+                            </td>*@
+
+                        @*<td>
+                                @Html.NoEncodeActionLink("Actividades", "Add", "_Actividades", "Objetivos", routeValues: new { EvaluacionId = @Model.ElementAt(i).EvaluacionId, idObjetivo = @Model.ElementAt(i).ObjetivoId, NumEmpleado = @Model.ElementAt(i).NumeroEmpleado }, htmlAttributes: new { data_modal = "", @class = "btn green modal-link" })
+                            </td>*@
+                        @*@if (ViewBag.Actividades == 1 && ViewBag.EstatusEvaluacion == 9 || ViewBag.EstatusEvaluacion == 4 || ViewBag.EstatusEvaluacion == 11 || ViewBag.EstatusEvaluacion == 12)
+                            {
+                                <td>
+
+                                    @{
+                                        var varsubPropiedadesCont = Model.ElementAt(i).SubActividadesCont.AsEnumerable();
+
+                                        if (varsubPropiedadesCont != null)
+                                        {
+
+                                            @Html.Partial("_ObtenerActividadesRows", varsubPropiedadesCont, new ViewDataDictionary { { "GroupIDModel", @id_element } });
+
+                                        }
+
+
+
+                                    }
+
+                                </td>
+                            }*@
+
+                    </tr>
+                }
+
+            }
+        </tbody>
+        @if (Model.Count() > 0)
+        {
+            <tfoot>
+                @{
+                    string bgColor = califJefe > 0 ? "#64ed83" : "#b4b8b5";
+                    string califJefeText = decimal.Round(califJefe, 2).ToString("G0");
+                    string califObjetivos = ViewBag.PromedioObj != null ? decimal.Round(ViewBag.PromedioObj, 2).ToString("G0") : "0";
+                    //string califAutoeval = ViewBag.Calificacion != null ? ViewBag.Calificacion : "0";
+                    string califCompetencias = ViewBag.PromedioComp != null ? decimal.Round(ViewBag.PromedioComp, 2).ToString("G0") : "0";
+                }
+                <tr>
+                    <td colspan="3"></td>
+                    <td style="text-align:center">@Model.Sum(x => x.Peso) </td>
+                    @if (ViewBag.AutoEva == 1 && ViewBag.EstatusEvaluacion == 12 || ViewBag.EstatusEvaluacion == 4)
+                    {
+                        <td style="text-align:center">@ViewBag.Calificacion</td>
+
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+
+                    @if (ViewBag.ClavePeriodo == 4) //son anuales
+                    {
+
+                        <td style="text-align: center;">@califObjetivos&nbsp;&nbsp; <i class="fa fa-info-circle text-primary" data-toggle="tooltip" title="Éste es el resultado de tu Evaluación por Objetivos, la cual representa el 70% de tu calificación anual."></i></td>
+                    }
+                    else
+                    {
+                        <td style="text-align: center;">@ViewBag.Calificacion &nbsp;&nbsp;<i class="fa fa-info-circle text-primary" data-toggle="tooltip" title="Éste es el resultado de tu Evaluación por Objetivos, la cual representa el 100% de tu calificación."></i></td>
+
+                    }
+                </tr>
+                @if (ViewBag.ClavePeriodo == 4) //son anuales
+                {
+                    <tr>
+                        <td colspan="3"></td>
+                        <td colspan="2" class="text-right">Calif. Competencias</td>
+                        <td style="text-align: center;">@califCompetencias &nbsp;&nbsp; <i class="fa fa-info-circle text-primary" data-toggle="tooltip" title="Éste es el resultado de tu Evaluación por Competencias, la cual representa el 30% de tu calificación anual. "></i></td>
+                    </tr>
+                }
+                @if (ViewBag.ClavePeriodo == 4) // son anuales
+                {
+            <tr>
+                <td colspan="3"></td>
+                <td colspan="2" class="text-right">Calificación Final</td>
+                @if (@ViewBag.EstatusEvaluacion == 4 || @ViewBag.EstatusEvaluacion == 12)
+                {
+                    <td style="text-align:center; border:3.5px solid @bgColor;font-weight:700;">@califJefeText&nbsp;&nbsp;<i class="fa fa-eye text-primary" data-toggle="tooltip" title="Aquí podras visualizar un resumen de como te califico tu jefe y sus comentarios" onclick="MostrarResumenJefe()"></i></td>
+                }
+                else
+                {
+            <td style="text-align:center; border:3.5px solid @bgColor;font-weight:700;">@califJefeText &nbsp;&nbsp;&nbsp;&nbsp;</td>
+                }
+            </tr>
+                }
+            </tfoot>
+        }
+
+    </table>
+
+
+</div>
+<div id="dvMsgs" class="modal" style="background-color:transparent; z-index:0; padding:40px;">
+    <div class="modal-lg" style="margin: 100px auto; background-color:white; border: 1px solid blue">
+        <hr class="linea_punteada">
+        <div style="text-align:center"><h4><label id="lblMsgSys" style="color:black; text-align:center"></label></h4></div>
+
+        <div style="text-align:center; padding:30px;">
+            <button type="button" class="btn btn-primary" value="" onclick="closeMsg();">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<div id="AgregarObjetivos" class="modal fade" role="dialog">
+    <div class="modal-dialog" style="width: 85% !important;">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id="container-info"></div>
+        </div>
+    </div>
+</div>
+
+<div id="EditarObjetivos" class="modal fade" role="dialog">
+    <div class="modal-dialog" style="width: 85% !important;">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id="container-edit"></div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="modal-containerDNC" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document" style=" border-radius:15px!important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 25px; text-align:center">
+                    <b>Mi Fórmula</b>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <p><strong>Selecciona la opción con la que deseas comenzar:</strong></p>
+                <div class="col-md-offset-1 col-md-4">
+                    <img width="60" height="60" style="margin-left:18%;" src="https://img.icons8.com/external-kiranshastry-gradient-kiranshastry/64/external-presentation-business-kiranshastry-gradient-kiranshastry.png" />
+                    <hr class="espaciador_10" />
+                    <div class="btn-group Dnc">
+                        <a id="Alta" class="buttmodal" href="@Url.Action("AltaDNC","Objetivos", new {  Area = "Evaluaciones"})"
+                           style="background-color: #234B7A !important; margin: auto;">
+                            Desarrollo <i class='icon-share-alt'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-offset-2 col-md-4">
+                    <img width="60" height="60" style="margin-left:18%;" src="https://img.icons8.com/stickers/100/thumbs-up-down.png" />
+                    <hr class="espaciador_10" />
+                    <div class="btn-group Dnc">
+                        <button id="Feedback" class="buttmodal" data-dismiss="modal"
+                                style="background-color: #234B7A !important; margin: auto;">
+                            Feedback <i class='icon-share-alt'></i>
+                        </button>
+                    </div>
+                </div>
+                <hr class="espaciador_10" />
+                <div class="col-md-12">
+                    <p>
+                        Si tienes alguna duda o necesitas más detalles sobre el proceso comunicarse con:
+                    </p>
+                    <p>
+                        <strong>Capital Humano:</strong>Tania Martínez Pérez
+                        <br />
+                        <strong>Correo: </strong> tmartinez@radioformula.com.mx
+                        <br />
+                        <strong>Telefono: </strong> 55 2319 3093
+                    </p>
+
+                </div>
+                <div class="modal-footer">
+                    @*<button type="button" class="btn btn-default buttmodal"  style="background-color: #234B7A !important; margin: auto;" data-dismiss="modal">Cerrar</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-containerDNC_Tipo2" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document" style=" border-radius:15px!important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 25px; text-align:center">
+                    <b>Mi Fórmula</b>
+                </h5>
+            </div>
+            <div class="modal-body">
+                <p><strong>Selecciona la opción con la que deseas comenzar:</strong></p>
+                <div class="col-md-4">
+                    <img width="60" height="60" style="margin-left:18%;" data-toggle="tooltip" src="https://img.icons8.com/wired/64/add-file--v1.png" />
+                    <hr class="espaciador_10" />
+                    <div class="btn-group Dnc">
+                        <a id="Alta" class="buttmodal" href="@Url.Action("AltaDNC","Objetivos", new {  Area = "Evaluaciones"})"
+                           style="background-color: #234B7A !important; margin: auto;">
+                            Mi desarrollo <i class='icon-share-alt'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img width="60" height="60" style="margin-left:28%;" src="https://img.icons8.com/external-kiranshastry-gradient-kiranshastry/64/external-presentation-business-kiranshastry-gradient-kiranshastry.png" />
+                    <hr class="espaciador_10" />
+                    <div class="btn-group Dnc">
+                        <a id="Alta" class="buttmodal" href="@Url.Action("AprobacionDirector_DNC","Objetivos", new {  Area = "Evaluaciones"})"
+                           style="background-color: #234B7A !important; margin: auto;">
+                            Desarrollo de mi equipo <i class='icon-share-alt'></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img width="58" height="58" style="margin-left:15%;" src="https://img.icons8.com/stickers/100/thumbs-up-down.png" />
+                    <hr class="espaciador_5" />
+                    <div class="btn-group">
+                        <button id="Aprobar" class="buttmodal" data-dismiss="modal"
+                                style="background-color: #234B7A !important; margin: auto;">
+                            Feedback <i class='icon-share-alt'></i>
+                        </button>
+                    </div>
+                </div>
+                <hr class="espaciador_10" />
+
+                <div class="col-md-12">
+                    <p>
+                        Si tienes alguna duda o necesitas más detalles sobre el proceso comunicarse con:
+                    </p>
+                    <p>
+                        <strong>Capital Humano:</strong>Tania Martínez Pérez
+                        <br />
+                        <strong>Correo: </strong> tmartinez@radioformula.com.mx
+                        <br />
+                        <strong>Telefono: </strong> 55 2319 3093
+                    </p>
+
+                </div>
+                <hr class="espaciador_20" />
+                <div class="modal-footer">
+                    @*<button type="button" class="btn btn-default buttmodal" style="background-color: #234B7A !important; margin: auto;" data-dismiss="modal">Cerrar</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-containercalif" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg" style="width: 1100px;">
+        <div id="divResumenCalif" class="modal-content">
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script type="text/javascript">
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        $('[data-toggle="popover"]').popover();
+    })
+</script>
+
+
+<script>
+
+    function MostrarResumenJefe() {
+
+        var NumEmpleado = $("#hdNumEmpleado").val();
+        var EvaluacionId = $("#hdEvaluacionId").val();
+        var IdComportamientoEval = $("#hdIdComportamientoEval").val();
+        var PromedioComp = $("#hdPromedioComp").val();
+
+           $.ajax({
+              type: 'GET',
+              contentType: 'application/json; charset=utf-8',
+              url: "@Url.Action("MostrarResumenJefe", "Objetivos")",
+               data: { NumEmpleado: NumEmpleado, EvaluacionId: EvaluacionId, IdComportamientoEval: IdComportamientoEval, PromedioComp: PromedioComp},
+              beforeSend: function () {
+                  showLoader();
+              },
+             success: function (data) {
+                 $('#divResumenCalif').html(data);
+                 $('#modal-containercalif').modal('show');
+                 $('#modal-containercalif').modal({ backdrop: 'static', keyboard: false })
+                 hideLoader();
+                },
+                failure: function (response) {
+                    console.log("error");
+                }
+            });
+
+
+    }
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        /*UpdateProjectDiv(data.view);*/
+        toastr.success(data.Result, "Aviso");
+        // bootbox.alert(data.Result);
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+</script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+
+        if ($("#hdTipoDNC").val() == 1 && ($("#hdEstatusEval").val() == 9 || $("#hdEstatusEval").val() == 10)) {
+
+            /*$('#modal-containerDNC').modal('show');*/
+        }
+
+        if ($("#hdTipoDNC").val() == 2 && ($("#hdEstatusEval").val() == 9 || $("#hdEstatusEval").val() == 10)) {
+
+           /* $('#modal-containerDNC_Tipo2').modal('show');*/
+        }
+
+        if ($("#hdSumaPeso").val() >= 100) {
+            $("#btnAgregar").addClass('disabled', true);
+            $('#Finalizar').removeClass('display-hide');
+        }
+        if ($("#hdEstatus").val() == 3 || $("#hdEstatus").val() == 4 || $("#hdEstatus").val() == 9 || $("#hdEstatus").val() == 11 || $("#hdEstatus").val() == 12)//Revision,Calificado y Periodo Abierto
+        {
+            $("#Finalizar").attr('disabled', true);
+            $("#btnAgregar").last().addClass("color");
+            $("#Finalizar").last().addClass("color");
+
+        }
+        if ( $("#hdEstatus").val() == 4)//Revision,Calificado y Periodo Abierto
+        {
+            $("#Finalizar").attr('disabled', true);
+            $("#btnAgregar").last().addClass("color");
+            $( "#Finalizar" ).last().addClass( "color" );
+
+        }
+        //if ($("#hdEstatusPeriodo").val() == 11) {
+
+        //    $("#FinalizarActividades").attr('disabled', true);
+        //    $("#FinalizarActividades").last().addClass("color");
+
+        //}
+
+        if ($("#hdCompetencia").val() != "") {
+
+            $('#btnAgregar').addClass('display-hide');
+            $('#FinalizarActividades').addClass('display-hide');
+            $('#FinalizarAuto').addClass('display-hide');
+
+            $('#lblMsgSys').html("Estimado colaborador te comentamos que tu evaluación es 100% por Competencias, por lo que no necesitas subir objetivos, para cualquier aclaración <strong>comunícate</strong> al área de Capital Humano con Diana Camargo 55 34 42 72 49");
+            toggle_visibility('dvMsgs');
+        }
+        else {
+
+            if ($("#hdRow").val() == "2") {
+                //$('#lblMsgSys').html("Estimado colaborador se te informa que el periodo de evaluación ha sido cerrado,para cualquier aclaración comunicarse al area de capital humano con Diana Camargo 55 3442 7249 ");
+                //toggle_visibility('dvMsgs');
+            }
+        }
+    });
+
+    $('#Finalizar').on('click', function (e) {
+
+
+        debugger;
+        var Suma = $("#hdSumaPeso").val();
+        var NumeroEmpleadoP = $("#hdNumEmpleado").val();
+        var EvaluacionIdP = $("#hdEvaluacionId").val();
+        var NumEmpleadoJefeP = "";
+        var ComentariosGeneralesP = "";
+        var NumMinObjetivos = $("#hdMinObjetivos").val();
+        var ObjetivosTotal = $("#hdTotalObjetivos").val();
+
+        var ActionP = 1; //Pendiente Calificacion Jefe
+        if (parseInt(Suma) < 100) {
+            toastr.warning("El porcentaje debe ser igual a 100","Aviso");
+            return;
+        }
+        if (parseInt(Suma) > 100) {
+            toastr.warning("El porcentaje no debe ser mayor a 100","Aviso");
+
+            return;
+        }
+        if (parseInt(ObjetivosTotal) < parseInt(NumMinObjetivos))
+        {
+            toastr.warning("El minimo de objetivos es:" +  NumMinObjetivos , "Aviso");
+
+            return;
+        }
+
+
+            $.ajax({
+                    type: 'POST',
+                url: "@Url.Action("UpdColaboradores", "Objetivos")",
+                data: { NumEmpleado: NumeroEmpleadoP, NumEmpleadoJefe: NumEmpleadoJefeP, EvaluacionId: EvaluacionIdP, ComentariosGenerales: ComentariosGeneralesP, Action: ActionP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    //hideLoader();
+                    //SuccessMessage(data);
+                    //location.reload();
+                    Swal.fire({
+                        title: data.Result,
+                        icon: "info",
+                        showCancelButton: false,
+                        showConfirmButton: true
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            location.reload();
+                        }
+                    });
+                    },
+                error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+
+            });
+
+    function AddObjetivos(evaluacionId, numEmpleado, autoEva, fechaIni, fechaFin) {
+        showLoader();
+        $("#container-info").load("@Url.Action("_Create", "Objetivos")?EvaluacionId=" + evaluacionId + "&NumEmpleado=" + numEmpleado + "&AutoEva=" + autoEva + "&FechaIni='" + fechaIni + "'&FechaFin='" + fechaFin + "'", function () {
+            hideLoader();
+        });
+        $("#AgregarObjetivos").modal("show");
+        $('#AgregarObjetivos').data('bs.modal').options.backdrop = 'static';
+
+    }
+
+    function EditarObjetivos(estatus, evaluacionId, objetivoId, numEmpleado, autoEva) {
+        $("#container-edit").load("@Url.Action("_Edit", "Objetivos")?Bandera=1&Estatus=" + estatus + "&EvaluacionId=" + evaluacionId + "&ObjetivoId=" + objetivoId + "&NumEmpleado=" + numEmpleado + "&AutoEva=" + autoEva + "&ValBandera=0")
+        $("#EditarObjetivos").modal("show");
+        $('#EditarObjetivos').data('bs.modal').options.backdrop = 'static';
+    }
+
+    function JustificacionObjetivos(estatus, evaluacionId, objetivoId, numEmpleado, autoEva) {
+        showLoader();
+         $("#container-justifi").load("@Url.Action("_Edit", "Objetivos")?Bandera=1&Estatus=" + estatus + "&EvaluacionId=" + evaluacionId + "&ObjetivoId=" + objetivoId + "&NumEmpleado=" + numEmpleado + "&AutoEva=" + autoEva + "&ValBandera=0")
+         $("#JustificacionObjetivos").modal("show");
+        $('#JustificacionObjetivos').data('bs.modal').options.backdrop = 'static';
+        hideLoader();
+    }
+
+    $('#FinalizarActividades').on('click', function (e) {
+
+        Swal.fire({
+            title: "¿Estas seguro de haber finalizado tus justificaciones?. Recuerda que estas serán enviadas a tu líder para su revisión",
+            icon: "info",
+            showCancelButton: true,
+            showConfirmButton: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                 var NumeroEmpleadoP = $("#hdNumEmpleado").val();
+                   var EvaluacionIdP = $("#hdEvaluacionId").val();
+                    var ActionP = 3; //Pendiente Calificacion Jefe Justificaciones
+
+                   $.ajax({
+                           type: 'POST',
+                       url: "@Url.Action("UpdActividades", "Objetivos")",
+                       data: { NumEmpleado: NumeroEmpleadoP, EvaluacionId: EvaluacionIdP, Accion: ActionP },
+                       beforeSend: function () {
+                           showLoader();
+                       },
+                       success: function (data) {
+                               //SuccessMessage(data);
+                               //$("#FinalizarActividades").addClass('disabled', true);
+                               //$( "#FinalizarActividades" ).last().addClass( "color" );
+                               Swal.fire({
+                                   title: data.Result,
+                                   icon: "info",
+                                   showCancelButton: false,
+                                   showConfirmButton: true
+                               }).then((result) => {
+                                   if (result.isConfirmed) {
+                                       location.reload();
+                                   }
+                               });
+
+                               },
+                           error: function (result) {
+                                   alert('Ocurrio un Error');
+                               }
+                   });
+            }
+        });
+
+    });
+
+     $('#FinalizarAuto').on('click', function (e) {
+
+
+         Swal.fire({
+             title: "Tu autoevaluación será enviada a tu líder. ¿Estás seguro de haber ingresado la información correctamente?",
+             icon: "warning",
+             showCancelButton: true,
+             showConfirmButton: true
+         }).then((result) => {
+             if (result.isConfirmed) {
+                 var NumeroEmpleadoP = $("#hdNumEmpleado").val();
+        var EvaluacionIdP = $("#hdEvaluacionId").val();
+
+           $.ajax({
+               type: 'POST',
+           url: "@Url.Action("MandarMensaAutoEval", "Objetivos")",
+               data: { NumEmpleado: NumeroEmpleadoP, EvaluacionId: EvaluacionIdP },
+               beforeSend: function () {
+                   showLoader();
+               },
+               success: function (data) {
+                   hideLoader();
+               //SuccessMessage(data);
+
+               //$("#FinalizarAuto").addClass('disabled', true);
+               // $( "#FinalizarAuto" ).last().addClass( "color" );
+
+                    Swal.fire({
+                            title: data.Result,
+                            icon: "info",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                location.reload();
+                            }
+                        });
+               },
+           error: function (result) {
+                   alert('Ocurrio un Error');
+               }
+           });
+             }
+         });
+
+
+
+
+     });
+
+
+    function closeMsg() {
+        toggle_visibility('dvMsgs');
+    };
+
+</script>
+
+<script type="text/javascript">
+
+    var TableDatatablesColreorder = function () {
+        var e = function () {
+            var e = $("#sample_3");
+            e.dataTable({
+                destroy: true,
+                language: {
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }, emptyTable: "No data available in table"
+                    , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                    , infoEmpty: "No entries found"
+                    , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                    , lengthMenu: "_MENU_ entries"
+                    , search: "Busqueda:"
+                    , zeroRecords: "No matching records found"
+                },
+                buttons: [
+                    { extend: "print", className: "btn dark btn-outline" }
+                    , { extend: "pdf", className: "btn green btn-outline" }
+                    , { extend: "csv", className: "btn purple btn-outline " }
+                ]
+                //, responsive: !0
+                , colReorder: {
+                    reorderCallback: function () { console.log("callback") }
+                }
+                , order: [[0, "asc"]]
+                , lengthMenu: [[5, 10, 15, 20, -1]
+                    , [5, 10, 15, 20, "All"]]
+                , pageLength: 10
+                , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+            })
+        },
+            o = function () {
+                var e = $("#sample_2");
+                e.dataTable({
+                    language: {
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }, emptyTable: "No data available in table"
+                        , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                        , infoEmpty: "No entries found"
+                        , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                        , lengthMenu: "_MENU_ entries"
+                        , search: "Busqueda:"
+                        , zeroRecords: "No matching records found"
+                    },
+                    buttons: [
+                        { extend: "print", className: "btn dark btn-outline" }
+                        , { extend: "pdf", className: "btn green btn-outline" }
+                        , { extend: "csv", className: "btn purple btn-outline " }
+                    ]
+                    , responsive: !0
+                    , colReorder: {
+                        reorderCallback: function () { console.log("callback") }
+                    }
+                    , order: [[0, "asc"]]
+                    , lengthMenu: [[5, 10, 15, 20, -1]
+                        , [5, 10, 15, 20, "All"]]
+                    , pageLength: 10
+                    , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+                })
+            }; return {
+                init: function () {
+                    jQuery().dataTable && (e(), o())
+                }
+            }
+    }();
+
+
+    jQuery(document).ready(function () {
+        TableDatatablesColreorder.init();
+
+
+        $('span').click(function () {
+            if ($(this).hasClass('first')) {
+                //$('#nprogress-bar').val('0');
+                //$(this).nextAll().removeClass('border-change');
+                //$('.percent').html("0% Complete");
+                $('#first').show();
+                $('#second').hide();
+                $('#third').hide();
+                $('#fourth').hide();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('second')) {
+                //$(this).nextAll().removeClass('border-change');
+                //$('#nprogress-bar').val('34');
+                //$(this).prevAll().addClass('border-change');
+                //$(this).addClass('border-change');
+                //$('.percent').html("33% Complete");
+                $('#second').show();
+                $('#first').hide();
+                $('#third').hide();
+                $('#fourth').hide();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('third')) {
+                //$(this).nextAll().removeClass('border-change');
+                //$('#nprogress-bar').val('67');
+                //$(this).prevAll().addClass('border-change');
+                //$(this).addClass('border-change');
+                //$('.percent').html("66% Complete");
+                $('#second').hide();
+                $('#first').hide();
+                $('#fourth').hide();
+                $('#third').show();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('fourth')) {
+                //$('#nprogress-bar').val('100');
+                //$(this).addClass('border-change');
+                //$(this).prevAll().addClass('border-change');
+                //$('.percent').html("100% Complete");
+                $('#third').hide();
+                $('#first').hide();
+                $('#fourth').show();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('five')) {
+                //$('#nprogress-bar').val('100');
+                //$(this).addClass('border-change');
+                //$(this).prevAll().addClass('border-change');
+                //$('.percent').html("100% Complete");
+                $('#third').hide();
+                $('#first').hide();
+                $('#fourth').hide();
+                $('#five').show();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('six')) {
+                //$('#nprogress-bar').val('100');
+                //$(this).addClass('border-change');
+                //$(this).prevAll().addClass('border-change');
+                //$('.percent').html("100% Complete");
+                $('#third').hide();
+                $('#first').hide();
+                $('#fourth').hide();
+                $('#five').hide();
+                $('#six').show();
+                $('#seven').hide();
+                $('#eight').hide();
+            }
+            else if ($(this).hasClass('seven')) {
+                //$('#nprogress-bar').val('100');
+                //$(this).addClass('border-change');
+                //$(this).prevAll().addClass('border-change');
+                //$('.percent').html("100% Complete");
+                $('#third').hide();
+                $('#first').hide();
+                $('#fourth').hide();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').show();
+                $('#eight').hide();
+            }
+            else {
+                //$('#nprogress-bar').val('100');
+                //$(this).addClass('border-change');
+                //$(this).prevAll().addClass('border-change');
+                //$('.percent').html("100% Complete");
+                $('#third').hide();
+                $('#first').hide();
+                $('#fourth').hide();
+                $('#five').hide();
+                $('#six').hide();
+                $('#seven').hide();
+                $('#eight').show();
+            }
+        });
+    });
+
+</script>
+
+
+
+<script type="text/javascript">
+
+    var TableDatatablesColreorder = function () {
+        var e = function () {
+            var e = $("#sample_1");
+            e.dataTable({
+                destroy: true,
+                language: {
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }, emptyTable: "No hay datos disponibles en la tabla"
+
+                },
+                buttons: [
+
+                ]
+                //, responsive: !0
+                , colReorder: {
+                    reorderCallback: function () { console.log("callback") }
+                }
+                , order: [[0, "asc"]]
+                , lengthMenu: [[5, 10, 15, 20, -1]
+                    , [5, 10, 15, 20, "All"]]
+                , pageLength: -1
+                , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+            })
+        },
+            o = function () {
+                var e = $("#sample_2");
+                e.dataTable({
+                    language: {
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }, emptyTable: "No data available in table"
+                        , info: "Showing _START_ to _END_ of _TOTAL_ entries"
+                        , infoEmpty: "No entries found"
+                        , infoFiltered: "(filtered1 from _MAX_ total entries)"
+                        , lengthMenu: "_MENU_ entries"
+
+                    },
+                    buttons: [
+                        { extend: "print", className: "btn dark btn-outline" }
+                        , { extend: "pdf", className: "btn green btn-outline" }
+                        , { extend: "csv", className: "btn purple btn-outline " }
+                    ]
+                    , responsive: !0
+                    , colReorder: {
+                        reorderCallback: function () { console.log("callback") }
+                    }
+                    , order: [[0, "asc"]]
+                    , lengthMenu: [[5, 10, 15, 20, -1]
+                        , [5, 10, 15, 20, "All"]]
+                    , pageLength: 10
+                    , dom: "<'row' <'col-md-12'B>><'row'<'col-md-6 col-sm-12'l><'col-md-6 col-sm-12'f>r><'table-scrollable't><'row'<'col-md-5 col-sm-12'i><'col-md-7 col-sm-12'p>>"
+                })
+            }; return {
+                init: function () {
+                    jQuery().dataTable && (e(), o())
+                }
+            }
+    }();
+
+
+    jQuery(document).ready(function () {
+        TableDatatablesColreorder.init()
+    });
+
+</script>

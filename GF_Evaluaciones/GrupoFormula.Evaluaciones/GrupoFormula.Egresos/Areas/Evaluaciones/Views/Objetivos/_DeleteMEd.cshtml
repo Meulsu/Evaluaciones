@@ -1,0 +1,256 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ObjetivosMedicionUIModel
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script src="~/assets/pages/scripts/components-select2.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        UpdateProjectDiv(data.view);
+        toastr.success(data.Result, "Aviso")
+        $('#modal-container').modal('hide');
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+
+</script>
+
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Editar Objetivos </h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    var ObjetivoMedId = Model.ObjetivoMedId;
+    var FechaCumpl = Model.FechaCumplimiento.ToString("dd/MM/yyyy") == "01/01/1900" ? "" : Model.FechaCumplimiento.ToString("dd/MM/yyyy");
+    var TipoObjetivo = Model.IdTipoObjetivo;
+
+<div class="modal-body">
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="NumEmpleado" name="NumEmpleado" value="@ViewBag.NumEmpleado" />
+    <input type="hidden" id="hdEvaluacion" name="hdEvaluacion" value="@ViewBag.EvaluacionId" />
+    <input type="hidden" id="hdObjetivoMedId" name="hdObjetivoMedId" value="@ViewBag.ObjetivoMedId" />
+    <input type="hidden" name="hdFechaCumplimiento" id="hdFechaCumplimiento" value="@FechaCumpl" />
+    <input type="hidden" name="hdTipoObjetivos" id="hdTipoObjetivos" value="@TipoObjetivo" />
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Objetivos <span id="spndescripcion" style="color:red" class="display-hide">*</span>
+                </label>
+                <div class="col-md-8">
+                    <textarea rows="2" cols="40" id="txtDescripcion" class="form-control">@Model.Descripcion</textarea>
+                </div>
+                <input id="txtMensajeDescripcion" hidden type="text" name="txtMensajeDescripcion" class="alert-danger" style="border:hidden; width:97%" />
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Como, "Cómo", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    <textarea rows="2" cols="40" id="txtComo" class="form-control">@Model.Como</textarea>
+                </div>
+                @Html.ValidationMessageFor(model => model.Como, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Medicion, "Medición", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    <textarea rows="2" cols="40" id="txtMedicion" class="form-control">@Model.Medicion</textarea>
+                </div>
+                @Html.ValidationMessageFor(model => model.Medicion, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Peso, "Peso(%)", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownList("Peso", new SelectList(ViewBag.UPeso, "Value", "Text"), new { id = "Peso", @class = "form-control" })
+                    <input id="txtPeso" hidden type="text" name="txtPeso" class="alert-danger" style="border:hidden; width:97%" />
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6" style="visibility:hidden;">
+            <div class="form-group">
+                <div class="col-md-8">
+                    <textarea rows="1" cols="43" id="txtMedicion" class="form-control"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TipoEvaluador, "Evaluador", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownList("Eval", new SelectList(ViewBag.UEvComb, "Value", "Text"), new { id = "Eval", @class = "form-control" })
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Enfoque Negocio <span id="spnTipoObj" style="color:red" class="display-hide">*</span>
+                </label>
+                <div class="col-md-8">
+                    <div class="input-group select2-bootstrap-append">
+                        @Html.DropDownList("IdTipoObjetivo", (IEnumerable<SelectListItem>)ViewBag.TipoObj, new { id = "IdTipoObjetivo", @class = "form-control select2 css-select", @multiple = "multiple" })
+                        <span class="input-group-btn">
+                            <button class="btn btn-default" type="button" data-select2-open="multiappend">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Fecha Cumplimiento
+                </label>
+                <div class="col-md-8" id="dvFechaCumplimimento">
+                    <div class="input-group input-daterange">
+                        @*<span class="input-group-addon">de</span>*@
+                        <i class="fa"></i>
+                        <input type="text" class="form-control" id="FechaCumpl" value="@FechaCumpl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="modal-footer">
+
+        <div class="col-md-12">
+            <button type="button" class="btn green" data-dismiss="modal">Cancelar</button>
+
+            <a onclick='Guardar()' class="btn green" data-style="zoom-in" data-loading>
+                <span class="ladda-label">
+                    <i></i>&nbsp;&nbsp;Guardar
+                </span>
+
+            </a>
+        </div>
+    </div>
+}
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#txtDescripcion").prop('disabled', true);
+        $("#txtComo").prop('disabled', true);
+        $("#txtMedicion").prop('disabled', true);
+        $("#Peso").prop('disabled', true);
+        $("#Eval").prop('disabled', true);
+        $("#IdTipoObjetivo").prop('disabled', true);
+        $("#FechaCumpl").prop('disabled', true);
+
+        var TipoObjP = $("#IdTipoObjetivo").val();
+        var FechaP = $("#FechaCumpl").val();
+
+    });
+
+    function Guardar() {
+
+        var TipoCalP;
+        var TipoObjP = "";
+        var FechaP = "";
+        var PesoP = 0;
+        var DescripcionP = $("#txtDescripcion").val();
+        var ComoP = $("#txtComo").val();
+        var MedicionP = $("#txtMedicion").val();
+        if ($("#Peso").val() != ' ') {
+
+            PesoP = $("#Peso").val();
+        }
+        var EvaluacionIdP = $("#hdEvaluacion").val();
+        var NumSupevisorP = $("#Eval").val();
+        var TipoEvalP = $('#Eval option:selected').text();
+        var ObjetivoMedIdP = $("#hdObjetivoMedId").val();
+
+        if (TipoEvalP == 'Evaluador1') {
+            TipoCalP = 2;
+        }
+        if (TipoEvalP == 'Evaluador2') {
+            TipoCalP = 3;
+        }
+        if (TipoEvalP == 'Recursos Humanos') {
+            TipoCalP = 4;
+        }
+        if ($("#IdTipoObjetivo").val() != null) {
+            TipoObjP = $("#IdTipoObjetivo").val();
+        }
+        if ($("#FechaCumpl").val() != "") {
+            FechaP = $("#FechaCumpl").val();
+        }
+
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("EliminarObjetivosMed", "Objetivos")?Descripcion=' + DescripcionP + ' &ObjetivoMedId=' + ObjetivoMedIdP + ' &EvaluacionId=' + EvaluacionIdP + ' &Como=' + ComoP + '&Medicion=' + MedicionP + '&Peso=' + PesoP + '&TipoEval=' + TipoEvalP + ' &NumSupevisor=' + NumSupevisorP + '&TipoCal=' + TipoCalP + '&TipoObj=' + TipoObjP + '&FechaCumpl=' + FechaP,
+                 contentType: false,
+                 processData: false,
+                success: function (data) {
+                     SuccessMessage(data);
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+
+    }
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        var data = $("#hdTipoObjetivos").val();
+        var dataArray = data.toString().split(",");
+        $("#IdTipoObjetivo").val(dataArray).trigger('change');
+    });
+
+</script>

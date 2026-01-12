@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Test_GrupoModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'Test_Grupo.dbo.CotizacionDetalle' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CotizacionDetalle">
+          <Key>
+            <PropertyRef Name="LineNum" />
+            <PropertyRef Name="ShipDate" />
+            <PropertyRef Name="Obs" />
+            <PropertyRef Name="DocEntry" />
+          </Key>
+          <Property Name="Empresa" Type="nvarchar" MaxLength="100" />
+          <Property Name="LineNum" Type="int" Nullable="false" />
+          <Property Name="ItemCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="Dscription" Type="nvarchar" MaxLength="100" />
+          <Property Name="Quantity" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="Price" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="ShipDate" Type="datetime" Nullable="false" />
+          <Property Name="Obs" Type="ntext" Nullable="false" />
+          <Property Name="LineTotal" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="VatSum" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="DocEntry" Type="int" Nullable="false" />
+          <Property Name="PQTGrpNum" Type="int" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'Test_Grupo.dbo.CotizacionEncabezado' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="CotizacionEncabezado">
+          <Key>
+            <PropertyRef Name="DocNum" />
+            <PropertyRef Name="NumAtCard" />
+            <PropertyRef Name="DocEntry" />
+          </Key>
+          <Property Name="Empresa" Type="nvarchar" MaxLength="100" />
+          <Property Name="DocNum" Type="int" Nullable="false" />
+          <Property Name="CardName" Type="nvarchar" MaxLength="100" />
+          <Property Name="NumAtCard" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DocTotal" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="PQTGrpNum" Type="int" />
+          <Property Name="VatSum" Type="numeric" Precision="19" Scale="6" />
+          <Property Name="Sub" Type="numeric" Precision="20" Scale="6" />
+          <Property Name="DocEntry" Type="int" Nullable="false" />
+          <Property Name="IdWeb" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="Test_GrupoModelStoreContainer">
+          <EntitySet Name="CotizacionDetalle" EntityType="Self.CotizacionDetalle" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[CotizacionDetalle].[Empresa] AS [Empresa], 
+[CotizacionDetalle].[LineNum] AS [LineNum], 
+[CotizacionDetalle].[ItemCode] AS [ItemCode], 
+[CotizacionDetalle].[Dscription] AS [Dscription], 
+[CotizacionDetalle].[Quantity] AS [Quantity], 
+[CotizacionDetalle].[Price] AS [Price], 
+[CotizacionDetalle].[ShipDate] AS [ShipDate], 
+[CotizacionDetalle].[Obs] AS [Obs], 
+[CotizacionDetalle].[LineTotal] AS [LineTotal], 
+[CotizacionDetalle].[VatSum] AS [VatSum], 
+[CotizacionDetalle].[DocEntry] AS [DocEntry], 
+[CotizacionDetalle].[PQTGrpNum] AS [PQTGrpNum]
+FROM [dbo].[CotizacionDetalle] AS [CotizacionDetalle]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CotizacionEncabezado" EntityType="Self.CotizacionEncabezado" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+[CotizacionEncabezado].[Empresa] AS [Empresa], 
+[CotizacionEncabezado].[DocNum] AS [DocNum], 
+[CotizacionEncabezado].[CardName] AS [CardName], 
+[CotizacionEncabezado].[NumAtCard] AS [NumAtCard], 
+[CotizacionEncabezado].[DocTotal] AS [DocTotal], 
+[CotizacionEncabezado].[PQTGrpNum] AS [PQTGrpNum], 
+[CotizacionEncabezado].[VatSum] AS [VatSum], 
+[CotizacionEncabezado].[Sub] AS [Sub], 
+[CotizacionEncabezado].[DocEntry] AS [DocEntry], 
+[CotizacionEncabezado].[IdWeb] AS [IdWeb]
+FROM [dbo].[CotizacionEncabezado] AS [CotizacionEncabezado]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Test_GrupoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CotizacionDetalle">
+          <Key>
+            <PropertyRef Name="LineNum" />
+            <PropertyRef Name="ShipDate" />
+            <PropertyRef Name="Obs" />
+            <PropertyRef Name="DocEntry" />
+          </Key>
+          <Property Name="Empresa" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LineNum" Type="Int32" Nullable="false" />
+          <Property Name="ItemCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Dscription" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Quantity" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="Price" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="ShipDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Obs" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LineTotal" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="VatSum" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="DocEntry" Type="Int32" Nullable="false" />
+          <Property Name="PQTGrpNum" Type="Int32" />
+        </EntityType>
+        <EntityType Name="CotizacionEncabezado">
+          <Key>
+            <PropertyRef Name="NumAtCard" />
+            <PropertyRef Name="DocEntry" />
+            <PropertyRef Name="DocNum" />
+          </Key>
+          <Property Name="Empresa" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CardName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="NumAtCard" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DocTotal" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="PQTGrpNum" Type="Int32" />
+          <Property Name="VatSum" Type="Decimal" Precision="19" Scale="6" />
+          <Property Name="Sub" Type="Decimal" Precision="20" Scale="6" />
+          <Property Name="DocEntry" Type="Int32" Nullable="false" />
+          <Property Name="IdWeb" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DocNum" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="CotizacionesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CotizacionDetalle" EntityType="Self.CotizacionDetalle" />
+          <EntitySet Name="CotizacionEncabezado" EntityType="Self.CotizacionEncabezado" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Test_GrupoModelStoreContainer" CdmEntityContainer="CotizacionesEntities">
+          <EntitySetMapping Name="CotizacionDetalle">
+            <EntityTypeMapping TypeName="Test_GrupoModel.CotizacionDetalle">
+              <MappingFragment StoreEntitySet="CotizacionDetalle">
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="LineNum" ColumnName="LineNum" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="Dscription" ColumnName="Dscription" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="ShipDate" ColumnName="ShipDate" />
+                <ScalarProperty Name="Obs" ColumnName="Obs" />
+                <ScalarProperty Name="LineTotal" ColumnName="LineTotal" />
+                <ScalarProperty Name="VatSum" ColumnName="VatSum" />
+                <ScalarProperty Name="DocEntry" ColumnName="DocEntry" />
+                <ScalarProperty Name="PQTGrpNum" ColumnName="PQTGrpNum" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CotizacionEncabezado">
+            <EntityTypeMapping TypeName="Test_GrupoModel.CotizacionEncabezado">
+              <MappingFragment StoreEntitySet="CotizacionEncabezado">
+                <ScalarProperty Name="DocNum" ColumnName="DocNum" />
+                <ScalarProperty Name="Empresa" ColumnName="Empresa" />
+                <ScalarProperty Name="CardName" ColumnName="CardName" />
+                <ScalarProperty Name="NumAtCard" ColumnName="NumAtCard" />
+                <ScalarProperty Name="DocTotal" ColumnName="DocTotal" />
+                <ScalarProperty Name="PQTGrpNum" ColumnName="PQTGrpNum" />
+                <ScalarProperty Name="VatSum" ColumnName="VatSum" />
+                <ScalarProperty Name="Sub" ColumnName="Sub" />
+                <ScalarProperty Name="DocEntry" ColumnName="DocEntry" />
+                <ScalarProperty Name="IdWeb" ColumnName="IdWeb" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

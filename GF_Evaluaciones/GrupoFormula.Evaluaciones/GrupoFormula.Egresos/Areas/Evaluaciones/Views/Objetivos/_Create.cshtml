@@ -1,0 +1,566 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ObjetivosUIModel
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script src="~/assets/pages/scripts/components-select2.min.js"></script>
+<style>
+    .display-hide {
+        display: none !important;
+    }
+
+    .info-text {
+        margin: 1rem 2rem 1rem 2rem;
+        border-radius: 0.37rem !important;
+        padding: 3px;
+    }
+
+        .info-text p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+</style>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+
+
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        /* populateDiv($("#patientList"), data);*/
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        /*UpdateProjectDiv(data.view);*/
+        if (data.Result.includes("maximo")) {
+            toastr.warning(data.Result, "Aviso")
+
+        }
+
+        else {
+            toastr.success(data.Result, "Aviso")
+            location.reload();
+        }
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+
+</script>
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+@*<div id="modal-container" class="modal fade"
+         tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" id="Contentmodal1">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+
+        </div>
+    </div>
+    <div id="stack2" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" style="width:65% !important;">
+            <div class="modal-content" id="Contentmodalprog">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+    </div>*@
+
+
+
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+    <h4 class="modal-title" id="myModalLabel"> Agregar objetivo </h4>
+</div>
+@using (Html.BeginForm())
+{
+    <div class="modal-body">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="hdEvaluacion" id="hdEvaluacion" value="@ViewBag.EvaluacionId " />
+        <input type="hidden" name="hdNumEmpleado" id="hdNumEmpleado" value="@ViewBag.NumEmpleado " />
+        <input type="hidden" name="hdSumaPeso" id="hdPeso" value="@ViewBag.SumPeso " />
+        <input type="hidden" name="hdTipoCalif" id="hdTipoCalif" value="@ViewBag.AutoEva" />
+        <input type="hidden" name="hdFechaIni" id="hdFechaIni" value="@ViewBag.FechaIni" />
+        <input type="hidden" name="hdFechaFin" id="hdFechaFin" value="@ViewBag.FechaFin" />
+        <div class="row">
+
+            <div class="bg-info info-text" id="divInfo" hidden>
+
+            </div>
+        </div>
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(0).Descripcion" />Objetivo <span id="spndescripcion" style="color:red;border:1px">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="100" id="txtDescripcion" class="form-control" onclick="showAlert(1);"></textarea>
+                    </div>
+                    <input id="txtMensajeDescripcion" hidden type="text" name="txtMensajeDescripcion" class="alert-danger" style="border:hidden; width:97%" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(1).Descripcion" />Actividades <span id="spnComo" style="color:red">*</span>
+                    </label>
+                    @*@Html.LabelFor(model => model.Como, "Actividades", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnComo" style="color:red">*</span>*@
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="60" id="txtComo" class="form-control" onclick="showAlert(3);"></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(2).Descripcion" />Indicador de medición<span id="spnMedicion" style="color:red">*</span>
+                    </label>
+                    @*@Html.LabelFor(model => model.Medicion, "Indicador Medición", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnMedicion" style="color:red">*</span>*@
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="60" id="txtMedicion" class="form-control" onclick="showAlert(2);"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(3).Descripcion" />Enfoque de negocio<span id="spnTipoObj" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8">
+                        <div class="input-group select2-bootstrap-append">
+                            @Html.DropDownList("IdTipoObjetivo", (IEnumerable<SelectListItem>)ViewBag.TipoObj, new { id = "IdTipoObjetivo", @class = "form-control select2 css-select", @multiple = "multiple", @onclick = "return hideAlert();" })
+
+                            <span class="input-group-btn">
+                                <button class="btn btn-default" type="button" data-select2-open="multiappend" onclick="return hideAlert();">
+                                    <span class="glyphicon glyphicon-search"></span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 display-hide">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Comentarios, "Comentarios", htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        <textarea rows="4" cols="60" id="txtCometarios" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="col-md-6" style="visibility:hidden;">
+                    <div class="form-group">
+                        <div class="col-md-8">
+                            <textarea rows="1" cols="43" id="txtMedicion" class="form-control"></textarea>
+                        </div>
+                    </div>
+                </div>*@
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(4).Descripcion" />Peso (%)<span id="spnPeso" style="color:red">*</span>
+                    </label>
+                    @*@Html.LabelFor(model => model.Peso, "Peso(%)", htmlAttributes: new { @class = "control-label col-md-4" })<span id="spnPeso" style="color:red">*</span>*@
+                    <div class="col-md-8">
+                        @Html.DropDownList("Peso", new SelectList(ViewBag.UPeso, "Value", "Text"), new { id = "Peso", @class = "form-control", @onclick = "return hideAlert();" })
+                        <input id="txtPeso" hidden type="text" name="txtPeso" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        Evaluador
+                    </label>
+                    <div class="col-md-8">
+                        @Html.DropDownList("EvaluadorID", (IEnumerable<SelectListItem>)ViewBag.Evaluadores, new { id = "EvaluadorID", @class = "form-control", @disabled = "disabled" })
+                        <input id="txtMensajeEvaluador" hidden type="text" name="txtMensajeEvaluador" class="alert-danger" style="border:hidden; width:97%" />
+                    </div>
+                </div>
+            </div>
+
+            @if (@ViewBag.AutoEva == 1 && ViewBag.Estatus == 12) // AutoEvaluacion y Abierto a Evaluacion
+            {
+                @*<div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-4">
+                                
+                                <span id="spncalificacion" style="color:red" class="display-hide">*</span>
+                            </label>
+                            <div class="col-md-8">
+                                <input type="text" name="CalificacionPropia" 
+                                       
+                                       " class="form-control input-number" style="width:100%" value="" />
+                                <input id="txtCalificacion" hidden type="text" name="txtCalificacion" class="alert-danger" style="border:hidden; width:97%" />
+                            </div>
+                        </div>
+                    </div>*@
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(9).Descripcion" /> Mi calificación <span id="spncalificacion" style="color:red" class="display-hide">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            @Html.DropDownList("Calificacion", new SelectList(ViewBag.UCalif, "Value", "Text"), new { id = "CalificacionPropia", @class = "form-control" })
+                            <input id="txtCalif" hidden type="text" name="txtCalif" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+
+            }
+            @*<div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Enfoque de negocio <span id="spnTipoObj" style="color:red" class="display-hide">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            <div class="input-group select2-bootstrap-append">
+                                @Html.DropDownList("IdTipoObjetivo", (IEnumerable<SelectListItem>)ViewBag.TipoObj, new { id = "IdTipoObjetivo", @class = "form-control select2 css-select", @multiple = "multiple" })
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default" type="button" data-select2-open="multiappend">
+                                        <span class="glyphicon glyphicon-search"></span>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4">
+                        <img src="~/Images/informacion_Comentario.png" style="width:15px; height:15px;" alt="" data-toggle="tooltip" title="@Model.listAyudaTooltip.ElementAt(5).Descripcion" />Fecha de cumplimiento<span id="spnFechaCum" style="color:red">*</span>
+                    </label>
+                    <div class="col-md-8" id="dvFechaCumplimimento">
+                        <div class="input-group input-daterange">
+                            @*<span class="input-group-addon">de</span>*@
+                            <i class="fa"></i>
+                            <input type="text" class="form-control" id="FechaCumpl" onclick="hideAlert();">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Cerrar</button>
+            <a onclick='Guardar()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                Guardar
+            </a>
+            &nbsp;&nbsp;
+            @*<a onclick='Limpiar_Filtros()' class="btn blue" data-style="zoom-in" data-loading>
+                    <span class="ladda-label">
+                        <i></i>&nbsp;&nbsp;Limpiar Filtros
+                    </span>
+                </a>*@
+        </div>
+    </div>
+}
+
+
+
+
+<script type="text/javascript">
+
+    $('.input-number').on('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+        $("#CalificacionPropia").blur(function () {
+        var CalificacionP = $("#CalificacionPropia").val();
+
+            if (parseInt(CalificacionP) > 100) {
+                toastr.warning('La calificación no debe ser mayor a 100.',"Aviso");
+                document.getElementById("CalificacionPropia").value = "";
+        }
+
+            //if (parseInt(CalificacionP) <= 0) {
+            //    toastr.warning('La Calificación debe ser mayor a 0.',"Aviso");
+            //document.getElementById("CalificacionPropia").value = "";
+        //}
+
+    });
+
+    function Guardar() {
+
+        var transicion = true;
+
+        var CalificacionP = $("#CalificacionPropia").val();
+
+        if ($("#txtDescripcion").val().trim() == '') {
+
+            toastr.warning('El objetivo es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#txtComo").val().trim() == '') {
+
+
+            toastr.warning('La actividad es obligatoria.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#txtMedicion").val().trim() == '') {
+
+
+            toastr.warning('El indicador de medición es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#IdTipoObjetivo").val() == '' || $("#IdTipoObjetivo").val() == null) {
+
+            toastr.warning('El enfoque de negocio es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+         if ($("#Peso").val() == '') {
+
+            toastr.warning('El peso es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+        if ($("#FechaCumpl").val() == '') {
+
+            toastr.warning('La fecha de cumplimiento es obligatorio.', "Aviso");
+
+            transicion = false;
+        }
+
+        if (parseInt(CalificacionP) > 100) {
+            toastr.warning('La calificación no debe ser mayor a 100.', "Aviso");
+            document.getElementById("CalificacionPropia").value = "";
+            transicion = false;
+        }
+
+        //if (parseInt(CalificacionP) <= 0) {
+        //    toastr.warning('La Calificación debe ser mayor a 0.',"Aviso");
+        //    document.getElementById("CalificacionPropia").value = "";
+        //    transicion = false;
+        //}
+
+        if ($("#IdTipoObjetivo").val() != null) {
+
+            if ($("#IdTipoObjetivo").val().length >= 3) {
+                toastr.warning('Únicamente puedes seleccionar máximo dos enfoques de negocio.', "Aviso");
+                transicion = false;
+            }
+        }
+
+    if (transicion == true) {
+
+        var TipoObjP = "";
+        var FechaP = "";
+        var PesoP = 0;
+        var Tipo_Calif = $("#hdTipoCalif").val();
+        var DescripcionP = $("#txtDescripcion").val();
+        var ComoP = $("#txtComo").val();
+        var MedicionP = $("#txtMedicion").val();
+
+        if ($("#Peso").val() != '') {
+
+           PesoP = $("#Peso").val();
+        }
+
+
+        if (Tipo_Calif == 1) {//solo si el colaborador puso autoevaluarse
+
+            if ($("#CalificacionPropia").val() != undefined) {
+                var CalificacionP = $("#CalificacionPropia").val();
+            }
+            else {
+                 var CalificacionP = "0";
+            }
+        }
+        else {
+            var CalificacionP = "0";
+        }
+        var ComentariosP = $("#txtCometarios").val();
+        var EvaluacionIdP = $("#hdEvaluacion").val();
+        var NumEmpleadoP = $("#hdNumEmpleado").val();
+        var EvaluadorIDP = $("#EvaluadorID").val();
+        if ($("#IdTipoObjetivo").val() != null) {
+             TipoObjP = $("#IdTipoObjetivo").val();
+        }
+        if ($("#FechaCumpl").val() != "") {
+             FechaP = $("#FechaCumpl").val();
+        }
+
+             $.ajax({
+                 type: "POST",
+                 url: "@Url.Action("AgregarObjetivos", "Objetivos")",
+                 data: { Descripcion: DescripcionP, EvaluacionId: EvaluacionIdP, Como: ComoP, Medicion: MedicionP, Peso: PesoP, Calificacion: CalificacionP, Comentarios: ComentariosP, NumEmpleado: NumEmpleadoP, NumEvaluador: EvaluadorIDP, TipoObj: TipoObjP, FechaCumpl: FechaP },
+                 beforeSend: function () {
+                     showLoader();
+                 },
+                 success: function (data) {
+                     //hideLoader();
+                     //SuccessMessage(data);
+                     //$("#AgregarObjetivos").modal("hide");
+                     Swal.fire({
+                         title: data.Result,
+                         icon: "info",
+                         showCancelButton: false,
+                         showConfirmButton: true
+                     }).then((result) => {
+                         if (result.isConfirmed) {
+                             location.reload();
+                         }
+                     });
+                },
+                error: function (xhr, status, p3, p4) {
+                    var err = "Error " + " " + status + " " + p3 + " " + p4;
+                    if (xhr.responseText && xhr.responseText[0] == "{")
+                        err = JSON.parse(xhr.responseText).Message;
+                    console.log(err);
+                }
+            });
+        }
+    }
+    function ModoErrorSucess(grupo, conError) {
+        switch (grupo) {
+            case "Descripcion":
+                if (conError == true) {
+                    $("#spndescripcion").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spndescripcion").addClass('display-hide');
+                    $('#txtMensajeDescripcion').hide(500);
+                }
+                break;
+
+            case "Calificacion":
+                if (conError == true) {
+                    $("#spncalificacion").removeClass('display-hide');
+
+                }
+                else {
+                    $("#spncalificacion").addClass('display-hide');
+                    $('#txtCalificacion').hide(500);
+                }
+                break;
+        }
+    }
+    function Limpiar_Filtros() {
+        document.getElementById("Texto").value = "";
+    }
+
+    function showAlert(option) {
+        var varHTML = '';
+        switch (option) {
+            case 1:
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Objetivo</strong> <i class="fa fa-info-circle"></i><br/> La Metodología SMART es una herramienta eficaz para establecer y alcanzar objetivos de manera más efectiva, definiendo metas específicas, medibles, alcanzables, relevantes para el negocio y con un tiempo determinado. Al enfocarte en estos elementos, aumentas la probabilidad de éxito y mejoras tu capacidad para evaluar y ajustar tus objetivos según sea necesario.'+
+                          '<br/><br/><strong>Ejemplo:</strong> Incrementar durante el 2024 un 10% las ventas contra 2023, utilizando estrategias de activación de marca, crecimiento de la cartera de clientes, nuevas propuestas comerciales y mejora del servicio al cliente, con el fin de aumentar la participación en el mercado para mejorar el rendimiento comercial de la empresa.</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+            case 2:
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Indicador de medición</strong> <i class="fa fa-info-circle"></i><br/> El indicador de medición te permite cuantificar y medir el avance de tu objetivo. <br/><br/> <strong>Ejemplo:</strong> Si tu objetivo es incrementar las ventas, el porcentaje de incremento vs el año anterior puede ser tu indicador (ej. incremetar un 5% las ventas que se generaron en 2023). Este número te muestra cuánto te acercas a tu meta; al monitorearlo constantemente, puedes ajustar tu planeación para lograr el cumplimiento de tu objetivo.</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+            case 3:
+                $("#divInfo").empty();
+                $("#divInfo").css("display", "block");
+                varHTML = '<p><strong>Actividades</strong> <i class="fa fa-info-circle"></i><br/> En este apartado deberás detallar de qué manera realizarás tus objetivos. Tener un plan te dará la claridad de los pasos a seguir durante el año.<br/><br/> <strong>Ejemplo:</strong> Si tu objetivo es incrementar las ventas, una actividad para lograrlo puede ser la "creación de una nueva estrategia de propuestas comerciales" o el "crecimiento de la cartera de clientes". '+
+                'Recuerda, entre más específica sea tu planeación, tendrás mayor control para alcanzar tu objetivo."</p>';
+
+                $("#divInfo").append(varHTML);
+                break;
+        }
+    }
+
+    function hideAlert() {
+        $("#divInfo").empty();
+        $("#divInfo").css("display", "none");
+    }
+</script>
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    var DateFin = $("#hdFechaFin").val();
+    var DateIni = $("#hdFechaIni").val();
+    var nowDate = new Date();
+    var today = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 0, 0, 0, 0);
+
+
+    //$(document).ready(function () {
+
+    //    $('#modal-container').modal({ backdrop: 'static', keyboard: false })
+
+    //});
+
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "es",
+        fontsize: 6,
+        startDate: DateIni,
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+
+
+</script>

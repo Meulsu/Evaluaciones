@@ -1,0 +1,291 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model  GrupoFormula.Testigos.Areas.Testigos.Models.TestigosUIModel
+@{
+    ViewBag.Title = "Obtener";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<div id="fullCalModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+
+            <div id="modalBody">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="30" height="30" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                @Html.ActionLink("Home", "ObtenerTestigos", "Testigos")
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <span>Testigos</span>
+            </li>
+        </ul>
+        <div class="page-toolbar">
+
+        </div>
+
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" style="width:80% !important">
+                <div id="Contentmodal1" class="modal-content">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="stack2" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" style="width:65% !important">
+                <div class="modal-content" id="Contentmodalprog">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet light bordered">
+
+        <div class="portlet-title">
+            <div class="caption">
+                <i class="icon-settings font-blue-dark"></i>
+                <span class="caption-subject font-blue-dark sbold uppercase">Testigos</span>
+            </div>
+        </div>
+
+        <div class="modal container bs-modal-lg" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <!-- /.modal-content --><div class="modal-content" id='myModalContent'></div>
+            </div>
+            <!-- /.modal-dialog -->
+        </div>
+
+        <div class="portlet-body">
+
+            <div class="portlet box green">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>Filtros
+                    </div>
+                    <div class="tools">
+                        <a href="javascript:;" class="collapse"> </a>
+                    </div>
+                </div>
+                <div class="portlet-body form">
+                    <!-- BEGIN FORM-->
+
+                    <form action="#" class="form-horizontal form-bordered">
+                        <div class="form-horizontal">
+                            @Html.AntiForgeryToken()
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Id_BusinessUnit, "Unidad Negocio:", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Id_BusinessUnit", (IEnumerable<SelectListItem>)ViewBag.UUnidadNegocio, "Seleccionar...", new { id = "Id_BusinessUnit", @class = "form-control", onchange = "LlenarEmisora(this.value);" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Id_Radio, "Emisora:", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Id_Radio", Enumerable.Empty<SelectListItem>(), "Seleccionar...", new { Id_Radio = "Id_Radio", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Id_Client, "Cliente:", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("Id_Client", (IEnumerable<SelectListItem>)ViewBag.UClientes, "Seleccionar...", new { Id_Client = "Id_Client", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Id_Order, "Orden:", htmlAttributes: new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.EditorFor(model => model.Id_Order, new { htmlAttributes = new { @class = "form-control", @style = "text-transform:uppercase", autofocus = "autofocus" } })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="row">
+                                <div class="col-md-offset-5 col-md-8">
+                                    <a onclick='BuscaAJAX()' class="btn blue-chambray mt-ladda-btn ladda-button btn-circle" data-style="zoom-in" data-loading>
+                                        <span class="ladda-label">
+                                            <i class="icon-magnifier"></i>&nbsp;&nbsp;Buscar
+                                        </span>
+                                        <span class="ladda-spinner"></span>
+                                        <div class="ladda-progress" style="width: 0px;"></div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- END FORM-->
+                </div>
+            </div>
+
+            <div id="loader" class=" aletr" style="display:none">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+
+            <script type="text/javascript">
+
+                $('body').on('click', '.modal-catpro', function (e) {
+
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#stack2');
+                    $(this).attr('data-toggle', 'modal');
+                });
+
+
+                $('#stack2').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodalprog").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+
+                $('#CancelModalCatalog').on('click', function () {
+
+                    return false;
+                });
+
+
+                $('body').on('click', '.modal-link', function (e) {
+
+                    e.preventDefault();
+                    $(this).attr('data-target', '#modal-container');
+                    $(this).attr('data-toggle', 'modal');
+                });
+                // Attach listener to .modal-close-btn's so that when the button is pressed the modal dialog disappears
+                $('body').on('click', '.modal-close-btn', function () {
+
+                    $('#modal-container').modal('hide');
+
+
+                });
+                //clear modal cache, so that new content can be loaded
+                $('#modal-container').on('hidden.bs.modal', function () {
+
+                    $("#Contentmodal1").html(' <img src="../../Images/Polanco/ajax-loader.gif" width="60" height="70" />&nbsp;Cargando información...');
+
+                    $(this).removeData('bs.modal');
+
+                });
+                $('#CancelModal').on('click', function () {
+
+                    return false;
+                });
+
+            </script>
+
+        </div>
+
+    </div>
+
+    <div class="portlet-body" id="replacetarget">
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+
+    function LlenarEmisora(val) {
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("_CargaComboEmisoras", "Testigos")",
+            dataType: 'json',
+            //jsonpCallback: 'callback',
+            data: { Id_BusinessUnit: val },
+            success: function (response) {
+                $.each(response, function (key, item) {
+
+                    var Radio = $("#Id_Radio");
+                    Radio.empty();
+                    $.each(response, function (index, item) {
+                        var p = new Option(item.Text, item.Value);
+                        Radio.append(p);
+                    });
+                    $(Radio).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                    document.getElementById("Id_Radio").value = '0'
+
+                });
+            },
+            error: function (result) {
+                alert(result);
+            }
+        });
+    }
+</script>
+
+
+<script type="text/javascript">
+    function BuscaAJAX() {
+
+        var Id_UnidadP = $("#Id_BusinessUnit").val();
+        var Id_RadioP = $("#Id_Radio").val();
+        var Id_ClientP = $("#Id_Client").val();
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_List", "Testigos", new { Area = "Inventario" })",
+                contentType: "html",
+                data: { id_emisora: Id_EmisoraP, id_Contenedor: Id_ContenedorP, id_elemento: Id_ElementoP, id_Propiedad: Id_PropiedadP},
+                success: function (data)
+                {
+                    $('#replacetarget').html(data);
+                },
+                failure: function (errMsg)
+                {
+                    alert("No hay datos");
+                }
+            });
+        }
+</script>
+
+<script type="text/javascript">
+    var userTarget = "";
+    var exit = false;
+    $('.input-daterange').datepicker({
+        format: "dd/mm/yyyy",
+        weekStart: 1,
+        language: "en"
+    });
+    $('.input-daterange').focusin(function (e) {
+        userTarget = e.target.name;
+    });
+    $('.input-daterange').on('changeDate', function (e) {
+        if (exit) return;
+        if (e.target.name != userTarget) {
+            exit = true;
+            $(e.target).datepicker('clearDates');
+        }
+        exit = false;
+    });
+</script>

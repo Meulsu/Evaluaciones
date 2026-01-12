@@ -1,0 +1,98 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ProgramacionFormacionDNC>
+
+
+<input type="hidden" id="hdNumEmpleadoAlta" name="hdNumEmpleadoAlta" value="@ViewBag.NoEmpleadoAlta" />
+<input type="hidden" id="hdTipoDNC" name="hdTipoDNC" value="@ViewBag.TipoDNC" />
+
+
+<table id="tablaformacion" class="table responsive table-bordered">
+
+    <thead class="" style="background-color: #f0f0f0;">
+    <tr>
+        <th scope="col">No. empleado</th>
+        <th scope="col">Nombre</th>
+        <th scope="col">Clave puesto</th>
+        <th scope="col">Puesto</th>
+        <th scope="col">Especialista en:</th>
+        <th scope="col" style="width: 8%;text-align:center">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+        <tr>
+            <td class="zoom-80">@item.Empleado</td>
+            <td class="zoom-80">@item.Nombre_Completo.ToUpper()</td>
+            <td class="zoom-80">@item.Clave_puesto.ToUpper()</td>
+            <td class="zoom-80">@item.puesto.ToUpper()</td>
+            <td class="zoom-80">@item.EspecialistaDetalle.ToUpper()</td>
+            <td class="text-center">
+
+                <a onclick="EditarProgEsp(@item.IdPrograma,@item.NumEmpleadoAlta,@ViewBag.TipoDNC);" title="Editar"><img width="28" height="28" src="https://img.icons8.com/avantgarde/100/edit.png" /></a>
+
+                <a onclick="FncBorrarProgEsp(@item.IdPrograma);" title="Eliminar"><img width="28" height="28" src="https://img.icons8.com/fluency/48/delete-trash.png" /></a>
+
+            </td>
+        </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6"><center>No hay información para cargar</center></td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
+<br />
+
+<script>
+    function EditarProgEsp(IdPrograma, NumEmpleadoAlta,TipoDNC) {
+
+        $.ajax({
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            url: "@Url.Action("EditarProgEsp", "Objetivos")",
+            data: { IdPrograma: IdPrograma, NumEmpleadoAlta: NumEmpleadoAlta, TipoDNC: TipoDNC },
+            success: function (data) {
+                debugger;
+                $('#divProgramacionEdit').html(data);
+                $('#modal-container_ProgramacionEdit').modal('show');
+            },
+            failure: function (response) {
+                console.log("error");
+            }
+        });
+
+    }
+    function FncBorrarProgEsp(IdPrograma) {
+        Swal.fire({
+            title: '¿Desea borrarlo?',
+            showCancelButton: true,
+            confirmButtonText: 'Aceptar',
+            cancelButtonText: 'Cancelar',
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    type: 'GET',
+                    contentType: 'application/json; charset=utf-8',
+                    url: "@Url.Action("DeleteProgamacionEsp", "Objetivos")",
+                    data: { IdPrograma: IdPrograma },
+                    success: function () {
+                        ListaTabla_Especialista();
+                    },
+                    failure: function (response) {
+                        console.log("error");
+                    }
+                });
+            }
+        });
+    }
+</script>

@@ -1,0 +1,1083 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.PuestosJefe>
+@{
+    ViewBag.Title = "AltaDNC";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int estatusdnc = ViewBag.IdEstatus != null ? ViewBag.IdEstatus : 0;
+    string Nombre = ViewBag.Nombre != null ? ViewBag.Nombre : "";
+    string Puesto = ViewBag.Puesto != null ? ViewBag.Puesto : "";
+    string Area = ViewBag.Area != null ? ViewBag.Area : "";
+    string compania = ViewBag.compania != null ? ViewBag.compania : "";
+
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+      integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+
+<script src="~/Scripts/sweetalert2.all.min.js"></script>
+
+<style>
+    input {
+        text-transform: uppercase !important;
+    }
+
+    textarea {
+        text-transform: uppercase !important;
+    }
+
+    select {
+        text-transform: uppercase !important;
+    }
+
+    .display-hide {
+        display: none !important;
+    }
+</style>
+
+<style>
+    body {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .container-fluid {
+        margin-top: 50px;
+    }
+
+    label.control-label {
+        color: #A3A3A3 !important;
+    }
+
+    .zoom-80 {
+        zoom: 80%;
+    }
+
+    .zoom-85 {
+        zoom: 85%;
+    }
+
+    .zoom-90 {
+        zoom: 95%;
+    }
+
+    .title-fieldset {
+        color: cornflowerblue;
+        text-align: left;
+        padding-left: 3rem;
+        padding-top: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    .form-card {
+        text-align: left !important;
+    }
+
+    #section-etica {
+        padding-top: .5em !important;
+        padding-bottom: 3rem !important;
+    }
+
+
+
+    .isDisabled {
+        color: currentColor;
+        cursor: not-allowed;
+        opacity: 0.5;
+        text-decoration: none;
+        pointer-events: none;
+    }
+
+    .color {
+        background-color: grey;
+    }
+
+    .warning-text {
+        margin: 1rem 2rem 1rem 2rem;
+        border-radius: 0.37rem !important;
+        padding: 3px;
+    }
+
+        .warning-text p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+    /*-----------------------------------------------------------LINEA TIEMPO-------------------------------------------------------------*/
+
+    .text-center {
+        text-align: center;
+        color: #333;
+    }
+
+    .cont {
+        height: 100%;
+        /*left: calc(60% - 450px);*/
+        left: calc(40% - 450px);
+        padding: 0;
+        margin: 15px auto;
+        position: absolute;
+    }
+
+    #nprogress-bar {
+        -webkit-appearance: none;
+        width: 900px;
+        color: #CCC;
+        height: 2px;
+        margin: 0 auto;
+    }
+
+    #first, #second, #third, #fourth, #five, #six, #seven, #eight {
+        margin: 0px 0px 0px 40px;
+    }
+
+    #step span {
+        height: 70px;
+        width: 70px;
+        border-radius: 100% !important;
+        border: 3px solid #CCC;
+        background: #CCCCCC;
+        position: absolute;
+        left: 0;
+        color: #ffffff;
+        top: -9px;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 20px;
+        text-align: center;
+    }
+
+    #step {
+        height: 3rem;
+        width: 100%;
+    }
+
+        #step span i {
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 4rem;
+            /*padding-left: 1rem1;*/
+        }
+
+        #step .first {
+            left: -16px;
+        }
+
+
+        #step .second {
+            left: 100px;
+        }
+
+        #step .third {
+            left: 290px
+        }
+
+        #step .fourth {
+            left: 590px;
+        }
+
+        #step .five {
+            left: 890px;
+        }
+
+        #step .six {
+            left: 630px;
+        }
+
+        #step .seven {
+            left: 745px;
+        }
+
+        #step .eight {
+            left: 870px;
+        }
+
+    .detail {
+        position: relative;
+    }
+
+    #nprogress-bar::-webkit-progress-value { /* Changes line color */
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #nprogress-bar::-webkit-progress-bar { /* Changes background color */
+        background: #CCC;
+    }
+
+    #step .border-enabled {
+        border-color: #262b49;
+        background: #049dfe;
+        transition: all 0.4s ease-in-out;
+    }
+
+    #step .border-finish {
+        border-color: #262b49;
+        background: #a5d6a7;
+        transition: all 0.4s ease-in-out;
+    }
+
+
+    /*
+
+        ------------------------------BAR---------------------------------*/
+    .progress {
+        border: 1px solid #B0B0B0;
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        height: 3rem;
+    }
+
+    .progress-2 {
+        width: 100%;
+        border-radius: 4px;
+        box-shadow: 0 0 3px #B0B0;
+        backdrop-filter: blur(2px) brightness(101%);
+        border-left: solid #B0B0B0;
+        border-top: solid #B0B0B0;
+        border-right: solid #B0B0B0;
+        height: 3rem;
+    }
+
+    .bar {
+        width: 100%;
+        background: forestgreen;
+        box-shadow: inset 0px 12px 1.7px #FFFFFF33;
+        border-radius: 3px;
+        color: white;
+        text-align: center;
+        height: 3rem;
+    }
+
+        .bar.spanish {
+            background: dodgerblue;
+        }
+
+        .bar.italian {
+            background: indigo;
+        }
+
+        .bar.french {
+            background: darkblue;
+        }
+
+        .bar.croatian {
+            background: orange;
+        }
+
+        .bar.russian {
+            background: darkorange;
+        }
+
+        .bar.albanian {
+            background: tomato;
+        }
+
+    .espaciador_10 {
+        margin: 0px;
+        padding: 5px 0px 20px 0px;
+        clear: both;
+        border: none;
+    }
+
+    .espaciador_20 {
+        margin: 0px;
+        padding: 10px 0px 10px 0px;
+        clear: both;
+        border: none;
+    }
+
+    table {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    th {
+        min-width: 15rem;
+        width: 15%;
+    }
+</style>
+<style>
+    body {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    .progress-container {
+        width: 100%;
+        background-color: #ddd;
+        border-radius: 20px !important;
+        overflow: hidden;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .progress-bar {
+        height: 30px;
+        width: 0;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        text-align: center;
+        line-height: 30px;
+        color: white;
+        border-radius: 20px 0 0 20px !important;
+        transition: width 0.4s ease;
+        /*margin: 2px 2px 2px 4px;*/
+    }
+
+    .progress-text {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #555;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #6a11cb;
+        color: white;
+        border: none;
+        border-radius: 5px !important;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        button:hover {
+            background-color: #5b0ead;
+        }
+
+
+
+    /* primer barra */
+
+    .progress-containerr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: px;
+        background-color: #e0e0e0;
+        border-radius: 20px !important;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        /*        margin: 0% 14% 3% 14%;
+    */
+    }
+
+    .progress-step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+        padding: 0 5px;
+    }
+
+        .progress-step::before {
+            content: attr(data-label);
+            display: block;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+    .progress-barr {
+        height: 30px;
+        width: 100%;
+        border-radius: 15px !important;
+        background-color: #d3d3d3;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-bar-inner {
+        height: 100%;
+        width: 0;
+        background-color: #234B7A;
+        transition: width 0.4s ease;
+        border-radius: 15px;
+    }
+
+    .progress-step.active .progress-bar-inner {
+        width: 100%;
+    }
+
+    .progress-separator {
+        width: 4px;
+        height: 40px;
+        background-color: #f7f7f7;
+        position: absolute;
+        right: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .progress-step:last-child .progress-separator {
+        display: none;
+    }
+
+    /*div.btns anterior-siguiente  */
+    .buttonBarra-text-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .form-control {
+        border-radius: 4px !important;
+    }
+
+    .modal-lg {
+        width: 1200px !important;
+    }
+</style>
+
+
+<div class="page-content">
+    <input type="hidden" name="hdNumEmpleadoAlta" id="hdNumEmpleadoAlta" value="@ViewBag.NumEmpleadoAlta" />
+    <input type="hidden" name="hdNumJefe" id="hdNumJefe" value="@ViewBag.NumJefe" />
+    <input type="hidden" name="hdIdEstatus" id="hdIdEstatus" value="@ViewBag.IdEstatus" />
+    <input type="hidden" name="hdTipoDNC" id="hdTipoDNC" value="@ViewBag.TipoDNC" />
+    <input type="hidden" name="hdConteoPuestos" id="hdConteoPuestos" value="@ViewBag.ConteoPuestos" />
+    <input type="hidden" name="hdTermino" id="hdTermino" value="@ViewBag.TerminoPuestos" />
+
+
+    <div class="col-md-12">
+
+        <div class="col-md-12">
+            <div class="row" style="  margin-top:2%;">
+                <div class="col-lg-3 col-md-3 zoom-90">
+                    <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Responsable</label><br />
+                    <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="@Nombre" disabled />
+                </div>
+                <div class="col-lg-3 col-md-3 zoom-90">
+                    <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Puesto</label><br />
+                    <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="@Puesto" disabled />
+                </div>
+                <div class="col-lg-3 col-md-3 zoom-90">
+                    <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Área</label><br />
+                    <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="@Area" disabled />
+                </div>
+                <div class="col-lg-3 col-md-3 zoom-90">
+                    <label for="inputState" class="control-label" style="color: #BABABA; font-size: 15px; padding: 3px 15px 0px 30px;">Compañía</label><br />
+                    <input class="form-control" style="font-size: 12px; padding: 0px 15px 0px 30px;" value="@compania" disabled />
+                </div>
+            </div>
+        </div>
+        <hr class="espaciador_20" />
+
+        <div class="col-md-12">
+            <div class="row" style="  margin-top:2%;">
+                <div class="col-lg-8 col-md-8 zoom-80">
+                    <label>Para comenzar sigue los siguientes pasos:</label>
+                    <p>
+                        1. Para volver a ver el video da clic en Ver tutorial.<br />
+                        2. Cada actividad se mostrará en color gris hasta que se complete.<br />
+                        3. Una vez completada cada actividad, se marcará en verde para indicar que ha sido finalizado satisfactoriamente.<br />
+                        4. Recuerda que puedes registrar tus avances en cualquier momento, el sistema guardará el progreso.
+                    </p>
+                </div>
+                @if (ViewBag.TipoDNC == 2)
+                {
+                    <div class="col-lg-offset-10">
+                        <a data-toggle="tooltip" title="Nueva funcionalidad" id="Alta" class="btn btn-primary" href="@Url.Action("AprobacionDirector_DNC", "Objetivos", new { Area = "Evaluaciones" })" style="background-color: #FCD36F !important; border-color: #FCD36F!important; margin: auto;">
+                            Aprobación DNC <i class='icon-share-alt' data_toggle="tooltip" , title="Nueva funcionalidad"></i>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+        <hr class="espaciador_20" />
+
+        <div class="row">
+            @{
+
+                string estatusStyleTutorial = string.Empty;
+                string estatusStyleNecesidades = string.Empty;
+                string estatusStyleInstructor = string.Empty;
+                string estatusStyleFinalizar = string.Empty;
+
+                string estatusClassTutorial = "hidden";
+                string estatusClassNecesidades = "hidden";
+                string estatusClassInstructor = "hidden";
+                string estatusClassFinalizar = "hidden";
+
+
+                switch (estatusdnc)
+                {
+                    case 1://tutorial visto
+                        estatusStyleTutorial = "border-finish";
+                        estatusClassTutorial = string.Empty;
+
+                        break;
+                    case 2: //Necesidades
+                        estatusStyleTutorial = "border-finish";
+                        estatusStyleNecesidades = "border-finish";
+                        //estatusClassNecesidades = string.Empty;
+                        break;
+                    case 3: //Instructor interno
+
+                        estatusStyleTutorial = "border-finish";
+                        estatusStyleNecesidades = "border-finish";
+                        estatusStyleInstructor = "border-finish";
+                        estatusClassInstructor = string.Empty;
+                        break;
+                    case 4: //Finalización
+                        estatusStyleTutorial = "border-finish";
+                        estatusStyleNecesidades = "border-finish";
+                        estatusStyleInstructor = "border-finish";
+                        estatusStyleFinalizar = "border-finish";
+                        //estatusClassFinalizar = string.Empty;
+                        break;
+
+                }
+
+            }
+
+
+            <div style="margin: 0% 1% 0% 0%;" class="col-md-12">
+                <div class="cont">
+                    <progress id="nprogress-bar" value="0" max="100"></progress>
+                    <div id="step">
+                        <span id="spfirts" class="first @estatusStyleTutorial" data-toggle="tooltip" title="Video tutorial"><img width="50" height="50" src="https://img.icons8.com/external-xnimrodx-blue-xnimrodx/64/external-video-photography-xnimrodx-blue-xnimrodx.png" style="margin: 10% 1% 0% 0%;" /></span>
+                        <span id="spthird" class="third @estatusStyleNecesidades" data-toggle="tooltip" title="Necesidades de tu equipo"><img width="50" height="50" src="https://img.icons8.com/external-xnimrodx-blue-xnimrodx/64/external-list-infographic-and-chart-xnimrodx-blue-xnimrodx.png" style="margin: 10% 1% 0% 0%;" /></span>
+                        <span id="spfourth" class="fourth @estatusStyleInstructor" data-toggle="tooltip" title="Registro de instructores"><img width="50" height="50" src="https://img.icons8.com/external-flat-geotatah/64/external-decide-toxic-behavior-flat-flat-geotatah.png" style="margin: 10% 1% 0% 0%;" /></span>
+                        <span id="spfive" class="five @estatusStyleFinalizar" data-toggle="tooltip" title="DNC finalizado"><img width="50" height="50" src="https://img.icons8.com/fluency/48/checkmark-blue.png" style="margin: 10% 1% 0% 0%;" /></span>
+                    </div>
+                    <div class="row">
+                        <div id="first" @estatusClassTutorial>
+                            <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 15px;" class="">
+                                Para volver a ver el video del tutorial da clic <a style="font-family: system-ui; color: cornflowerblue; font-size: 15px;" onclick="javascript:AbrirVideoInstruccion()">aquí</a>
+                            </h5>
+                        </div>
+                        <div id="third" @estatusClassNecesidades>
+                            @*<h5 style="font-family: system-ui; color: cornflowerblue; font-size: 15px;" class="">
+                                    Agrega las  necesidades de tu equipo
+                                </h5>*@
+                        </div>
+                        <div id="fourth" @estatusClassInstructor>
+                            <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 15px;" class="">
+                                Edita a tus instructores da clic <a onclick="javascript:AbrirEspecialistas()">aquí</a>
+                            </h5>
+                        </div>
+                        <div id="five" @estatusClassFinalizar>
+                            @*<h5 style="font-family: system-ui; color: cornflowerblue; font-size: 15px;" class="">
+                                    Tu proceso finalizó
+                                </h5>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:9%">
+
+                <div class="modal-content" style="border: 1px solid #fff; -webkit-box-shadow: 0 3px 9px rgba(0, 0, 0, 0); box-shadow: 0 3px 9px rgba(0, 0, 0, 0);" id='myModalContent'></div>
+
+            </div>
+        </div>
+    </div>
+
+
+    @*<div class="col-md-12">
+            <input type="hidden" id="hdNumEmpleado" name="hdNumEmpleado" value="1260" />
+            <input type="hidden" id="hdConteoPuestos" name="hdConteoPuestos" value="@ViewBag.ConteoPuestos" />
+            <input type="hidden" id="hdConteolsttabla_a" name="hdConteolsttabla_a" value="@ViewBag.TablaContPuesto_conc" />
+            <input type="hidden" id="hdConteolsttabla_b" name="hdConteolsttabla_b" value="@ViewBag.TablaContPuesto_espe" />
+            <input type="hidden" id="hdConteolsttabla_c" name="hdConteolsttabla_b" value="@ViewBag.TablaContPuesto_blandos" />
+
+            <div class="progress-containerr">
+                <div class="progress-step" data-label="Instrucciones">
+                    <img width="48" height="48" src="https://img.icons8.com/dusk/64/circled-play.png" />
+                    <div class="progress-barr">
+                        <div class="progress-bar-inner"></div>
+                    </div>
+                    <div class="progress-separator"></div>
+                </div>
+                <div class="progress-step" data-label="Especialización">
+                    <img width="48" height="48" src="https://img.icons8.com/plasticine/100/project-setup.png"
+                         alt="project-setup" />
+                    <div class="progress-barr">
+                        <div class="progress-bar-inner"></div>
+                    </div>
+                    <div class="progress-separator"></div>
+                </div>
+                <div class="progress-step" data-label="Habilidades">
+                    <img width="48" height="48" src="https://img.icons8.com/dusk/64/statistics--v1.png"
+                         alt="statistics--v1" />
+                    <div class="progress-barr">
+                        <div class="progress-bar-inner"></div>
+                    </div>
+                    <div class="progress-separator"></div>
+                </div>
+
+            </div>
+
+
+        </div>*@
+    <hr class="espaciador_20" />
+    @if (ViewBag.TipoDNC == 1)
+    {
+        <p class="zoom-80" style="margin-left:35px"><strong>Objetivo: Seleccionar y priorizar las necesidades de formación de los puestos que están bajo tu responsabilidad. Da clic en icono de registro para iniciar o editar la solicitud. Una vez completada la solicitud de cada puesto se marcará el indicador de avance en verde para indicar que ha sido finalizado satisfactoriamente.</strong></p>
+    }
+    else
+    {
+        <p class="zoom-80" style="margin-left:35px"><strong>Objetivo: Selecciona y prioriza las necesidades de formación de tu puesto. Da clic en el icono de registro para iniciar o editar la solicitud. Una vez completada la solicitud se marcará el indicador de avance en verde para indicar que ha sido finalizado satisfactoriamente.</strong></p>
+
+    }
+    <div class="col-lg-12 col-md-12" id="dvdPuestosalta">
+
+    </div>
+
+
+
+</div>
+
+
+<div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg">
+        <div id="divAgregarRegistro" class="modal-content">
+        </div>
+    </div>
+</div>
+<div id="modal-container_Especialista" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg">
+        <div id="divAgregarEspecialista" class="modal-content">
+        </div>
+    </div>
+</div>
+<div id="modal-container_Edit" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg">
+        <div id="divEditConocTecnico" class="modal-content">
+        </div>
+    </div>
+</div>
+
+<div id="modal-container_ProgramacionEdit" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static" data-keyboard="false" style="padding:40px;">
+    <div class="modal-dialog modal-lg">
+        <div id="divProgramacionEdit" class="modal-content">
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-container_Video" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px; text-align:center">
+                    ¡Bienvenido(a)! Para aprovechar al máximo este video tutorial, sigue estos pasos:
+                </h5>
+
+                <ul>
+                    <li style="font-size: 17px;">
+                        Reproduce y pausa según sea necesario para entender mejor los pasos detalladamente.
+                    </li>
+                    <li style="font-size: 17px;">
+                        Una vez terminado el video, aplica las recomendaciones para facilitar tu navegación en el módulo de Desarrollo.
+                    </li>
+                </ul>
+                <p style="text-align: center; font-size: 15px;">
+
+                    <strong>¡Disfruta del tutorial y buena suerte! </strong>
+                </p>
+            </div>
+            <div class="modal-body">
+
+                @if (ViewBag.TipoDNC == 1)
+                {
+                    <div id="trailer" class="section d-flex justify-content-center embed-responsive embed-responsive-4by3">
+                        <video class="embed-responsive-item" controls autoplay loop muted>
+                            <source src="~/Video/DNCLideres.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                }
+                else
+                {
+                    <div id="trailer" class="section d-flex justify-content-center embed-responsive embed-responsive-4by3">
+                        <video class="embed-responsive-item" controls autoplay loop muted>
+                            <source src="~/Video/DirectoresDNC2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" onclick="AceptarVideo();">Aceptar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modal-container_Bienvenida" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px; text-align:center">
+                    ¡Bienvenidos al módulo de Desarrollo!
+                </h5>
+
+            </div>
+            <div class="modal-body">
+                <div>
+                    <p class="zoom-90" style="text-align:justify">
+                        El desarrollo y mejora continua es una labor de todos, tu experiencia y liderazgo nos ayudarán identificar necesidades y fortalecernos.
+                    </p>
+                    <p class="zoom-90" style="text-align:center;">
+
+                        <strong>
+                            ¡Gracias por tu colaboración!
+                        </strong>
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" onclick="AbrirVideoInstruccion();">Aceptar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-container_MensajeNoTermino" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 style="font-family: system-ui; color: cornflowerblue; font-size: 20px; text-align:center">
+                  Mensaje Fórmula
+                </h5>
+
+            </div>
+            <div class="modal-body">
+                <div>
+                    <p class="zoom-90" style="text-align:justify">
+                        Para continuar con el proceso es necesario terminar de cargar todas las necesidades del puesto.
+                    </p>
+                   
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    // Script para la segunda barra de progreso con pasos
+    const progressSteps = document.querySelectorAll('.progress-step');
+    let currentStep = 0;
+
+    //document.getElementById('next-step-btn').addEventListener('click', function () {
+    //    debugger;
+    //    if (1 < progressSteps.length) {
+    //        progressSteps[1].querySelector('.progress-bar-inner').style.width = '100%';
+    //        progressSteps[1].classList.add('active');
+
+    //        $("#instrucciones_a").hide();
+    //        $("#instrucciones_b").show();
+    //        $("#next-step-btn").addClass('display-hide');
+    //        $("#prev-step-btn_b").removeClass('display-hide');
+    //        $("#next-step-btn_b").removeClass('display-hide');
+
+    //        var contPuestos = $("#hdConteoPuestos").val();
+    //        var ContTblPuesto = $("#hdConteolsttabla_b").val();
+    //        //setProgressBar_b(contPuestos, ContTblPuesto);
+
+    //        currentStep++;
+
+    //    }
+    //});
+
+    //document.getElementById('next-step-btn_b').addEventListener('click', function () {
+    //    debugger;
+    //    if (2 < progressSteps.length) {
+    //        progressSteps[2].querySelector('.progress-bar-inner').style.width = '100%';
+    //        progressSteps[2].classList.add('active');
+
+    //        $("#instrucciones_b").hide();
+    //        $("#instrucciones_c").show();
+    //        $("#prev-step-btn_b").addClass('display-hide');
+    //        $("#next-step-btn_b").addClass('display-hide');
+    //        $("#prev-step-btn_c").removeClass('display-hide');
+    //        $("#next-step-btn_c").removeClass('display-hide');
+
+    //        var contPuestos = $("#hdConteoPuestos").val();
+    //        var ContTblPuesto = $("#hdConteolsttabla_c").val();
+    //        //setProgressBar_c(contPuestos, ContTblPuesto);
+
+    //        currentStep++;
+
+    //    }
+    //});
+
+    //document.getElementById('next-step-btn_c').addEventListener('click', function () {
+    //    debugger;
+    //    if (2 < progressSteps.length) {
+    //        progressSteps[2].querySelector('.progress-bar-inner').style.width = '100%';
+    //        progressSteps[2].classList.add('active');
+
+    //        $("#dvd_c").hide();
+    //        $("#fourth").hide();
+    //        $("#dvd_d").show();
+    //        $("#five").show();
+
+    //        //var contPuestos = $("#hdConteoPuestos").val();
+    //        //var ContTblPuesto = $("#hdConteolsttabla_c").val();
+    //        //setProgressBar_b(contPuestos, ContTblPuesto);
+
+    //        currentStep++;
+
+    //    }
+    //});
+
+    //document.getElementById('prev-step-btn_b').addEventListener('click', function () {
+    //    debugger;
+    //    if (0 < progressSteps.length) {
+    //        progressSteps[0].querySelector('.progress-bar-inner').style.width = '100%';
+    //        progressSteps[0].classList.add('active');
+
+    //        $("#dvd_a").show();
+    //        $("#first").show();
+    //        $("#dvd_b").hide();
+    //        $("#third").hide();
+
+    //        currentStep--;
+
+    //    }
+    //});
+
+
+
+    //document.getElementById('prev-step-btn_c').addEventListener('click', function () {
+    //    debugger;
+    //    if (1 < progressSteps.length) {
+    //        progressSteps[1].querySelector('.progress-bar-inner').style.width = '100%';
+    //        progressSteps[1].classList.add('active');
+
+    //        $("#dvd_c").hide();
+    //        $("#fourth").hide();
+
+    //        $("#dvd_b").show();
+    //        $("#third").show();
+
+
+
+    //        currentStep--;
+
+    //    }
+    //});
+
+    $('span').click(function () {
+        if ($(this).hasClass('first')) {
+
+            $('#first').show();
+            $('#third').hide();
+            $('#fourth').hide();
+            AbrirVideoInstruccion() ;
+
+        }
+
+        else if ($(this).hasClass('fourth')) {
+
+            $('#third').hide();
+            $('#first').hide();
+            $('#fourth').show();
+            $('#five').hide();
+            $('#six').hide();
+            $('#seven').hide();
+            $('#eight').hide();
+            AbrirEspecialistas();
+        }
+
+    });
+
+    $(document).ready(function () {
+        debugger;
+        $('[data-toggle="tooltip"]').tooltip();
+
+        CargarListaPuesto();
+
+        if ($("#hdIdEstatus").val() == "0") {
+
+            AbrirModalBienvenida();
+        }
+    });
+
+      function CargarListaPuesto() {
+
+          var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+          var TipoDNCvar = $("#hdTipoDNC").val();
+
+          $.ajax({
+              type: 'GET',
+              contentType: 'application/json; charset=utf-8',
+              url: "@Url.Action("CargarListaPuesto", "Objetivos")",
+              data: { NoEmpleadoAlta: NumEmpleadoAltavar, TipoDNC: TipoDNCvar },
+              beforeSend: function () {
+                  showLoader();
+              },
+             success: function (data) {
+                 $('#dvdPuestosalta').html(data);
+                 hideLoader();
+
+                },
+                failure: function (response) {
+                    console.log("error");
+                }
+            });
+
+    }
+
+    function AgregarRegistro(ClavePuesto, puesto) {
+
+        debugger;
+
+        var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+        var NumJefevar = $("#hdNumJefe").val();
+        var TipoDNCvar = $("#hdTipoDNC").val();
+        var EstatusDNCvar = $("#hdIdEstatus").val();
+
+          $.ajax({
+              type: 'GET',
+              contentType: 'application/json; charset=utf-8',
+              url: "@Url.Action("AgregarRegistro", "Objetivos")",
+              data: { ClavePuesto: ClavePuesto, NoEmpleado: NumEmpleadoAltavar, NumJefe: NumJefevar, puesto: puesto, TipoDNC: TipoDNCvar, EstatusDNC: EstatusDNCvar },
+              beforeSend: function () {
+                  showLoader();
+              },
+             success: function (data) {
+                 $('#divAgregarRegistro').html(data);
+                 $('#modal-container').modal('show');
+                 $('#modal-container').modal({ backdrop: 'static', keyboard: false })
+                 hideLoader();
+                },
+                failure: function (response) {
+                    console.log("error");
+                }
+            });
+
+    }
+
+
+    function SwalWarning(titulo, msg) {
+        Swal.fire(
+            titulo,
+            msg,
+            'warning'
+        )
+    }
+
+    function CargandoIniciar() {
+        Swal.fire({
+            title: 'Cargando...',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading()
+            }
+        })
+    }
+
+    function AbrirVideoInstruccion() {
+
+        $('#modal-container_Bienvenida').modal('hide');
+
+         $('#modal-container_Video').modal('show');
+
+    }
+    function AbrirModalBienvenida() {
+
+
+        $('#modal-container_Bienvenida').modal('show');
+
+    }
+
+    function AceptarVideo() {
+        debugger;
+
+        if ($("#hdIdEstatus").val() == "0") {
+
+            var NumEmpleadoAltavar = $("#hdNumEmpleadoAlta").val();
+            var Estatusvar = 1;
+
+            $.ajax({
+                type: 'POST',
+                url: "@Url.Action("AddUpdateSeguimientoSolDNC", "Objetivos")",
+                data: {
+                    NumEmpleadoAlta: NumEmpleadoAltavar, EstatusVideo: Estatusvar
+                },
+                success: function (data) {
+                    if (data.success) {
+                        Swal.fire({
+                            title: "Ahora ya sabes como funciona el módulo de desarrollo.",
+                            icon: "success",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $('#modal-container_Video').modal('hide');
+                                $("#spfirts").addClass('border-finish');
+                                $("#first").show();
+
+                            }
+                        });
+                    }
+                },
+                error: function (result) {
+                    alert('Ocurrio un Error');
+                }
+
+            });
+        }
+        else {
+            $('#modal-container_Video').modal('hide');
+        }
+
+
+    }
+
+    function AbrirEspecialistas() {
+
+        if ($("#hdConteoPuestos").val() == $("#hdTermino").val()) {
+
+            var noEmpleadoVar = $("#hdNumEmpleadoAlta").val();
+            var EstatusDNCvar = $("#hdIdEstatus").val();
+            var TipoDNCvar = $("#hdTipoDNC").val();
+            $.ajax({
+                type: 'GET',
+                contentType: 'application/json; charset=utf-8',
+                url: "@Url.Action("AgregarEspecialista", "Objetivos")",
+                data: { NoEmpleadoAlta: noEmpleadoVar, EstatusDNC: EstatusDNCvar, TipoDNC: TipoDNCvar },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    debugger;
+                    hideLoader();
+                    $('#divAgregarEspecialista').html(data);
+                    $('#modal-container_Especialista').modal('show');
+                },
+                failure: function (response) {
+                    console.log("error");
+                }
+            });
+        }
+        else {
+            $('#modal-container_MensajeNoTermino').modal('show');
+        }
+
+    }
+
+
+
+</script>
+

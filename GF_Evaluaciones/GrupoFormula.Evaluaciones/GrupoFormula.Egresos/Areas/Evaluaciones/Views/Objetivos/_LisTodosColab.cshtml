@@ -1,0 +1,316 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionDetalleUIModel>
+
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+<script>
+
+    function UpdateProjectDiv(data) {
+
+        populateDiv($("#patientList"), data);
+
+    }
+
+    function populateDiv(div, data) {
+
+
+        div.replaceWith(data);
+
+    }
+    function SuccessMessage(data) {
+
+        //UpdateProjectDiv(data.view);
+        toastr.success(data.Result);
+        $('#modal-container').modal('hide');
+
+
+    }
+
+    function FailMessage() {
+        alert("Error al guardar los Datos");
+
+
+    }
+
+</script>
+<style>
+    .tooltip-inner {
+        max-width: 800px !important;
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+<style>
+    .right1 {
+        text-align: right;
+    }
+
+    body {
+        padding: 1em;
+    }
+
+    input[type="checkbox"] {
+        -webkit-appearance: none; /* Hides the default checkbox style */
+        height: 1.5em;
+        width: 1.5em;
+        cursor: pointer;
+        position: relative;
+        -webkit-transition: .15s;
+        border-radius: 2em;
+        outline: 2px solid rgba(0,0,255,0.3);
+    }
+
+        input[type="checkbox"]:checked {
+            outline: 2px solid #A3BD31;
+        }
+
+            input[type="checkbox"]:before, input[type="checkbox"]:checked:before {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                line-height: 1.5em;
+                text-align: center;
+                color: #A3BD31;
+                /*  content: '✘';*/
+            }
+
+            input[type="checkbox"]:checked:before {
+                content: '✔';
+            }
+
+        input[type="checkbox"][disabled] {
+            background-color: rgba(211,211,211, .8);
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, .1)
+        }
+
+
+        input[type="checkbox"]:hover:before {
+            outline: 2px solid rgba(255,255,255,0.3);
+        }
+</style>
+
+<script>
+
+    $('#CheckAll').change(function () {
+
+
+        if ($(this).is(":checked")) {
+
+            $('.checkboxes').each(function (a) {
+                var sThisVal = ($(this).is(":Disabled") ? "1" : "0");
+                if (sThisVal == 0) {
+                    $(this).prop("checked", true);
+                }
+            })
+
+
+
+        } else {
+            $('.checkboxes').prop("checked", false);
+        }
+    });
+
+</script>
+
+
+@*<div id="modal-container" class="modal fade"
+         tabindex="-1">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" id="Contentmodal1">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+
+        </div>
+    </div>
+
+    <div id="stack2" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" style="width:65% !important;">
+            <div class="modal-content" id="Contentmodalprog">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Cargando información...
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-two" class="modal fade" tabindex="-1">
+        <div class="modal-dialog" role="document" style="width:35% !important">
+            <div class="modal-content" id="Contentmodalgpr2">
+                <img src="~/Images/Polanco/ajax-loader.gif" width="70" height="70" />&nbsp;Loading...
+            </div>
+        </div>
+    </div>*@
+<div class="col-md-3">
+    <button type="button" class="btn green" id="InsertEmpleados">Agregar Empleados</button> &nbsp;&nbsp;&nbsp;
+
+</div>
+
+@*<div class="col-md-3">
+
+    </div>*@
+
+<div class="form-group" role="row" id="patientList">
+    <input type="hidden" name="hdEvaluacionid" id="hdEvaluacionid" value="@ViewBag.EvaluacionId" />
+
+    <table class="table table-striped table-bordered table-hover table-header-fixed dataTable no-footer" id="sample_1">
+        <thead>
+
+            <tr>
+                @*<th width="2%" class="sorting_disabled" rowspan="1" colspan="1" aria-label="">
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            <input type="checkbox" class="group-checkable" data-set="#sample_3 .checkboxes">
+                            <span></span>
+                        </label>
+                    </th>*@
+
+
+                <th>
+                    @if (Model.Count() > 0)
+
+                    {
+
+                        <input type="checkbox" id='CheckAll' />
+
+                    }
+                </th>
+                <th>Empleado</th>
+                <th>Area</th>
+                <th>Departamento</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                @Html.HiddenFor(model => item.NumeroEmpleado)
+
+
+
+                <tr>
+
+                    <td>
+
+                        <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                            @*@if (item.EstatusId == 1 || item.EstatusId == 2) //si ya se insertaron o ya estan en la tabla de objetivos
+                                {
+
+                                    <input name="id_check" type="checkbox" class="checkboxes" disabled value=@item.NumeroEmpleado>
+                                    <span style="background-color:darkred" title="Pendiente">  </span>
+                                }
+                                else
+                                {
+                                }*@
+
+                            @if (item.EstatusId == 1 || item.EstatusId == 2 || item.EstatusId == 3)
+                            {
+                                <input name="id_check" type="checkbox" class="checkboxes" checked value=@item.NumeroEmpleado>
+                                <span title="Pendiente">  </span>
+
+                            }
+                            @if (item.Bloqueo == "1")
+                            {
+                                <input name="id_check" type="checkbox" class="checkboxes" disabled value=@item.NumeroEmpleado>
+                                <span style="background-color:darkred" title="Calificado">  </span>
+
+                            }
+                            else
+                            {
+
+                                <input name="id_check" type="checkbox" class="checkboxes" value=@item.NumeroEmpleado>
+                                <span title="Pendiente">  </span>
+                            }
+
+                        </label>
+                        <span data-toggle="tooltip" title=@item.NumeroEmpleado></span>
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NombreEmpleado)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Area)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Departamento)
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+
+
+<script type="text/javascript">
+
+</script>
+<style>
+    .tooltip-wrapper {
+        display: inline-block; /* display: block works as well */
+    }
+
+        .tooltip-wrapper input[disabled] {
+            /* don't let button block mouse events from reaching wrapper */
+            pointer-events: none;
+        }
+
+        .tooltip-wrapper.disabled {
+            /* OPTIONAL pointer-events setting above blocks cursor setting, so set it here */
+            cursor: not-allowed;
+        }
+</style>
+
+<script>
+
+    $('#InsertEmpleados').on('click', function (e) {
+
+                var IDArray = [];
+                 $('#sample_1 input[name=id_check]').each(function () {
+                    if ($(this).is(':checked')) {
+                        IDArray.push($(this).val());
+                    }
+                });
+
+
+        if (IDArray.length <= 0) {
+            toastr.warning('Seleccione al menos un Empleado.', 'Objetivos');
+            return;
+        }
+
+
+        var EvaluacionIdP = $("#hdEvaluacionid").val();
+
+            $.ajax({
+                    type: 'POST',
+                url: "@Url.Action("InsertMedEmpleados", "Objetivos")",
+                data: { EvaluacionId: EvaluacionIdP, EmpleadosIds: IDArray },
+                success: function (response) {
+
+                        SuccessMessage(response);
+
+                    },
+                error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+
+            });
+
+</script>
+
+
+
+
+<script src="~/assets/global/plugins/jquery.blockui.min.js"></script>
+<script src="~/Content/Polanco/Global/Plugins/datatables/datatables.min.js"></script>
+@*<script src="~/Scripts/Polanco/Global/scripts/datatable.js"></script>*@
+@*<script src="~/assets/pages/scripts/table-datatables-buttons.min.js"></script>*@
+<script src="~/assets/pages/scripts/table-datatables-fixedheader.js"></script>
+@*<script src="~/Scripts/Polanco/pages/scripts/table-datatables-fixedheader.js"></script>*@

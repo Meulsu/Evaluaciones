@@ -1,0 +1,242 @@
+﻿
+
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.ComportamientoEvaluacion>
+<!-- CSS only -->
+<script src="~/Scripts/bootbox.min.js"></script>
+<style>
+    .notice_2 {
+        position: relative;
+        top: 80%;
+        width: 90%;
+        height: 200px;
+        border-radius: 15px;
+        background: #fff;
+        margin: auto;
+        z-index: 1;
+        margin-top: -100px;
+    }
+
+    .col-md-1 {
+        width: 8.33333% !important;
+    }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+</style>
+
+@using (Html.BeginForm())
+{
+
+    <div class="modal-body">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="min-height: 450px !important">
+                <div class="row" style="margin-top:1rem;">
+                    <div class="col-md-12 text-center" style="font-size: 2rem; color: #3DC480; font-weight: 900;">
+                        <strong>
+                            Realiza la Evaluación por Competencias.
+                        </strong>
+                    </div>
+                </div>
+                <br />
+                <div class="form-horizontal">
+                    <input type="hidden" id="hdNumEmpleado" name="hdNumEmpleado" value="@ViewBag.NumEmpleado" />
+                    <input type="hidden" id="hdEvaluacionId" name="hdEvaluacionId" value="@ViewBag.EvaluacionId" />
+                    <input type="hidden" name="hdEstatusEvaluacion" id="hdEstatusEvaluacion" value="@ViewBag.EstatusEvaluacion" />
+                    <input type="hidden" name="hdNumEmpleados" id="hdNumEmpleados" value="@ViewBag.NumEmpleados" />
+                    <input type="hidden" name="hdCalJefe" id="hdCalJefe" value="@ViewBag.CalJefe" />
+                    <input type="hidden" name="hdArrayCantidad" id="hdArrayCantidad" />
+                    <input type="hidden" name="hdRango" id="hdRango" />
+                    <input type="hidden" id="hdNumEmpleadoJefe" name="hdNumEmpleadoJefe" value="@ViewBag.NumEmpJefe" />
+                    <input type="hidden" id="hdNombreCorto" name="hdNombreCorto" value="@ViewBag.NombreCorto" />
+                    <input type="hidden" id="hdNombreJefe" name="hdNombreJefe" value="@ViewBag.NombreJefe" />
+                    <input type="hidden" id="hdIdComportamiento" name="hdIdComportamiento" value="@ViewBag.IdComportamiento" />
+
+                    <table class="table" border="0" style="width:100%; margin: 0 auto" id="table">
+
+                        <tr>
+                            <td colspan="4" style="font-style:normal; font-size:medium;">
+                                <div class="form-group">
+                                    <div class="col-md-8">
+                                        <label style="text-align:left">
+                                            <strong>Instrucciones: Selecciona la opción que defina el comportamiento a evaluar.</strong>
+                                        </label>
+                                        <a href="https://s3.amazonaws.com/pmonstreet.com/CH/ABC_Fo%CC%81rmula.pdf" data_toggle="tooltip" title="Conoce que significa A,B, C">Manual de evaluación</a>
+                                        <label id="lblresultado"></label>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <img src="~/Images/25Calif.png" width="45" height="40" align="middle">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <img src="~/Images/50Calif.png" width="45" height="40" style="text-align:center">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <img src="~/Images/75Calif.png" width="45" height="40" align="middle">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <img src="~/Images/100Calif.png" width="45" height="40" align="middle">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        @{
+                            var idPregunta = 1;
+                            for (int i = 0; i < Model.Count(); i++)
+
+                            {
+                                var id = i;
+
+
+                                <tr>
+                                    <td style="font-style:normal; font-size:medium;">
+                                        <div class="form-group">
+                                            <div class="col-md-8">
+                                                <label class="control-label" style="text-align:left">
+                                                    @idPregunta.- @Model.ElementAt(i).DescripcionComportamiento<span id="spnResp1" style="color:red">*</span>
+                                                </label>
+                                            </div>
+                                            <div style="text-align:center" class="col-md-1">
+                                                <div class="radio">
+                                                    <input class="radio-inline" type="radio" name="inlineRadio-@id-25" id="inlineRadio-@id-25" value=25 data_toggle="tooltip" , title="25" onclick="ResultadoLabel();" />
+                                                </div>
+
+                                            </div>
+                                            <div style="text-align:center" class="col-md-1">
+                                                <div class="radio">
+                                                    <input class="radio-inline" type="radio" name="inlineRadio-@id-50" id="inlineRadio-@id-50" value=50 data_toggle="tooltip" , title="50" onclick="ResultadoLabel();" />
+                                                </div>
+
+                                            </div>
+                                            <div style="text-align:center" class="col-md-1">
+                                                <div class="radio">
+                                                    <input class="radio-inline" type="radio" name="inlineRadio-@id-75" id="inlineRadio-@id-75" value=75 data_toggle="tooltip" , title="75" onclick="ResultadoLabel();" />
+                                                </div>
+
+                                            </div>
+                                            <div style="text-align:center" class="col-md-1">
+                                                <div class="radio">
+                                                    <input class="radio-inline" type="radio" name="inlineRadio-@id-100" id="inlineRadio-@id-100" value=100 data_toggle="tooltip" , title="100" onclick="ResultadoLabel();" />
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                idPregunta++;
+                            }
+                        }
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+            @*<a onclick='Guardar()' class="btn btn-primary" data-style="zoom-in" data-loading>
+                    <span class="ladda-label">
+                        <i></i>&nbsp;&nbsp;Guardar
+                    </span>
+                </a>*@
+        </div>
+    </div>
+    <div id="dvMsg" class="modal" style="background-color:transparent; z-index:0;">
+        <div style="width:60%; height:35%; margin: 100px auto; background-color:white; border: 1px solid blue">
+            <div style="text-align:center"><h3 style="color:black; top:10px">Criterios para la evaluación de desempeño</h3></div>
+            <hr class="linea_punteada">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                <label id="lblmensaje">Estimado Colaborador, con base en nuestra metodología 20/70/10 y para una Evaluación de Desempeño más objetiva, se le recomienda distribuir los rangos de calificaciones de la siguiente manera:</label>
+                <div id="divTableRango"></div>
+            </div>
+            <div style="text-align:center">
+                <button type="button" class="btn btn-primary" value="" onclick="closeMsg();">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <div id="dvMsgRango" class="modal" style="background-color:transparent; z-index:0;">
+        <div style="width:50%; height:20%; margin: 100px auto; background-color:white; border: 1px solid blue">
+            <div style="text-align:center"><h3 style="color:black; top:10px">Resultado Calificación</h3></div>
+            <hr class="linea_punteada">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                <label id="lblmensajeRango"></label>
+            </div>
+            <div style="text-align:center">
+                <button type="button" class="btn btn-primary" value="" onclick="FinalizarEvalFinal();">Aceptar</button>
+                <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango();">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dvMsgRango2" class="modal" style="background-color:transparent; z-index:0;">
+        <div style="width:50%; height:20%; margin: 100px auto; background-color:white; border: 1px solid blue">
+            <div style="text-align:center"><h3 style="color:black; top:10px">Resultado Calificación</h3></div>
+            <hr class="linea_punteada">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                <label id="lblmensajeRango2"></label>
+            </div>
+            <div style="text-align:center">
+                <button type="button" class="btn btn-primary" value="" onclick="AgregarRango();">Continuar</button>
+                <button type="button" class="btn btn-primary" value="" onclick="closeMsgRango2();">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dvMsgAlert" class="modal" style="background-color:transparent; z-index:0;">
+        <div style="width:50%; height:20%; margin: 100px auto; background-color:white; border: 1px solid blue">
+            <div style="text-align:center"><h3 style="color:black; top:10px">Mensaje Evaluación</h3></div>
+            <hr class="linea_punteada">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mar_pad_1px">
+                <label id="lblmensajeAlert">
+                    La Evaluación por competencias te permitirá evaluar de forma más objetiva las actividades operativas calificando acciones,actitudes y
+                    comportamientos para el logro de resultados.
+                </label>
+            </div>
+            <div style="text-align:center">
+                <button type="button" class="btn btn-primary" value="" onclick="closeMsgAlert();">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+}
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        debugger;
+
+        var jsonObj = @Html.Raw(Json.Encode(ViewBag.RespuestaComp));
+        document.getElementById('lblresultado').innerHTML = " El promedio es de: " + $("#hdCalJefe").val() + "";
+
+
+        for (var i = 0; i < jsonObj.length; i++) {
+
+            if (jsonObj[i].Respuesta == 25) {
+                $("#inlineRadio-"+i+"-25").prop("checked", true);
+            }
+            if (jsonObj[i].Respuesta == 50) {
+                $("#inlineRadio-" + i + "-50").prop("checked", true);
+            }
+            if (jsonObj[i].Respuesta == 75) {
+                $("#inlineRadio-" + i + "-75").prop("checked", true);
+            }
+            if (jsonObj[i].Respuesta == 100) {
+                $("#inlineRadio-" + i + "-100").prop("checked", true);
+            }
+
+        }
+
+    });
+
+</script>

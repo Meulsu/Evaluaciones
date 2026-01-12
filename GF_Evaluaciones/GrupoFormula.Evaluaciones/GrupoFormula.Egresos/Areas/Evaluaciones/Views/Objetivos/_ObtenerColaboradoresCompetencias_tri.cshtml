@@ -1,0 +1,402 @@
+﻿
+@using GrupoFormula.Testigos.Helpers
+@model IEnumerable<GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.InfoTrimestralComp>
+
+<script src="~/Scripts/bootbox.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+</script>
+<style>
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .swal2-show {
+        z-index: 10055 !important;
+    }
+
+    .modal {
+        z-index: 6 !important;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        z-index: 5 !important;
+        outline: 0;
+    }
+</style>
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+
+
+
+@if (Model.Count() > 0)
+
+{
+
+    using (Html.BeginForm())
+    {
+
+        <div class="modal-body">
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <input type="hidden" id="hdIdPeriodo" name="hdIdPeriodo" value="@ViewBag.IdPeriodo" />
+                <input type="hidden" name="hdEvaluacion" id="hdEvaluacion" value="@ViewBag.EvaluacionId " />
+                <input type="hidden" name="hdPromedioComp" id="hdPromedioComp" value="@ViewBag.PromedioComp" />
+                <input type="hidden" name="hdNumEmpleado" id="hdNumEmpleado" value="@ViewBag.NumEmpleado" />
+                <input type="hidden" name="hdNumEmpleadoJefe" id="hdNumEmpleadoJefe" value="@Model.FirstOrDefault().NumeroEmpleadoJefe" />
+                <input type="hidden" name="hdResultadoConcatenar" id="hdResultadoConcatenar" value="0" />
+                <input type="hidden" name="hdResultadofinal" id="hdResultadofinal" />
+                <input type="hidden" name="hdResultadoPuntualidad" id="hdResultadoPuntualidad" value="0"/>
+                <input type="hidden" name="hdResultadoAsistencia" id="hdResultadoAsistencia" value="0"/>
+                <input type="hidden" name="hdResultadoDesempeño" id="hdResultadoDesempeño" value="0"/>
+                <input type="hidden" name="hdResultadoHerramientas" id="hdResultadoHerramientas" value="0"/>
+
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.First().Nombre, "Nombre", htmlAttributes: new { @class = "control-label col-md-4" })
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.First().Nombre, new { htmlAttributes = new { @class = "form-control", @disabled = "disabled" } })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Evaluación
+                        </label>
+                        <div class="col-md-8">
+                            @Html.DropDownList("EvaluacionId", (IEnumerable<SelectListItem>)ViewBag.Evaluaciones, new { id = "EvaluacionId", @class = "form-control", @disabled = "disabled" })
+                            <input id="txtEvaluacion" hidden type="text" name="txtEvaluacion" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Compensación
+                        </label>
+                        <div class="col-md-8">
+                            @Html.EditorFor(model => model.First().Compensacion, new { htmlAttributes = new { @class = "form-control", @disabled = "disabled" } })
+                            <input id="txtCompensación" hidden type="text" name="txtCompensación" class="alert-danger" style="border:hidden; width:97%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Puntualidad (20%)
+                        </label>
+                        <div class="col-md-8">
+                            <select id="Puntualidad" class="form-control" name="Puntualidad" data-toggle="tooltip" title="Con 3 o más retardos, no se otorga este campo" data-placement="top" onchange="CalcularPuntualidad(this.value)">
+                                <option value="" selected>Seleccionar..</option>
+                                <option value="0">0</option>
+                                <option value="100">100</option>
+                            </select>
+                            @*<input id="txtBono" type="text" name="txtBono" value="@Model.FirstOrDefault().Puntualidad" class="form-control" style="width:97%"  />*@
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Asistencia (25%)
+                        </label>
+                        <div class="col-md-8">
+                            <select id="Asistencia" class="form-control" name="Asistencia" data-toggle="tooltip" title="Con 1 falta injustificada no se otorga este campo." data-placement="top" onchange="CalcularAsistencia(this.value)">
+                                <option value="" selected>Seleccionar..</option>
+                                <option value="0">0</option>
+                                <option value="100">100</option>
+                            </select>
+                            @*<input id="txtBono" type="text" name="txtBono" value="@Model.FirstOrDefault().Asistencia" class="form-control" style="width:97%"  />*@
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Desempeño (40%)
+                        </label>
+                        <div class="col-md-8">
+                            @Html.DropDownList("Peso", new SelectList(ViewBag.UPeso, "Value", "Text"), new { id = "Desempeño", @class = "form-control", onchange = "CalcularDesempeño(this.value)" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Herramientas (15%)
+                        </label>
+                        <div class="col-md-8">
+                            <select id="Herramientas" class="form-control" name="Herramientas" data-toggle="tooltip" title="Si hay extravío de alguna herramienta o el vehículo se encuentra en mal estado, no se otorga este campo" data-placement="top" onchange="CalcularHerramientas(this.value)">
+                                <option value="" selected>Seleccionar..</option>
+                                <option value="0">0</option>
+                                <option value="100">100</option>
+                            </select>
+                            @*<input id="txtBono" type="text" name="txtBono" value="@Model.FirstOrDefault().Asistencia" class="form-control" style="width:97%"  />*@
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">
+                            Calificación Final
+                        </label>
+                        <div class="col-md-8">
+                            <input id="txtCalificacion" type="text" name="txtCalificacion" class="form-control" style="width:97%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <div class="col-md-8" style="padding:0px 20px 20px 80px!important">
+                            <button type="button" class="btn btn-primary" onclick="Limpiar()">Limpiar filtros</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="col-md-12">
+
+                <button type="button" class="btn btn-primary" onclick="Guardar()">Guardar</button>
+
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+        <div class="portlet-body" id="replacetarget">
+
+        </div>
+
+    }
+
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        const select = document.getElementById("EvaluacionId");
+
+        Array.from(select.options).forEach((option, index) => {
+            var valor = option.text.split('/');
+            debugger;
+
+            if (valor[1] == "1" || valor[1] == "2" || valor[1] == "3") {
+
+                option.text = valor[0];
+
+            }
+            if (valor[1] == "9" || valor[1] == "11" || valor[1] == "10") {
+
+                if (valor[0].includes("Trimestral")) {
+                    option.text = valor[0].replace("Trimestral", "Trimestral-Fedback");
+                }
+                if (valor[0].includes("Trimestral Hector")) {
+                    option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Fedback");
+                }
+                if (valor[0].includes("Mensual")) {
+                    option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Fedback");
+                }
+                if (valor[0].includes("Compensación")) {
+                    option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Fedback");
+                }
+                if (valor[0].includes("Young talent")) {
+                    option.text = valor[0].replace("Young talent program", "Young talent program-Fedback");
+                }
+                if (valor[0].includes("Objetivos")) {
+                    option.text = valor[0].replace("Objetivos", "Fedback");
+                }
+
+            }
+            if (valor[1] == "12" || valor[1] == "4") {
+
+                if (valor[0].includes("Trimestral")) {
+                    option.text = valor[0].replace("Trimestral", "Trimestral-Evaluación");
+                }
+                if (valor[0].includes("Trimestral Hector")) {
+                    option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Evaluación");
+                }
+                if (valor[0].includes("Mensual")) {
+                    option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Evaluación");
+                }
+                if (valor[0].includes("Compensación")) {
+                    option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Evaluación");
+                }
+                if (valor[0].includes("Young talent")) {
+                    option.text = valor[0].replace("Young talent program", "Young talent program-Evaluación");
+                }
+                if (valor[0].includes("Objetivos")) {
+                    option.text = valor[0].replace("Objetivos", "Evaluación");
+                }
+
+            }
+
+        });
+
+
+    });
+
+</script>
+
+
+<script>
+
+    function CalcularPuntualidad(value) {
+        debugger;
+
+        var peso = 0.20;
+        var hdPuntualidad = parseInt(value) * peso;
+        $("#hdResultadoPuntualidad").val(hdPuntualidad);
+
+        var valor = parseFloat($("#hdResultadoPuntualidad").val()) + parseFloat($("#hdResultadoAsistencia").val()) + parseFloat($("#hdResultadoDesempeño").val()) + parseFloat($("#hdResultadoHerramientas").val());
+
+        $("#txtCalificacion").val(valor);   
+    
+    }
+
+    function CalcularAsistencia(value) {
+        debugger;
+        
+        var peso = 0.25;
+        var hdAsistencia = parseInt(value) * peso;
+        $("#hdResultadoAsistencia").val(hdAsistencia);
+
+        var valor = parseFloat($("#hdResultadoPuntualidad").val()) + parseFloat($("#hdResultadoAsistencia").val()) + parseFloat($("#hdResultadoDesempeño").val()) + parseFloat($("#hdResultadoHerramientas").val());
+
+        $("#txtCalificacion").val(valor);
+
+
+    }
+    function CalcularDesempeño(value) {
+        debugger;
+       
+        var peso = 0.40;
+        var hdDesempeño = parseInt(value) * peso;
+        $("#hdResultadoDesempeño").val(hdDesempeño);
+
+        var valor = parseFloat($("#hdResultadoPuntualidad").val()) + parseFloat($("#hdResultadoAsistencia").val()) + parseFloat($("#hdResultadoDesempeño").val()) + parseFloat($("#hdResultadoHerramientas").val());
+
+        $("#txtCalificacion").val(valor);
+    }
+    function CalcularHerramientas(value) {
+        debugger;
+       
+        var peso = 0.15;
+        var hdHerramienta = parseInt(value) * peso;
+        $("#hdResultadoHerramientas").val(hdHerramienta);
+
+        var valor = parseFloat($("#hdResultadoPuntualidad").val()) + parseFloat($("#hdResultadoAsistencia").val()) + parseFloat($("#hdResultadoDesempeño").val()) + parseFloat($("#hdResultadoHerramientas").val());
+
+        $("#txtCalificacion").val(valor);
+    }
+
+    function Limpiar() {
+
+        $("#Puntualidad").val("");
+        $("#Asistencia").val("");
+        $("#Desempeño").val("");
+        $("#Herramientas").val("");
+        $("#txtCalificacion").val("");
+        $("#hdResultadoConcatenar").val(0);
+    }
+
+    function Guardar() {
+
+        var NumeroEmpleadoP = $("#hdNumEmpleado").val();
+        var EvaluacionIdP = $("#hdEvaluacion").val();
+        var NumEmpleadoJefeP = $("#hdNumEmpleadoJefe").val();
+        var Compensacion = $("#Compensacion").val();
+        var CalJefeP = $("#txtCalificacion").val();
+        var IdPeriodoP = $("#hdIdPeriodo").val();
+        var bonoP = (CalJefeP / 100) * Compensacion
+       
+        var Puntualidad = $("#Puntualidad").val();
+        var Asistencia = $("#Asistencia").val();
+        var Desempeño = $("#Desempeño").val();
+        var Herramientas = $("#Herramientas").val();
+
+         Swal.fire({
+            title: "Bono Trimestral",
+             html: "El Bono trimestral es de " + bonoP + ", ¿quieres confirmarlo?",
+            showCancelButton: true,
+            confirmButtonColor: '#1FAB45',
+            cancelButtonColor: '#999999',
+            confirmButtonText: 'Guardar',
+            cancelButtonText: 'Cancelar',
+            reverseButtons: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                 $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("UpdateListadoColbTrimestralPm", "Objetivos")",
+                    data: { NumEmpleado: NumeroEmpleadoP, NumEmpleadoJefe: NumEmpleadoJefeP, EvaluacionId: EvaluacionIdP, 
+                        CalJefe: CalJefeP, idPeriodo: IdPeriodoP, Bono: bonoP, Puntualidad: Puntualidad, Asistencia: Asistencia, Desempeño: Desempeño, Herramientas: Herramientas},
+                    beforeSend: function () {
+                        showLoader();
+                    },
+                    success: function (data) {
+                        /* SuccessMessage(data);*/
+                        debugger;
+                        Swal.fire({
+                            title: data.Result,
+                            icon: "info",
+                            showCancelButton: false,
+                            showConfirmButton: true
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                
+                                $('#modal-container').modal('hide');
+                                UpdateProjectDiv(data.view);
+                            }
+                        });
+                    },
+                    error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+            }
+        });
+
+        function UpdateProjectDiv(data) {
+
+            populateDiv($("#patientListColb"), data);
+
+        }
+
+        function populateDiv(div, data) {
+            debugger;
+
+            div.replaceWith(data);
+
+        }
+        function SuccessMessage(data) {
+
+            UpdateProjectDiv(data.view);
+
+
+        }
+
+
+    }
+
+</script>
+
+
+

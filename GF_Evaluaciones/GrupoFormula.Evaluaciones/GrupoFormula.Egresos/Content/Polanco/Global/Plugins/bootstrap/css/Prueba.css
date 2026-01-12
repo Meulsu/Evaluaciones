@@ -1,0 +1,6 @@
+﻿/* Media query para pantallas grandes */
+@media screen and (min-width: 3000px) {
+    table {
+        width: 100%!important; /* Extiende la tabla al 100% del contenedor en pantallas grandes */
+    }
+}

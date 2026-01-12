@@ -1,0 +1,889 @@
+﻿@using GrupoFormula.Testigos.Helpers
+@model  GrupoFormula.Evaluaciones.Areas.Evaluaciones.Models.EvaluacionDetalleUIModel
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/loading-Polanco.css" rel="stylesheet" />
+<script src="~/Scripts/loading-Polanco.js"></script>
+<style>
+    #EvaluacionId {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        -ms-appearance: none;
+        appearance: none;
+        outline: 0;
+        box-shadow: none;
+        border: 0 !important;
+        background: #ededed;
+        background-image: none;
+        flex: 1;
+        padding: 0 .5em;
+        color: #323232;
+        cursor: pointer;
+        font-size: 1em;
+        font-family: 'Open Sans', sans-serif;
+    }
+
+        #EvaluacionId::-ms-expand {
+            display: none;
+        }
+
+    .select {
+        position: relative;
+        display: flex;
+        width: 20em;
+        height: 3em;
+        line-height: 3;
+        background: gray;
+        overflow: hidden;
+        border-radius: .25em;
+        color: whitesmoke;
+    }
+
+        .select::after {
+            content: '\25BC';
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 0 1em;
+            background: #286090;
+            cursor: pointer;
+            pointer-events: none;
+            transition: .25s all ease;
+        }
+
+        .select:hover::after {
+            color: white;
+        }
+
+    .step-disabled {
+        height: 40px;
+        width: 40px;
+        border-radius: 100% !important;
+        border: 3px solid #CCC;
+        background: #CCCCCC;
+        position: absolute;
+        /*left: 48%;*/
+        color: #ffffff;
+        top: -3rem;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 13px;
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .step-enabled {
+        height: 40px;
+        width: 40px;
+        border-radius: 100% !important;
+        border: 3px solid #0077c2;
+        background: #049dfe;
+        position: absolute;
+        /*    left: 62%;*/
+        color: #ffffff;
+        top: -3rem;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 13px;
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .step-finish {
+        height: 40px;
+        width: 40px;
+        border-radius: 100% !important;
+        border: 3px solid #0a5c0a;
+        background: #009000;
+        position: absolute;
+        /*  left: 74%;*/
+        color: #ffffff;
+        top: -3rem;
+        cursor: pointer;
+        transition: all 0.4s ease-in-out;
+        font-size: 13px;
+        text-align: center;
+        margin-top: 2rem;
+    }
+
+    .span-info {
+        font-size: 1.2rem !important;
+    }
+
+    .col-md-1 {
+        width: 9.33333% !important;
+    }
+</style>
+@*@if(Model != null)*@
+<div class="page-content">
+
+    <div class="page-bar" style="margin-top:0.5rem;">
+        <div class="row">
+            @if (ViewBag.Mostrar == "1")
+            {
+                <div class="col-md-5 text-left"> <i class="fa fa-list-alt"></i> <span class="caption-subject  sbold uppercase">Mis Objetivos</span></div>
+                <div class="col-md-1 text-center"><span class="step-disabled"></span></div>
+                <div class="col-md-1 text-center text-info"><span class="span-info">Pendiente</span></div>
+                <div class="col-md-1  text-center"> <span class="step-enabled"></span></div>
+                <div class="col-md-1 text-center text-info " style="margin:0 !important;"><span class="span-info">En proceso</span></div>
+                <div class="col-md-1  text-center"> <span class="step-finish"></span></div>
+                <div class="col-md-1 text-center text-info"><span class="span-info">Terminado</span></div>
+            }
+            else
+            {
+                <div class="col-md-12 text-left">
+                    <i class="fa fa-sitemap"></i> <span class="caption-subject  sbold uppercase">Evalua a tu equipo</span>
+                </div>
+            }
+        </div>
+        <div class="page-toolbar">
+
+        </div>
+
+
+        <div id="modal-container" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" style="width:80% !important">
+                <div id="Contentmodal1" class="modal-content">
+                    <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div id="stack2" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" style="width:75% !important">
+                <div class="modal-content" id="Contentmodalprog">
+                    <i class="fa fa-spinner fa-spin" style="font-size:40px"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-two" class="modal fade" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content" id="Contentmodalgpr2">
+                    <img src="~/Images/Polanco/ajax-loader.gif" width="50" height="50" />&nbsp;Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="portlet">
+        <input type="hidden" name="hdMostrar" id="hdMostrar" value="@ViewBag.Mostrar" />
+        <input type="hidden" name="hdTipo" id="hdTipo" value="@Model.Tipo" />
+        <input type="hidden" name="hdActividades" id="hdActividades" value="@Model.Actividades" />
+
+        <div class="portlet-title">
+            <div class="caption col-md-offset-6 col-md-6">
+                @{
+
+
+                    @*<input type="hidden" name="EvaluacionId" id="EvaluacionId" value="@item.Value" />*@
+                    <i class="fa fa-user"></i>
+                    @*<span class="caption-subject font-blue-dark sbold"style="font-size:13px"><label id="lblDatos"><strong>Datos del Colabolador:</strong></label></span>*@
+                    <span>
+                        @*<strong>Nombre:</strong><label id="lblNombre">@Html.DisplayFor(model => model.NombreEmpleado)</label> <label>@Html.DisplayFor(model => model.NumeroEmpleado)</label> <br />*@
+                        @*<strong>Nombre de Jefe:</strong> <label>@Html.DisplayFor(model => model.NombreJefe)</label>  <i class="fa fa-circle"  style="font-size:8px;color:lightgray"></i>  <strong>Evaluación: </strong><label>@item.Text</label>*@
+                        <strong>Nombre de Jefe:</strong> <label>@Html.DisplayFor(model => model.NombreJefe)</label>
+                    </span>
+
+
+                }
+            </div>
+
+        </div>
+        <div class="row">
+            <hr />
+            <div class="caption col-md-offset-3 col-md-6">
+                <div class="col-md-6">
+                    @*<span class="caption-subject font-blue-dark sbold" style="font-size:13px">*@
+                    <div class="select">
+                        @Html.DropDownList("EvaluacionId", (IEnumerable<SelectListItem>)ViewBag.Evaluaciones, new { id = "EvaluacionId", onchange = "MostrarEva(this.value)" })
+
+                    </div>
+                    @*</span>*@
+                </div>
+                <input type="hidden" name="NumeroEmpleado" id="NumeroEmpleado" value="@Model.NumeroEmpleado" />
+
+            </div>
+        </div>
+        <br />
+
+
+        @*<div class="table-toolbar">
+                <div class="row">
+                    <div class="col-md-6 left">
+                        <div class="btn-group">
+                            @Html.NoEncodeActionLink("Capturar Objetivos <i class='fa fa-plus'></i>", "Capturar Objetivos", "_Create", "Objetivos", routeValues: new { EvaluacionId = Model.EvaluacionId, NumEmpleado = Model.NumeroEmpleado }, htmlAttributes: new { id="btnAgregar", @class = "btn green modal-link" })
+                        </div>&nbsp;&nbsp;&nbsp;
+                        <div class="btn-group">
+                            <button type="button" class="btn green" id="Finalizar">Finalizar <i class='glyphicon glyphicon-ok'></i></button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>*@
+
+        <div class="portlet-body" id="replacetarget">
+
+        </div>
+
+    </div>
+
+    <div class="quick-nav-overlay"></div>
+</div>
+
+<div id="JustificacionObjetivos" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div id="container-justifi"></div>
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/Polanco/pages/scripts/table-datatables-colreorder.min.js" type="text/javascript"></script>
+<script src="~/Scripts/Polanco/pages/scripts/table-datatables-colreorder.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        //$("#Submit").addClass('disabled', true);
+        $("#NumeroEmpleado").prop('disabled', true);
+        $("#NombreEmpleado").prop('disabled', true);
+        $("#NombreJefe").prop('disabled', true);
+        $("#Area").prop('disabled', true);
+        $("#Departamento").prop('disabled', true);
+
+    });
+
+    function Desbloquear() {
+        $("#Submit").removeClass('disabled', false);
+    }
+
+    $('#Submit').click(function () {
+        var NumEmpleadoP = $("#NumeroEmpleado").val();
+        var EvaluacionIdP = $("#EvaluacionId").val();
+        var path = '@Url.Action("_Create", "Objetivos")'
+    });
+</script>
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        var Mostrar = $("#hdMostrar").val()
+
+        if (parseInt(Mostrar) == 1) {
+            const select = document.getElementById("EvaluacionId");
+
+            Array.from(select.options).forEach((option, index) => {
+                var valor = option.text.split('/');
+                debugger;
+
+                if (valor[1] == "1" || valor[1] == "2" || valor[1] == "3") {
+
+                    option.text = valor[0]; 
+
+                }
+                if (valor[1] == "9" || valor[1] == "11" || valor[1] == "10") {
+
+                    if (valor[0].includes("Trimestral")) {
+                        option.text = valor[0].replace("Trimestral", "Trimestral-Fedback"); 
+                    }
+                    if (valor[0].includes("Trimestral Hector")) {
+                        option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Fedback"); 
+                    }
+                    if (valor[0].includes("Mensual")) {
+                        option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Fedback");
+                    }
+                    if (valor[0].includes("Compensación")) {
+                        option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Fedback");
+                    }
+                    if (valor[0].includes("Young talent")) {
+                        option.text = valor[0].replace("Young talent program", "Young talent program-Fedback");
+                    }
+                    if (valor[0].includes("Objetivos")) {
+                        option.text = valor[0].replace("Objetivos", "Fedback"); 
+                    }
+
+                }
+                if (valor[1] == "12" || valor[1] == "4" ) {
+
+                    if (valor[0].includes("Trimestral")) {
+                        option.text = valor[0].replace("Trimestral", "Trimestral-Evaluación");
+                    }
+                    if (valor[0].includes("Trimestral Hector")) {
+                        option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Evaluación");
+                    }
+                    if (valor[0].includes("Mensual")) {
+                        option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Evaluación");
+                    }
+                    if (valor[0].includes("Compensación")) {
+                        option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Evaluación");
+                    }
+                    if (valor[0].includes("Young talent")) {
+                        option.text = valor[0].replace("Young talent program", "Young talent program-Evaluación");
+                    }
+                    if (valor[0].includes("Objetivos")) {
+                        option.text = valor[0].replace("Objetivos", "Evaluación");
+                    }
+
+                }
+
+            });
+
+
+
+            var EvaluacionIdP;
+            if ($("#EvaluacionId").val() == "") {
+                EvaluacionIdP = 0;
+            }
+            else {
+                EvaluacionIdP = $("#EvaluacionId").val();
+            }
+
+            var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+            /*$("#loader").show();*/
+            $("#replacetarget").html("");
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_List", "Objetivos")",
+                contentType: "html",
+                data: { EvaluacionId: EvaluacionIdP, NumEmpleado: NumeroEmpleadoP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                    // $('#fullCalModal').hide();
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+
+        }
+
+        if (parseInt(Mostrar) == 2) {
+
+            debugger;
+            const select = document.getElementById("EvaluacionId");
+
+            Array.from(select.options).forEach((option, index) => {
+                var valor = option.text.split('/');
+                debugger;
+
+                if (valor[1] == "1" || valor[1] == "2" || valor[1] == "3") {
+
+                    option.text = valor[0];
+
+                }
+                if (valor[1] == "9" || valor[1] == "11" || valor[1] == "10") {
+
+                    if (valor[0].includes("Trimestral")) {
+                        option.text = valor[0].replace("Trimestral", "Trimestral-Fedback");
+                    }
+                    if (valor[0].includes("Trimestral Hector")) {
+                        option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Fedback");
+                    }
+                    if (valor[0].includes("Mensual")) {
+                        option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Fedback");
+                    }
+                    if (valor[0].includes("Compensación")) {
+                        option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Fedback");
+                    }
+                    if (valor[0].includes("Young talent")) {
+                        option.text = valor[0].replace("Young talent program", "Young talent program-Evaluación");
+                    }
+                    if (valor[0].includes("Objetivos")) {
+                        option.text = valor[0].replace("Objetivos", "Fedback");
+                    }
+
+                }
+                if (valor[1] == "12" || valor[1] == "4") {
+
+                    if (valor[0].includes("Trimestral")) {
+                        option.text = valor[0].replace("Trimestral", "Trimestral-Evaluación");
+                    }
+                    if (valor[0].includes("Trimestral Hector")) {
+                        option.text = valor[0].replace("Trimestral Hector", "Trimestral Hector-Evaluación");
+                    }
+                    if (valor[0].includes("Mensual")) {
+                        option.text = valor[0].replace("Objetivos Mensual", "Objetivos Mensual-Evaluación");
+                    }
+                    if (valor[0].includes("Compensación")) {
+                        option.text = valor[0].replace("Objetivo-Compensación", "Objetivo-Compensación-Evaluación");
+                    }
+                    if (valor[0].includes("Young talent")) {
+                        option.text = valor[0].replace("Young talent program", "Young talent program-Evaluación");
+                    }
+                    if (valor[0].includes("Objetivos")) {
+                        option.text = valor[0].replace("Objetivos", "Evaluación");
+                    }
+
+                }
+            });
+
+            //Array.from(select.options).forEach((option, index) => {
+            //    debugger;
+            //    option.text = option.text.replace("Objetivos", "Evaluación"); // Cambiar el texto mostrado
+            //});
+
+
+            @*var jsonObj = @Html.Raw(Json.Encode(ViewBag.Evaluaciones));
+            for (var i = 0; i < jsonObj.length; i++) {
+
+                var valor = jsonObj[i].Text.replace("Objetivos", "Evaluación");;
+                const option = $("#EvaluacionId option:eq(" + i + ")").text().replace("Objetivos", "Evaluación");
+            
+            }
+
+            const listItems = document.querySelectorAll('#EvaluacionId');
+           
+                listItems.forEach(li => {
+                    li.textContent.replace("Objetivos", "Evaluación");
+                });*@
+
+            
+            var EvaluacionIdP;
+            if ($("#EvaluacionId").val() == "") {
+                EvaluacionIdP = 0;
+            }
+            else {
+                EvaluacionIdP = $("#EvaluacionId").val();
+            }
+
+            var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+
+
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_ListColaboradores", "Objetivos")",
+                contentType: "html",
+                data: { NumEmpleado: NumeroEmpleadoP, EvaluacionId: EvaluacionIdP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                    // $('#fullCalModal').hide();
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+        }
+
+    });
+
+
+
+    $('#DescargarManual').on('click', function (e) {
+
+            $.ajax({
+                    type: 'GET',
+                url: "@Url.Action("DescargarManual", "Objetivos", new { Area = "Evaluaciones" })",
+                success: function (response) {
+
+                       // SuccessMessage(response);
+
+                    },
+                error: function (result) {
+                        alert('Ocurrio un Error');
+                    }
+                });
+
+            });
+
+    function MostrarEva(valEva) {
+
+        var Mostrar = $("#hdMostrar").val()
+
+        if (parseInt(Mostrar) == 1) {
+             var EvaluacionIdP;
+            if ($("#EvaluacionId").val() == "") {
+                EvaluacionIdP = 0;
+            }
+            else {
+                EvaluacionIdP = valEva;
+            }
+
+            var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+          /*  $("#loader").show();*/
+            $("#replacetarget").html("");
+
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_List", "Objetivos")",
+                contentType: "html",
+                data: { EvaluacionId: EvaluacionIdP, NumEmpleado: NumeroEmpleadoP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                 /*   $("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+
+        }
+
+        if (parseInt(Mostrar) == 2) {
+
+
+            var EvaluacionIdP;
+            if ($("#EvaluacionId").val() == "") {
+                EvaluacionIdP = 0;
+            }
+            else {
+                EvaluacionIdP = valEva;
+            }
+
+            var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+
+          /*  $("#loader").show();*/
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_ListColaboradores", "Objetivos")",
+                contentType: "html",
+                data: { NumEmpleado: NumeroEmpleadoP, EvaluacionId: EvaluacionIdP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                 /*   $("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    /*$("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+        }
+    }
+
+</script>
+
+<script type="text/javascript">
+
+    function BuscaAJAX() {
+
+            var Tipo = $("#hdTipo").val();
+            var EvaluacionIdP;
+            if ($("#EvaluacionId").val() == "") {
+                EvaluacionIdP = 0;
+            }
+            else {
+                EvaluacionIdP = $("#EvaluacionId").val();
+            }
+
+           var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+            //if (parseInt(Tipo) == 2)
+            var PeriodoIdP = $("#idPeriodo").val();
+
+          /*  $("#loader").show();*/
+            $("#replacetarget").html("");
+
+            $.ajax({
+                type: "GET",
+                url: "@Url.Action("_List", "Objetivos")",
+                contentType: "html",
+                data: { EvaluacionId: EvaluacionIdP, NumEmpleado: NumeroEmpleadoP, IdPeriodo: PeriodoIdP },
+                beforeSend: function () {
+                    showLoader();
+                },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                   /* $("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    /* $("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+
+    }
+
+</script>
+
+<script type="text/javascript">
+
+    function BuscaAJAXCOLAB() {
+
+
+        var EvaluacionIdP;
+        if ($("#EvaluacionId").val() == "") {
+            EvaluacionIdP = 0;
+        }
+        else {
+            EvaluacionIdP = $("#EvaluacionId").val();
+        }
+        var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+            /*$("#loader").show();*/
+            $("#replacetarget").html("");
+
+              $.ajax({
+                type: "GET",
+                url: "@Url.Action("_ListColaboradores", "Objetivos")",
+                  contentType: "html",
+                  data: { NumEmpleado: NumeroEmpleadoP, EvaluacionId: EvaluacionIdP },
+                  beforeSend: function () {
+                      showLoader();
+                  },
+                success: function (data) {
+                    $('#replacetarget').html(data);
+                    hideLoader();
+                   /* $("#loader").hide();*/
+                    //$('#fullCalModal').hide();
+                },
+                failure: function (errMsg) {
+                   // $('#fullCalModal').hide();
+                    /*    $("#loader").hide();*/
+                    hideLoader();
+                    alert("No hay datos");
+                }
+
+            });
+
+    }
+
+</script>
+
+<script type="text/javascript">
+
+    function LlenarPerido(val) {
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("_LLenaPeriodo", "Objetivos")",
+                dataType: 'json',
+                //jsonpCallback: 'callback',
+                data: { EvaluacionId: val },
+                success: function (response) {
+                    $.each(response, function (key, item) {
+
+                        var idPeriodo = $("#idPeriodo");
+                        idPeriodo.empty();
+                        $.each(response, function (index, item) {
+                            var p = new Option(item.Text, item.Value);
+                            idPeriodo.append(p);
+                        });
+
+                        $(idPeriodo).prepend("<option class=text-capitalized value='0'> Seleccionar... </option>");
+                        document.getElementById("idPeriodo").value = '0'
+
+                    });
+                },
+                error: function (result) {
+                    alert(result);
+                }
+            });
+    }
+
+</script>
+
+
+<script>
+    function validateElement(Id_Elemento) {
+
+        var EvaluacionIdP;
+        if ($("#EvaluacionId").val() == "") {
+            EvaluacionIdP = 0;
+        }
+        else {
+            EvaluacionIdP = $("#EvaluacionId").val();
+        }
+
+
+        var x = document.getElementById("displaycolapsextract").className;
+        var NumeroEmpleadoP = $("#NumeroEmpleado").val();
+
+        if (true) {
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("LoadSubActividades", "Objetivos")',
+
+                dataType: "json",
+                data: { Id_Elemento: Id_Elemento, EvaluacionId: EvaluacionIdP, NumEmpleado: NumeroEmpleadoP },
+            success: function (Data) {
+
+                var idgroup = '#Id_Elemento' + Data.Id_Elemento;
+                var idloadfile = '#loadfile' + Data.Id_Elemento;
+
+                    populateDivsubindustrias($(idgroup), Data.view, idgroup);
+
+                    $("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+            }
+                });
+
+            }
+        }
+
+
+    function validate(Id_Elemento, EvaluacionId, EstatusObjId) {
+
+        if (true) {
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("LoadSubPeriodos", "Objetivos")',
+
+                dataType: "json",
+                data: { Id_Elemento: Id_Elemento, EvaluacionId: EvaluacionId, EstatusObjId: EstatusObjId},
+            success: function (Data) {
+                debugger;
+                var idgroup = '#Id_Elemento' + Data.Id_Elemento;
+                var idloadfile = '#loadfile' + Data.Id_Elemento;
+
+                    populateDivsubindustrias($(idgroup), Data.view, idgroup);
+
+                    $("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+            }
+                });
+
+            }
+
+
+     }
+
+
+    function validateObjEval(Id_Elemento, EvaluacionId, EstatusObjId, IdComportamientoEval, PromedioComp, NombreCorto, NombreJefe, Promedio, NumeroEmpleadoJefe) {
+
+        if (true) {
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("LoadSubObjetivosEvaluar", "Objetivos")',
+                dataType: "json",
+                data: { Id_Elemento: Id_Elemento, EvaluacionId: EvaluacionId, EstatusObjId: EstatusObjId, IdComportamientoEval: IdComportamientoEval, PromedioComp: PromedioComp, NombreCorto: NombreCorto, NombreJefe: NombreJefe, Promedio: Promedio, NumeroEmpleadoJefe: NumeroEmpleadoJefe},
+            success: function (Data) {
+                debugger;
+                var idgroup = '#Id_Elemento' + Data.Id_Elemento;
+                var idloadfile = '#loadfile' + Data.Id_Elemento;
+
+                 populateDivsubobjetivos($(idgroup), Data.view, idgroup);
+
+                $("span.dtr-data").find(idloadfile).css({ "display": "none" });
+
+
+
+            }
+            });
+
+
+            }
+
+     }
+
+
+
+    function validateObjEvalOp(Id_Elemento, EvaluacionId, EstatusObjId, IdComportamientoEval, PromedioComp, NombreCorto, NombreJefe, Promedio, NumeroEmpleadoJefe) {
+
+        if (true) {
+            $.ajax({
+                type: 'Post',
+                url: '@Url.Action("LoadSubObjetivosEvaluar", "Objetivos")',
+                dataType: "json",
+                data: { Id_Elemento: Id_Elemento, EvaluacionId: EvaluacionId, EstatusObjId: EstatusObjId, IdComportamientoEval: IdComportamientoEval, PromedioComp: PromedioComp, NombreCorto: NombreCorto, NombreJefe: NombreJefe, Promedio: Promedio, NumeroEmpleadoJefe: NumeroEmpleadoJefe},
+            success: function (Data) {
+                debugger;
+                var idgroup = '#Id_ElementoOp' + Data.Id_Elemento;
+                var idloadfile = '#loadfileOp' + Data.Id_Elemento;
+
+                populateDivsubobjetivosOp($(idgroup), Data.view, idgroup);
+
+                $("span.dtr-dataOp").find(idloadfile).css({ "display": "none" });
+
+
+
+            }
+            });
+
+
+            }
+
+     }
+
+
+
+    function populateDivsubindustrias(div, data, idgroup) {
+
+        debugger;
+        //div.replaceWith(data)
+
+        $("span.dtr-data").find(idgroup).replaceWith(data);
+    }
+
+    function populateDivsubobjetivos(div, data, idgroup) {
+
+        debugger;
+        //div.replaceWith(data)
+
+        $("span.dtr-data").find(idgroup).replaceWith(data);
+    }
+
+    function populateDivsubobjetivosOp(div, data, idgroup) {
+
+        debugger;
+        //div.replaceWith(data)
+
+        $("span.dtr-dataOp").find(idgroup).replaceWith(data);
+    }
+
+
+</script>
+
+
